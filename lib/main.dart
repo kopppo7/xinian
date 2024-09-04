@@ -1,11 +1,26 @@
 import 'package:designer/common/balance_type.dart';
+import 'package:designer/routes/app_pages.dart';
 import 'package:designer/util/balance_util.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:lunar/lunar.dart';
 import 'package:tdesign_flutter/tdesign_flutter.dart';
+import 'package:logger/logger.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(GetMaterialApp(
+    getPages: AppPages.routes,
+    initialRoute: AppPages.initial,
+    defaultTransition: Transition.leftToRight,
+    initialBinding: InitialBinding(),
+  ));
+}
+
+class InitialBinding implements Bindings {
+  @override
+  void dependencies() {
+    Get.lazyPut<Logger>(() => Logger());
+  }
 }
 
 class MyApp extends StatelessWidget {

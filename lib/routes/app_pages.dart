@@ -1,0 +1,78 @@
+import 'package:designer/middleware/auth_middleware.dart';
+import 'package:designer/modules/dashboard/index.dart';
+import 'package:designer/modules/home/index.dart';
+import 'package:designer/modules/improveLuck/index.dart';
+import 'package:designer/modules/login/index.dart';
+import 'package:designer/modules/mine/index.dart';
+import 'package:designer/modules/root/index.dart';
+import 'package:designer/modules/soothsaying/index.dart';
+import 'package:get/get.dart';
+
+part 'app_routes.dart';
+
+class AppPages {
+  static const initial = '';
+
+  static final routes = [
+    GetPage(
+      name: '/',
+      page: () => const RootView(),
+      binding: RootBinding(),
+      participatesInRootNavigator: true,
+      preventDuplicates: true,
+      children: [
+        GetPage(
+          name: _Paths.login,
+          page: () => const LoginView(),
+          bindings: [LoginBinding()],
+        ),
+        GetPage(
+          name: _Paths.home,
+          page: () => const HomeView(),
+          bindings: [HomeBinding()],
+          children: [
+            GetPage(
+              name: _Paths.dashboard,
+              page: () => const DashboardView(),
+              bindings: [DashboardBinding()],
+            ),
+            GetPage(
+              name: _Paths.mine,
+              page: () => const MineView(),
+              bindings: [MineBinding()],
+            ),
+          ],
+        ),
+        GetPage(
+          name: _Paths.soothsaying,
+          page: () => const SoothsayingView(),
+          bindings: [SoothsayingBinding()],
+          children: [
+            GetPage(
+              name: _Paths.detail,
+              page: () => const SoothsayingDetailView(),
+              bindings: [SoothsayingDetailBinding()],
+            ),
+          ],
+        ),
+        GetPage(
+          name: _Paths.improveLuck,
+          page: () => const ImproveLuckView(),
+          bindings: [ImproveLuckBinding()],
+          children: [
+            GetPage(
+              name: _Paths.customerSelection,
+              page: () => const CustomerSelectionView(),
+              bindings: [CustomerSelectionBinding()],
+            ),
+            GetPage(
+              name: _Paths.detail,
+              page: () => const ImproveLuckDetailView(),
+              bindings: [ImproveLuckDetailBinding()],
+            ),
+          ],
+        ),
+      ],
+    ),
+  ];
+}
