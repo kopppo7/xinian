@@ -1,8 +1,10 @@
+import 'package:designer/components/SizedBox18.dart';
 import 'package:designer/modules/dashboard/controllers/dashboard_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:designer/util/color_util.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../components/topBox.dart';
 
 class DashboardView extends GetView<DashboardController> {
   const DashboardView({super.key});
@@ -14,133 +16,24 @@ class DashboardView extends GetView<DashboardController> {
         padding: EdgeInsets.all(18.w),
         child: Column(
           children: [
+            const SizedBox18(),
             Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                // 上部两个盒子
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     // 第一个盒子
-                    Container(
-                      padding: EdgeInsets.only(
-                        top: 22.h,
-                        bottom: 16.h,
-                        left: 19.w,
-                        right: 18.w,
-                      ),
-                      width: 162.w,
-                      height: 134.h,
-                      decoration: BoxDecoration(
-                        color: ColorUtil.fromHex('#F1E8D1'),
-                        borderRadius: BorderRadius.circular(24.r),
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              Image(
-                                width: 96.w,
-                                height: 29.h,
-                                image: const AssetImage(
-                                    'asset/images/wuxingyuce.png'),
-                              ),
-                            ],
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              Align(
-                                alignment: Alignment.centerLeft,
-                                child: Text(
-                                  '查五行测运势',
-                                  style: TextStyle(
-                                    fontSize: 12.sp,
-                                    color: ColorUtil.fromHex('#0F8B7D'),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              Align(
-                                alignment: Alignment.center,
-                                child: Image(
-                                  width: 39.w,
-                                  height: 38.h,
-                                  image: const AssetImage(
-                                      'asset/images/magic_circle_icon.png'),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
+                    const topBox(
+                        imgUrl: 'asset/images/wuxingyuce.png',
+                        subTitle: '查五行测运势',
+                        iconUrl: 'asset/images/magic_circle_icon.png'),
                     SizedBox(width: 15.w), // 两个盒子之间的间距
                     // 第二个盒子
-                    Container(
-                      padding: EdgeInsets.only(
-                        top: 22.w,
-                        bottom: 16.w,
-                        left: 19.w,
-                        right: 18.w,
-                      ),
-                      width: 162.w,
-                      height: 134.h,
-                      decoration: BoxDecoration(
-                        color: ColorUtil.fromHex('#F1E8D1'),
-                        borderRadius: BorderRadius.circular(24.r),
-                      ),
-                      child: Column(
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              Image(
-                                width: 96.w,
-                                height: 29.h,
-                                image: const AssetImage(
-                                    'asset/images/yunshitisheng.png'),
-                              ),
-                            ],
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              Align(
-                                alignment: Alignment.centerLeft,
-                                child: Text(
-                                  '大力运势提升',
-                                  style: TextStyle(
-                                    fontSize: 12.sp,
-                                    color: ColorUtil.fromHex('#0F8B7D'),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              Align(
-                                alignment: Alignment.center,
-                                child: Image(
-                                  width: 39.w,
-                                  height: 38.h,
-                                  image: const AssetImage(
-                                      'asset/images/hand_icon.png'),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
+                    const topBox(
+                        imgUrl: 'asset/images/yunshitisheng.png',
+                        subTitle: '大力运势提升',
+                        iconUrl: 'asset/images/hand_icon.png'),
                   ],
                 ),
                 SizedBox(height: 17.h), // 间距
@@ -166,9 +59,7 @@ class DashboardView extends GetView<DashboardController> {
                 ),
               ],
             ),
-            const SizedBox(
-              height: 15,
-            ),
+            const SizedBox18(),
             Expanded(
                 child: CustomScrollView(
               slivers: [
@@ -178,7 +69,7 @@ class DashboardView extends GetView<DashboardController> {
                       return Container(
                         width: 332.w,
                         height: 206.h,
-                        margin: EdgeInsets.only(top: 15.h),
+                        margin: index == 0 ? EdgeInsets.only(top: 0.h) : EdgeInsets.only(top: 15.h),
                         decoration: BoxDecoration(
                             color: ColorUtil.fromHex('#FFF5DD'),
                             borderRadius: BorderRadius.circular(20.r)),
@@ -237,7 +128,9 @@ class DashboardView extends GetView<DashboardController> {
                                               MainAxisAlignment.center,
                                           children: [
                                             TextButton(
-                                              onPressed: () {},
+                                              onPressed: () {
+                                                Get.toNamed('/soothsaying/detail');
+                                              },
                                               child: Text(
                                                 '运势结果',
                                                 style: TextStyle(
@@ -253,7 +146,9 @@ class DashboardView extends GetView<DashboardController> {
                                                     'asset/images/btn_separator_bg.png')),
                                             SizedBox(width: 8.w),
                                             TextButton(
-                                              onPressed: () {},
+                                              onPressed: () {
+                                                Get.toNamed('/improveLuck/detail');
+                                              },
                                               child: Text(
                                                 '五行结果',
                                                 style: TextStyle(
