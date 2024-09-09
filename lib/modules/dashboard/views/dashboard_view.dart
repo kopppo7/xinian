@@ -7,6 +7,12 @@ class DashboardView extends GetView<DashboardController> {
 
   @override
   Widget build(BuildContext context) {
-    return const Text('DashboardView');
+    return Center(
+      child: TextButton(
+          onPressed: () {
+            controller.login();
+          },
+          child: const Text('登录')),
+    );
   }
 }

@@ -39,7 +39,7 @@ class HttpUtil {
   }
 
   /// post 请求
-  Future post(String url, {Map<String, dynamic>? data, Options? options, CancelToken? requestToken}) async {
+  Future post(String url, {Object? data, Options? options, CancelToken? requestToken}) async {
     Response response;
     response = await dio.post(url, data: data, options: options, cancelToken: requestToken);
     return response.data;
@@ -78,13 +78,12 @@ class HttpUtil {
   }
 
   /// 设置当前 token
-  static HttpUtil setAuthToken(String? token) {
+  void setAuthToken(String? token) {
     if (null == token) {
       dio.options.headers.remove('authorization');
     } else {
       dio.options.headers['authorization'] = token;
     }
-    return _instance;
   }
 }
 
