@@ -24,16 +24,24 @@ class DashboardView extends GetView<DashboardController> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     // 第一个盒子
-                    const topBox(
-                        imgUrl: 'asset/images/wuxingyuce.png',
-                        subTitle: '查五行测运势',
-                        iconUrl: 'asset/images/magic_circle_icon.png'),
+                    topBox(
+                      imgUrl: 'asset/images/wuxingyuce.png',
+                      subTitle: '查五行测运势',
+                      iconUrl: 'asset/images/magic_circle_icon.png',
+                      onTap: () {
+                        Get.toNamed('/soothsaying');
+                      },
+                    ),
                     SizedBox(width: 15.w), // 两个盒子之间的间距
                     // 第二个盒子
-                    const topBox(
-                        imgUrl: 'asset/images/yunshitisheng.png',
-                        subTitle: '大力运势提升',
-                        iconUrl: 'asset/images/hand_icon.png'),
+                    topBox(
+                      imgUrl: 'asset/images/yunshitisheng.png',
+                      subTitle: '大力运势提升',
+                      iconUrl: 'asset/images/hand_icon.png',
+                      onTap: () {
+                        Get.toNamed('/improveLuck');
+                      },
+                    ),
                   ],
                 ),
                 SizedBox(height: 17.h), // 间距
@@ -69,7 +77,9 @@ class DashboardView extends GetView<DashboardController> {
                       return Container(
                         width: 332.w,
                         height: 206.h,
-                        margin: index == 0 ? EdgeInsets.only(top: 0.h) : EdgeInsets.only(top: 15.h),
+                        margin: index == 0
+                            ? EdgeInsets.only(top: 0.h)
+                            : EdgeInsets.only(top: 15.h),
                         decoration: BoxDecoration(
                             color: ColorUtil.fromHex('#FFF5DD'),
                             borderRadius: BorderRadius.circular(20.r)),
@@ -129,7 +139,8 @@ class DashboardView extends GetView<DashboardController> {
                                           children: [
                                             TextButton(
                                               onPressed: () {
-                                                Get.toNamed('/soothsaying/detail');
+                                                Get.toNamed(
+                                                    '/soothsaying/detail');
                                               },
                                               child: Text(
                                                 '运势结果',
@@ -147,7 +158,8 @@ class DashboardView extends GetView<DashboardController> {
                                             SizedBox(width: 8.w),
                                             TextButton(
                                               onPressed: () {
-                                                Get.toNamed('/improveLuck/detail');
+                                                Get.toNamed(
+                                                    '/improveLuck/detail');
                                               },
                                               child: Text(
                                                 '五行结果',

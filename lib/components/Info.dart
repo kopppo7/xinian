@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:designer/util/color_util.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class Info extends StatelessWidget {
-  final String title;
-  const Info({required this.title, super.key});
+  final String? title;
+  const Info({this.title, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -13,8 +14,9 @@ class Info extends StatelessWidget {
         children: [
           Container(
             alignment: Alignment.topLeft,
+            margin: EdgeInsets.fromLTRB(5.w, 20.h, 0, 8.h),
             child: Text(
-              title,
+              title?? "",
               style: TextStyle(
                 color: ColorUtil.fromHex('#DEB36E'),
               ),
@@ -23,13 +25,14 @@ class Info extends StatelessWidget {
           Container(
               width: double.infinity,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(13.0),
+                borderRadius: BorderRadius.circular(13.r),
                 color: const Color(0xFFF1E8D1),
               ),
-              padding: const EdgeInsets.all(17.0),
-              child: const Text(
+              padding: EdgeInsets.all(17.w),
+              child: Text(
                   style: TextStyle(
                     fontWeight: FontWeight.w500,
+                    fontSize: 14.sp
                   ),
                   '''选择高品质黄水晶:黄水晶在五行中属士，对于你这个五行水旺土旺缺木的人来说，是一种非常适合的招财宝石。选择颜色鲜艳、透明度高、无瑕疵的黄水晶，其能量更加强大。
 佩戴方式:

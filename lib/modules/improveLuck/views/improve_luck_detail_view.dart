@@ -13,16 +13,22 @@ class ImproveLuckDetailView extends GetView<ImproveLuckDetailController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: GridView.count(
+      body: ListView(
         padding: const EdgeInsets.all(20),
-        crossAxisCount: 1,
-        children: const [
-          Center(
-            child: LogoImg(),
+        children: [
+          Container(
+            child: const Center(
+              child: LogoImg(),
+            ),
           ),
-          DetailTxt(title: "基本命盘"),
+          SizedBox(height: 42.h),
+          Container(
+            child: const DetailTxt(title: "基本命盘"),
+          ),
           // SizedBox20(),
-          Info(title: "运势分析")
+          Container(
+            child: const Info(title: "运势分析"),
+          ),
         ],
       ),
     );

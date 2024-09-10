@@ -1,4 +1,6 @@
+import 'package:designer/components/DetailTxt.dart';
 import 'package:designer/components/FoldableContent.dart';
+import 'package:designer/components/Info.dart';
 import 'package:designer/modules/soothsaying/controllers/soothsaying_detail_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -13,26 +15,24 @@ class SoothsayingDetailView extends GetView<SoothsayingDetailController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: GridView.count(
-        padding: const EdgeInsets.all(20.0),
-        crossAxisCount: 1,
+      body: ListView(
+        padding: EdgeInsets.all(20.w),
         children: [
           const Center(
             child: LogoImg(),
           ),
+          SizedBox(height: 22.h),
           Center(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                const Text("data"),
-                // FoldableContent()
                 JhCollapseView(
                     title: '五行力量',
                     content: _testView(),
                     titleStyle:
-                        TextStyle(color: ColorUtil.fromHex('#0F8B7D'), fontSize: 13),
-                    arrowColor: ColorUtil.fromHex('#0F8B7D'),
+                        TextStyle(color: ColorUtil.fromHex('#0F8B7D'), fontSize: 18.sp),
+                    arrowColor: ColorUtil.fromHex('#0F8B7D')
                     ),
               ],
             ),
@@ -41,8 +41,17 @@ class SoothsayingDetailView extends GetView<SoothsayingDetailController> {
       ),
     );
   }
+
 }
 
 _testView() {
-  return Container(color: Colors.yellow, height: 100);
+  return const Column(
+    children: [
+      DetailTxt(title: '基础信息'),
+      DetailTxt(title: '五行八字'),
+      Info(title: '日主五行属性'),
+      Info(title: '善用神参考'),
+      Info(title: '结论'),
+    ],
+  );
 }

@@ -6,15 +6,15 @@ class LogoImg extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Align(
+    return Align(
       alignment: Alignment.topCenter,
       child: Padding(
         // padding: EdgeInsets.only(top: 0.0, bottom: 0.0),
         padding: EdgeInsets.zero,
         child: Image(
-          width: 127.0,
-          height: 125.0,
-          image: AssetImage('asset/images/logo.png'),
+          width: 127.w,
+          height: 125.h,
+          image: const AssetImage('asset/images/logo.png'),
         ),
       ),
     );

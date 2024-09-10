@@ -130,7 +130,7 @@ class _JhCollapseViewState extends State<JhCollapseView> {
       w = Row(
         crossAxisAlignment: widget.titleCrossAxisAlignment,
         children: [
-          Icon(isExpand ? Icons.arrow_drop_down : Icons.arrow_right, size: 22, color: widget.arrowColor),
+          Icon(isExpand ? Icons.arrow_drop_down : Icons.arrow_right, size: 44, color: widget.arrowColor),
           Expanded(child: widget.titleWidget ?? _title(titleStyle)),
           // Icon(isExpand ? Icons.arrow_drop_down : Icons.arrow_drop_up, size: 22, color: widget.arrowColor),
         ],

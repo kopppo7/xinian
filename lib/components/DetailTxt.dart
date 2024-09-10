@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:designer/util/color_util.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class DetailTxt extends StatelessWidget {
   final String title;
@@ -13,6 +14,7 @@ class DetailTxt extends StatelessWidget {
         children: [
           Container(
             alignment: Alignment.topLeft,
+            margin: EdgeInsets.fromLTRB(5.w, 20.h, 0, 8.h),
             child: Text(
               title,
               style: TextStyle(
@@ -23,10 +25,10 @@ class DetailTxt extends StatelessWidget {
           Container(
             width: double.infinity,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(13.0),
+              borderRadius: BorderRadius.circular(13.r),
               color: const Color(0xFFF1E8D1),
             ),
-            padding: const EdgeInsets.all(17.0),
+            padding: EdgeInsets.all(17.w),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -34,43 +36,44 @@ class DetailTxt extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Container(
+                      margin: EdgeInsets.fromLTRB(5.w, 20.h, 0, 8.h),
                       alignment: Alignment.topLeft,
-                      child: const Text(
+                      child: Text(
                         '姓名',
                         style: TextStyle(
                           color: Colors.black,
-                          fontSize: 14.0,
+                          fontSize: 14.sp,
                         ),
                       ),
                     ),
-                    const Text(
+                    Text(
                       '张宇',
                       style: TextStyle(
                         color: Colors.black,
-                        fontSize: 14.0,
+                        fontSize: 14.sp,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 5.0),
-                const Row(
+                SizedBox(height: 5.h),
+                Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
                       '性别',
                       style: TextStyle(
                         color: Colors.black,
-                        fontSize: 14.0,
+                        fontSize: 14.sp,
                       ),
                     ),
                     SizedBox(
-                      width: 165.0,
+                      width: 165.w,
                       child: Text(
                         '女女女女女女女女女女女女女女女女女女女女女女女女女女女女女女女女',
                         style: TextStyle(
                           color: Colors.black,
-                          fontSize: 14.0,
+                          fontSize: 14.sp,
                           fontWeight: FontWeight.w500,
                           overflow: TextOverflow.clip,
                         ),
@@ -79,21 +82,21 @@ class DetailTxt extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 5.0),
-                const Row(
+                Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
                       '出生时间',
                       style: TextStyle(
                         color: Colors.black,
-                        fontSize: 14.0,
+                        fontSize: 14.sp,
                       ),
                     ),
                     Text(
                       '农历1987年4月15日西时生',
                       style: TextStyle(
                         color: Colors.black,
-                        fontSize: 14.0,
+                        fontSize: 14.sp,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
