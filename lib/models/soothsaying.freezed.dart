@@ -20,16 +20,26 @@ Soothsaying _$SoothsayingFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$Soothsaying {
-  String? get name => throw _privateConstructorUsedError;
-  String? get gender => throw _privateConstructorUsedError;
-  String? get birthday => throw _privateConstructorUsedError;
-  String? get lunarCalendar => throw _privateConstructorUsedError;
-  String? get eightCharacters => throw _privateConstructorUsedError;
-  String? get fiveElements => throw _privateConstructorUsedError;
-  Wuxingliliang? get wuxingliliang => throw _privateConstructorUsedError;
-  Riganrenge? get riganrenge => throw _privateConstructorUsedError;
-  Riganlunming? get riganlunming => throw _privateConstructorUsedError;
-  Zonghemingpan? get zonghemingpan => throw _privateConstructorUsedError;
+  @JsonKey(name: "birthday")
+  String get birthday => throw _privateConstructorUsedError;
+  @JsonKey(name: "eight_characters")
+  String get eightCharacters => throw _privateConstructorUsedError;
+  @JsonKey(name: "five_elements")
+  String get fiveElements => throw _privateConstructorUsedError;
+  @JsonKey(name: "gender")
+  int get gender => throw _privateConstructorUsedError;
+  @JsonKey(name: "lunar_calendar")
+  String get lunarCalendar => throw _privateConstructorUsedError;
+  @JsonKey(name: "name")
+  String get name => throw _privateConstructorUsedError;
+  @JsonKey(name: "riganlunming")
+  Riganlunming get riganlunming => throw _privateConstructorUsedError;
+  @JsonKey(name: "riganrenge")
+  Riganrenge get riganrenge => throw _privateConstructorUsedError;
+  @JsonKey(name: "wuxingliliang")
+  Wuxingliliang get wuxingliliang => throw _privateConstructorUsedError;
+  @JsonKey(name: "zonghemingpan")
+  Zonghemingpan get zonghemingpan => throw _privateConstructorUsedError;
 
   /// Serializes this Soothsaying to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -48,21 +58,21 @@ abstract class $SoothsayingCopyWith<$Res> {
       _$SoothsayingCopyWithImpl<$Res, Soothsaying>;
   @useResult
   $Res call(
-      {String? name,
-      String? gender,
-      String? birthday,
-      String? lunarCalendar,
-      String? eightCharacters,
-      String? fiveElements,
-      Wuxingliliang? wuxingliliang,
-      Riganrenge? riganrenge,
-      Riganlunming? riganlunming,
-      Zonghemingpan? zonghemingpan});
+      {@JsonKey(name: "birthday") String birthday,
+      @JsonKey(name: "eight_characters") String eightCharacters,
+      @JsonKey(name: "five_elements") String fiveElements,
+      @JsonKey(name: "gender") int gender,
+      @JsonKey(name: "lunar_calendar") String lunarCalendar,
+      @JsonKey(name: "name") String name,
+      @JsonKey(name: "riganlunming") Riganlunming riganlunming,
+      @JsonKey(name: "riganrenge") Riganrenge riganrenge,
+      @JsonKey(name: "wuxingliliang") Wuxingliliang wuxingliliang,
+      @JsonKey(name: "zonghemingpan") Zonghemingpan zonghemingpan});
 
-  $WuxingliliangCopyWith<$Res>? get wuxingliliang;
-  $RiganrengeCopyWith<$Res>? get riganrenge;
-  $RiganlunmingCopyWith<$Res>? get riganlunming;
-  $ZonghemingpanCopyWith<$Res>? get zonghemingpan;
+  $RiganlunmingCopyWith<$Res> get riganlunming;
+  $RiganrengeCopyWith<$Res> get riganrenge;
+  $WuxingliliangCopyWith<$Res> get wuxingliliang;
+  $ZonghemingpanCopyWith<$Res> get zonghemingpan;
 }
 
 /// @nodoc
@@ -80,58 +90,58 @@ class _$SoothsayingCopyWithImpl<$Res, $Val extends Soothsaying>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? name = freezed,
-    Object? gender = freezed,
-    Object? birthday = freezed,
-    Object? lunarCalendar = freezed,
-    Object? eightCharacters = freezed,
-    Object? fiveElements = freezed,
-    Object? wuxingliliang = freezed,
-    Object? riganrenge = freezed,
-    Object? riganlunming = freezed,
-    Object? zonghemingpan = freezed,
+    Object? birthday = null,
+    Object? eightCharacters = null,
+    Object? fiveElements = null,
+    Object? gender = null,
+    Object? lunarCalendar = null,
+    Object? name = null,
+    Object? riganlunming = null,
+    Object? riganrenge = null,
+    Object? wuxingliliang = null,
+    Object? zonghemingpan = null,
   }) {
     return _then(_value.copyWith(
-      name: freezed == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String?,
-      gender: freezed == gender
-          ? _value.gender
-          : gender // ignore: cast_nullable_to_non_nullable
-              as String?,
-      birthday: freezed == birthday
+      birthday: null == birthday
           ? _value.birthday
           : birthday // ignore: cast_nullable_to_non_nullable
-              as String?,
-      lunarCalendar: freezed == lunarCalendar
-          ? _value.lunarCalendar
-          : lunarCalendar // ignore: cast_nullable_to_non_nullable
-              as String?,
-      eightCharacters: freezed == eightCharacters
+              as String,
+      eightCharacters: null == eightCharacters
           ? _value.eightCharacters
           : eightCharacters // ignore: cast_nullable_to_non_nullable
-              as String?,
-      fiveElements: freezed == fiveElements
+              as String,
+      fiveElements: null == fiveElements
           ? _value.fiveElements
           : fiveElements // ignore: cast_nullable_to_non_nullable
-              as String?,
-      wuxingliliang: freezed == wuxingliliang
-          ? _value.wuxingliliang
-          : wuxingliliang // ignore: cast_nullable_to_non_nullable
-              as Wuxingliliang?,
-      riganrenge: freezed == riganrenge
-          ? _value.riganrenge
-          : riganrenge // ignore: cast_nullable_to_non_nullable
-              as Riganrenge?,
-      riganlunming: freezed == riganlunming
+              as String,
+      gender: null == gender
+          ? _value.gender
+          : gender // ignore: cast_nullable_to_non_nullable
+              as int,
+      lunarCalendar: null == lunarCalendar
+          ? _value.lunarCalendar
+          : lunarCalendar // ignore: cast_nullable_to_non_nullable
+              as String,
+      name: null == name
+          ? _value.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String,
+      riganlunming: null == riganlunming
           ? _value.riganlunming
           : riganlunming // ignore: cast_nullable_to_non_nullable
-              as Riganlunming?,
-      zonghemingpan: freezed == zonghemingpan
+              as Riganlunming,
+      riganrenge: null == riganrenge
+          ? _value.riganrenge
+          : riganrenge // ignore: cast_nullable_to_non_nullable
+              as Riganrenge,
+      wuxingliliang: null == wuxingliliang
+          ? _value.wuxingliliang
+          : wuxingliliang // ignore: cast_nullable_to_non_nullable
+              as Wuxingliliang,
+      zonghemingpan: null == zonghemingpan
           ? _value.zonghemingpan
           : zonghemingpan // ignore: cast_nullable_to_non_nullable
-              as Zonghemingpan?,
+              as Zonghemingpan,
     ) as $Val);
   }
 
@@ -139,40 +149,8 @@ class _$SoothsayingCopyWithImpl<$Res, $Val extends Soothsaying>
   /// with the given fields replaced by the non-null parameter values.
   @override
   @pragma('vm:prefer-inline')
-  $WuxingliliangCopyWith<$Res>? get wuxingliliang {
-    if (_value.wuxingliliang == null) {
-      return null;
-    }
-
-    return $WuxingliliangCopyWith<$Res>(_value.wuxingliliang!, (value) {
-      return _then(_value.copyWith(wuxingliliang: value) as $Val);
-    });
-  }
-
-  /// Create a copy of Soothsaying
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $RiganrengeCopyWith<$Res>? get riganrenge {
-    if (_value.riganrenge == null) {
-      return null;
-    }
-
-    return $RiganrengeCopyWith<$Res>(_value.riganrenge!, (value) {
-      return _then(_value.copyWith(riganrenge: value) as $Val);
-    });
-  }
-
-  /// Create a copy of Soothsaying
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $RiganlunmingCopyWith<$Res>? get riganlunming {
-    if (_value.riganlunming == null) {
-      return null;
-    }
-
-    return $RiganlunmingCopyWith<$Res>(_value.riganlunming!, (value) {
+  $RiganlunmingCopyWith<$Res> get riganlunming {
+    return $RiganlunmingCopyWith<$Res>(_value.riganlunming, (value) {
       return _then(_value.copyWith(riganlunming: value) as $Val);
     });
   }
@@ -181,12 +159,28 @@ class _$SoothsayingCopyWithImpl<$Res, $Val extends Soothsaying>
   /// with the given fields replaced by the non-null parameter values.
   @override
   @pragma('vm:prefer-inline')
-  $ZonghemingpanCopyWith<$Res>? get zonghemingpan {
-    if (_value.zonghemingpan == null) {
-      return null;
-    }
+  $RiganrengeCopyWith<$Res> get riganrenge {
+    return $RiganrengeCopyWith<$Res>(_value.riganrenge, (value) {
+      return _then(_value.copyWith(riganrenge: value) as $Val);
+    });
+  }
 
-    return $ZonghemingpanCopyWith<$Res>(_value.zonghemingpan!, (value) {
+  /// Create a copy of Soothsaying
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $WuxingliliangCopyWith<$Res> get wuxingliliang {
+    return $WuxingliliangCopyWith<$Res>(_value.wuxingliliang, (value) {
+      return _then(_value.copyWith(wuxingliliang: value) as $Val);
+    });
+  }
+
+  /// Create a copy of Soothsaying
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $ZonghemingpanCopyWith<$Res> get zonghemingpan {
+    return $ZonghemingpanCopyWith<$Res>(_value.zonghemingpan, (value) {
       return _then(_value.copyWith(zonghemingpan: value) as $Val);
     });
   }
@@ -201,25 +195,25 @@ abstract class _$$SoothsayingImplCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {String? name,
-      String? gender,
-      String? birthday,
-      String? lunarCalendar,
-      String? eightCharacters,
-      String? fiveElements,
-      Wuxingliliang? wuxingliliang,
-      Riganrenge? riganrenge,
-      Riganlunming? riganlunming,
-      Zonghemingpan? zonghemingpan});
+      {@JsonKey(name: "birthday") String birthday,
+      @JsonKey(name: "eight_characters") String eightCharacters,
+      @JsonKey(name: "five_elements") String fiveElements,
+      @JsonKey(name: "gender") int gender,
+      @JsonKey(name: "lunar_calendar") String lunarCalendar,
+      @JsonKey(name: "name") String name,
+      @JsonKey(name: "riganlunming") Riganlunming riganlunming,
+      @JsonKey(name: "riganrenge") Riganrenge riganrenge,
+      @JsonKey(name: "wuxingliliang") Wuxingliliang wuxingliliang,
+      @JsonKey(name: "zonghemingpan") Zonghemingpan zonghemingpan});
 
   @override
-  $WuxingliliangCopyWith<$Res>? get wuxingliliang;
+  $RiganlunmingCopyWith<$Res> get riganlunming;
   @override
-  $RiganrengeCopyWith<$Res>? get riganrenge;
+  $RiganrengeCopyWith<$Res> get riganrenge;
   @override
-  $RiganlunmingCopyWith<$Res>? get riganlunming;
+  $WuxingliliangCopyWith<$Res> get wuxingliliang;
   @override
-  $ZonghemingpanCopyWith<$Res>? get zonghemingpan;
+  $ZonghemingpanCopyWith<$Res> get zonghemingpan;
 }
 
 /// @nodoc
@@ -235,58 +229,58 @@ class __$$SoothsayingImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? name = freezed,
-    Object? gender = freezed,
-    Object? birthday = freezed,
-    Object? lunarCalendar = freezed,
-    Object? eightCharacters = freezed,
-    Object? fiveElements = freezed,
-    Object? wuxingliliang = freezed,
-    Object? riganrenge = freezed,
-    Object? riganlunming = freezed,
-    Object? zonghemingpan = freezed,
+    Object? birthday = null,
+    Object? eightCharacters = null,
+    Object? fiveElements = null,
+    Object? gender = null,
+    Object? lunarCalendar = null,
+    Object? name = null,
+    Object? riganlunming = null,
+    Object? riganrenge = null,
+    Object? wuxingliliang = null,
+    Object? zonghemingpan = null,
   }) {
     return _then(_$SoothsayingImpl(
-      name: freezed == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String?,
-      gender: freezed == gender
-          ? _value.gender
-          : gender // ignore: cast_nullable_to_non_nullable
-              as String?,
-      birthday: freezed == birthday
+      birthday: null == birthday
           ? _value.birthday
           : birthday // ignore: cast_nullable_to_non_nullable
-              as String?,
-      lunarCalendar: freezed == lunarCalendar
-          ? _value.lunarCalendar
-          : lunarCalendar // ignore: cast_nullable_to_non_nullable
-              as String?,
-      eightCharacters: freezed == eightCharacters
+              as String,
+      eightCharacters: null == eightCharacters
           ? _value.eightCharacters
           : eightCharacters // ignore: cast_nullable_to_non_nullable
-              as String?,
-      fiveElements: freezed == fiveElements
+              as String,
+      fiveElements: null == fiveElements
           ? _value.fiveElements
           : fiveElements // ignore: cast_nullable_to_non_nullable
-              as String?,
-      wuxingliliang: freezed == wuxingliliang
-          ? _value.wuxingliliang
-          : wuxingliliang // ignore: cast_nullable_to_non_nullable
-              as Wuxingliliang?,
-      riganrenge: freezed == riganrenge
-          ? _value.riganrenge
-          : riganrenge // ignore: cast_nullable_to_non_nullable
-              as Riganrenge?,
-      riganlunming: freezed == riganlunming
+              as String,
+      gender: null == gender
+          ? _value.gender
+          : gender // ignore: cast_nullable_to_non_nullable
+              as int,
+      lunarCalendar: null == lunarCalendar
+          ? _value.lunarCalendar
+          : lunarCalendar // ignore: cast_nullable_to_non_nullable
+              as String,
+      name: null == name
+          ? _value.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String,
+      riganlunming: null == riganlunming
           ? _value.riganlunming
           : riganlunming // ignore: cast_nullable_to_non_nullable
-              as Riganlunming?,
-      zonghemingpan: freezed == zonghemingpan
+              as Riganlunming,
+      riganrenge: null == riganrenge
+          ? _value.riganrenge
+          : riganrenge // ignore: cast_nullable_to_non_nullable
+              as Riganrenge,
+      wuxingliliang: null == wuxingliliang
+          ? _value.wuxingliliang
+          : wuxingliliang // ignore: cast_nullable_to_non_nullable
+              as Wuxingliliang,
+      zonghemingpan: null == zonghemingpan
           ? _value.zonghemingpan
           : zonghemingpan // ignore: cast_nullable_to_non_nullable
-              as Zonghemingpan?,
+              as Zonghemingpan,
     ));
   }
 }
@@ -295,44 +289,54 @@ class __$$SoothsayingImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$SoothsayingImpl implements _Soothsaying {
   const _$SoothsayingImpl(
-      {this.name,
-      this.gender,
-      this.birthday,
-      this.lunarCalendar,
-      this.eightCharacters,
-      this.fiveElements,
-      this.wuxingliliang,
-      this.riganrenge,
-      this.riganlunming,
-      this.zonghemingpan});
+      {@JsonKey(name: "birthday") required this.birthday,
+      @JsonKey(name: "eight_characters") required this.eightCharacters,
+      @JsonKey(name: "five_elements") required this.fiveElements,
+      @JsonKey(name: "gender") required this.gender,
+      @JsonKey(name: "lunar_calendar") required this.lunarCalendar,
+      @JsonKey(name: "name") required this.name,
+      @JsonKey(name: "riganlunming") required this.riganlunming,
+      @JsonKey(name: "riganrenge") required this.riganrenge,
+      @JsonKey(name: "wuxingliliang") required this.wuxingliliang,
+      @JsonKey(name: "zonghemingpan") required this.zonghemingpan});
 
   factory _$SoothsayingImpl.fromJson(Map<String, dynamic> json) =>
       _$$SoothsayingImplFromJson(json);
 
   @override
-  final String? name;
+  @JsonKey(name: "birthday")
+  final String birthday;
   @override
-  final String? gender;
+  @JsonKey(name: "eight_characters")
+  final String eightCharacters;
   @override
-  final String? birthday;
+  @JsonKey(name: "five_elements")
+  final String fiveElements;
   @override
-  final String? lunarCalendar;
+  @JsonKey(name: "gender")
+  final int gender;
   @override
-  final String? eightCharacters;
+  @JsonKey(name: "lunar_calendar")
+  final String lunarCalendar;
   @override
-  final String? fiveElements;
+  @JsonKey(name: "name")
+  final String name;
   @override
-  final Wuxingliliang? wuxingliliang;
+  @JsonKey(name: "riganlunming")
+  final Riganlunming riganlunming;
   @override
-  final Riganrenge? riganrenge;
+  @JsonKey(name: "riganrenge")
+  final Riganrenge riganrenge;
   @override
-  final Riganlunming? riganlunming;
+  @JsonKey(name: "wuxingliliang")
+  final Wuxingliliang wuxingliliang;
   @override
-  final Zonghemingpan? zonghemingpan;
+  @JsonKey(name: "zonghemingpan")
+  final Zonghemingpan zonghemingpan;
 
   @override
   String toString() {
-    return 'Soothsaying(name: $name, gender: $gender, birthday: $birthday, lunarCalendar: $lunarCalendar, eightCharacters: $eightCharacters, fiveElements: $fiveElements, wuxingliliang: $wuxingliliang, riganrenge: $riganrenge, riganlunming: $riganlunming, zonghemingpan: $zonghemingpan)';
+    return 'Soothsaying(birthday: $birthday, eightCharacters: $eightCharacters, fiveElements: $fiveElements, gender: $gender, lunarCalendar: $lunarCalendar, name: $name, riganlunming: $riganlunming, riganrenge: $riganrenge, wuxingliliang: $wuxingliliang, zonghemingpan: $zonghemingpan)';
   }
 
   @override
@@ -340,22 +344,22 @@ class _$SoothsayingImpl implements _Soothsaying {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$SoothsayingImpl &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.gender, gender) || other.gender == gender) &&
             (identical(other.birthday, birthday) ||
                 other.birthday == birthday) &&
-            (identical(other.lunarCalendar, lunarCalendar) ||
-                other.lunarCalendar == lunarCalendar) &&
             (identical(other.eightCharacters, eightCharacters) ||
                 other.eightCharacters == eightCharacters) &&
             (identical(other.fiveElements, fiveElements) ||
                 other.fiveElements == fiveElements) &&
-            (identical(other.wuxingliliang, wuxingliliang) ||
-                other.wuxingliliang == wuxingliliang) &&
-            (identical(other.riganrenge, riganrenge) ||
-                other.riganrenge == riganrenge) &&
+            (identical(other.gender, gender) || other.gender == gender) &&
+            (identical(other.lunarCalendar, lunarCalendar) ||
+                other.lunarCalendar == lunarCalendar) &&
+            (identical(other.name, name) || other.name == name) &&
             (identical(other.riganlunming, riganlunming) ||
                 other.riganlunming == riganlunming) &&
+            (identical(other.riganrenge, riganrenge) ||
+                other.riganrenge == riganrenge) &&
+            (identical(other.wuxingliliang, wuxingliliang) ||
+                other.wuxingliliang == wuxingliliang) &&
             (identical(other.zonghemingpan, zonghemingpan) ||
                 other.zonghemingpan == zonghemingpan));
   }
@@ -364,15 +368,15 @@ class _$SoothsayingImpl implements _Soothsaying {
   @override
   int get hashCode => Object.hash(
       runtimeType,
-      name,
-      gender,
       birthday,
-      lunarCalendar,
       eightCharacters,
       fiveElements,
-      wuxingliliang,
-      riganrenge,
+      gender,
+      lunarCalendar,
+      name,
       riganlunming,
+      riganrenge,
+      wuxingliliang,
       zonghemingpan);
 
   /// Create a copy of Soothsaying
@@ -393,40 +397,52 @@ class _$SoothsayingImpl implements _Soothsaying {
 
 abstract class _Soothsaying implements Soothsaying {
   const factory _Soothsaying(
-      {final String? name,
-      final String? gender,
-      final String? birthday,
-      final String? lunarCalendar,
-      final String? eightCharacters,
-      final String? fiveElements,
-      final Wuxingliliang? wuxingliliang,
-      final Riganrenge? riganrenge,
-      final Riganlunming? riganlunming,
-      final Zonghemingpan? zonghemingpan}) = _$SoothsayingImpl;
+      {@JsonKey(name: "birthday") required final String birthday,
+      @JsonKey(name: "eight_characters") required final String eightCharacters,
+      @JsonKey(name: "five_elements") required final String fiveElements,
+      @JsonKey(name: "gender") required final int gender,
+      @JsonKey(name: "lunar_calendar") required final String lunarCalendar,
+      @JsonKey(name: "name") required final String name,
+      @JsonKey(name: "riganlunming") required final Riganlunming riganlunming,
+      @JsonKey(name: "riganrenge") required final Riganrenge riganrenge,
+      @JsonKey(name: "wuxingliliang")
+      required final Wuxingliliang wuxingliliang,
+      @JsonKey(name: "zonghemingpan")
+      required final Zonghemingpan zonghemingpan}) = _$SoothsayingImpl;
 
   factory _Soothsaying.fromJson(Map<String, dynamic> json) =
       _$SoothsayingImpl.fromJson;
 
   @override
-  String? get name;
+  @JsonKey(name: "birthday")
+  String get birthday;
   @override
-  String? get gender;
+  @JsonKey(name: "eight_characters")
+  String get eightCharacters;
   @override
-  String? get birthday;
+  @JsonKey(name: "five_elements")
+  String get fiveElements;
   @override
-  String? get lunarCalendar;
+  @JsonKey(name: "gender")
+  int get gender;
   @override
-  String? get eightCharacters;
+  @JsonKey(name: "lunar_calendar")
+  String get lunarCalendar;
   @override
-  String? get fiveElements;
+  @JsonKey(name: "name")
+  String get name;
   @override
-  Wuxingliliang? get wuxingliliang;
+  @JsonKey(name: "riganlunming")
+  Riganlunming get riganlunming;
   @override
-  Riganrenge? get riganrenge;
+  @JsonKey(name: "riganrenge")
+  Riganrenge get riganrenge;
   @override
-  Riganlunming? get riganlunming;
+  @JsonKey(name: "wuxingliliang")
+  Wuxingliliang get wuxingliliang;
   @override
-  Zonghemingpan? get zonghemingpan;
+  @JsonKey(name: "zonghemingpan")
+  Zonghemingpan get zonghemingpan;
 
   /// Create a copy of Soothsaying
   /// with the given fields replaced by the non-null parameter values.
@@ -442,11 +458,16 @@ Riganlunming _$RiganlunmingFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$Riganlunming {
-  String? get xinggejiexi => throw _privateConstructorUsedError;
-  String? get aiqingjiexi => throw _privateConstructorUsedError;
-  String? get shiyejiexi => throw _privateConstructorUsedError;
-  String? get caiyunjiexi => throw _privateConstructorUsedError;
-  String? get jiankangjiexi => throw _privateConstructorUsedError;
+  @JsonKey(name: "aiqingjiexi")
+  String get aiqingjiexi => throw _privateConstructorUsedError;
+  @JsonKey(name: "caiyunjiexi")
+  String get caiyunjiexi => throw _privateConstructorUsedError;
+  @JsonKey(name: "jiankangjiexi")
+  String get jiankangjiexi => throw _privateConstructorUsedError;
+  @JsonKey(name: "shiyejiexi")
+  String get shiyejiexi => throw _privateConstructorUsedError;
+  @JsonKey(name: "xinggejiexi")
+  String get xinggejiexi => throw _privateConstructorUsedError;
 
   /// Serializes this Riganlunming to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -465,11 +486,11 @@ abstract class $RiganlunmingCopyWith<$Res> {
       _$RiganlunmingCopyWithImpl<$Res, Riganlunming>;
   @useResult
   $Res call(
-      {String? xinggejiexi,
-      String? aiqingjiexi,
-      String? shiyejiexi,
-      String? caiyunjiexi,
-      String? jiankangjiexi});
+      {@JsonKey(name: "aiqingjiexi") String aiqingjiexi,
+      @JsonKey(name: "caiyunjiexi") String caiyunjiexi,
+      @JsonKey(name: "jiankangjiexi") String jiankangjiexi,
+      @JsonKey(name: "shiyejiexi") String shiyejiexi,
+      @JsonKey(name: "xinggejiexi") String xinggejiexi});
 }
 
 /// @nodoc
@@ -487,33 +508,33 @@ class _$RiganlunmingCopyWithImpl<$Res, $Val extends Riganlunming>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? xinggejiexi = freezed,
-    Object? aiqingjiexi = freezed,
-    Object? shiyejiexi = freezed,
-    Object? caiyunjiexi = freezed,
-    Object? jiankangjiexi = freezed,
+    Object? aiqingjiexi = null,
+    Object? caiyunjiexi = null,
+    Object? jiankangjiexi = null,
+    Object? shiyejiexi = null,
+    Object? xinggejiexi = null,
   }) {
     return _then(_value.copyWith(
-      xinggejiexi: freezed == xinggejiexi
-          ? _value.xinggejiexi
-          : xinggejiexi // ignore: cast_nullable_to_non_nullable
-              as String?,
-      aiqingjiexi: freezed == aiqingjiexi
+      aiqingjiexi: null == aiqingjiexi
           ? _value.aiqingjiexi
           : aiqingjiexi // ignore: cast_nullable_to_non_nullable
-              as String?,
-      shiyejiexi: freezed == shiyejiexi
-          ? _value.shiyejiexi
-          : shiyejiexi // ignore: cast_nullable_to_non_nullable
-              as String?,
-      caiyunjiexi: freezed == caiyunjiexi
+              as String,
+      caiyunjiexi: null == caiyunjiexi
           ? _value.caiyunjiexi
           : caiyunjiexi // ignore: cast_nullable_to_non_nullable
-              as String?,
-      jiankangjiexi: freezed == jiankangjiexi
+              as String,
+      jiankangjiexi: null == jiankangjiexi
           ? _value.jiankangjiexi
           : jiankangjiexi // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as String,
+      shiyejiexi: null == shiyejiexi
+          ? _value.shiyejiexi
+          : shiyejiexi // ignore: cast_nullable_to_non_nullable
+              as String,
+      xinggejiexi: null == xinggejiexi
+          ? _value.xinggejiexi
+          : xinggejiexi // ignore: cast_nullable_to_non_nullable
+              as String,
     ) as $Val);
   }
 }
@@ -527,11 +548,11 @@ abstract class _$$RiganlunmingImplCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {String? xinggejiexi,
-      String? aiqingjiexi,
-      String? shiyejiexi,
-      String? caiyunjiexi,
-      String? jiankangjiexi});
+      {@JsonKey(name: "aiqingjiexi") String aiqingjiexi,
+      @JsonKey(name: "caiyunjiexi") String caiyunjiexi,
+      @JsonKey(name: "jiankangjiexi") String jiankangjiexi,
+      @JsonKey(name: "shiyejiexi") String shiyejiexi,
+      @JsonKey(name: "xinggejiexi") String xinggejiexi});
 }
 
 /// @nodoc
@@ -547,33 +568,33 @@ class __$$RiganlunmingImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? xinggejiexi = freezed,
-    Object? aiqingjiexi = freezed,
-    Object? shiyejiexi = freezed,
-    Object? caiyunjiexi = freezed,
-    Object? jiankangjiexi = freezed,
+    Object? aiqingjiexi = null,
+    Object? caiyunjiexi = null,
+    Object? jiankangjiexi = null,
+    Object? shiyejiexi = null,
+    Object? xinggejiexi = null,
   }) {
     return _then(_$RiganlunmingImpl(
-      xinggejiexi: freezed == xinggejiexi
-          ? _value.xinggejiexi
-          : xinggejiexi // ignore: cast_nullable_to_non_nullable
-              as String?,
-      aiqingjiexi: freezed == aiqingjiexi
+      aiqingjiexi: null == aiqingjiexi
           ? _value.aiqingjiexi
           : aiqingjiexi // ignore: cast_nullable_to_non_nullable
-              as String?,
-      shiyejiexi: freezed == shiyejiexi
-          ? _value.shiyejiexi
-          : shiyejiexi // ignore: cast_nullable_to_non_nullable
-              as String?,
-      caiyunjiexi: freezed == caiyunjiexi
+              as String,
+      caiyunjiexi: null == caiyunjiexi
           ? _value.caiyunjiexi
           : caiyunjiexi // ignore: cast_nullable_to_non_nullable
-              as String?,
-      jiankangjiexi: freezed == jiankangjiexi
+              as String,
+      jiankangjiexi: null == jiankangjiexi
           ? _value.jiankangjiexi
           : jiankangjiexi // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as String,
+      shiyejiexi: null == shiyejiexi
+          ? _value.shiyejiexi
+          : shiyejiexi // ignore: cast_nullable_to_non_nullable
+              as String,
+      xinggejiexi: null == xinggejiexi
+          ? _value.xinggejiexi
+          : xinggejiexi // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -582,29 +603,34 @@ class __$$RiganlunmingImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$RiganlunmingImpl implements _Riganlunming {
   const _$RiganlunmingImpl(
-      {this.xinggejiexi,
-      this.aiqingjiexi,
-      this.shiyejiexi,
-      this.caiyunjiexi,
-      this.jiankangjiexi});
+      {@JsonKey(name: "aiqingjiexi") required this.aiqingjiexi,
+      @JsonKey(name: "caiyunjiexi") required this.caiyunjiexi,
+      @JsonKey(name: "jiankangjiexi") required this.jiankangjiexi,
+      @JsonKey(name: "shiyejiexi") required this.shiyejiexi,
+      @JsonKey(name: "xinggejiexi") required this.xinggejiexi});
 
   factory _$RiganlunmingImpl.fromJson(Map<String, dynamic> json) =>
       _$$RiganlunmingImplFromJson(json);
 
   @override
-  final String? xinggejiexi;
+  @JsonKey(name: "aiqingjiexi")
+  final String aiqingjiexi;
   @override
-  final String? aiqingjiexi;
+  @JsonKey(name: "caiyunjiexi")
+  final String caiyunjiexi;
   @override
-  final String? shiyejiexi;
+  @JsonKey(name: "jiankangjiexi")
+  final String jiankangjiexi;
   @override
-  final String? caiyunjiexi;
+  @JsonKey(name: "shiyejiexi")
+  final String shiyejiexi;
   @override
-  final String? jiankangjiexi;
+  @JsonKey(name: "xinggejiexi")
+  final String xinggejiexi;
 
   @override
   String toString() {
-    return 'Riganlunming(xinggejiexi: $xinggejiexi, aiqingjiexi: $aiqingjiexi, shiyejiexi: $shiyejiexi, caiyunjiexi: $caiyunjiexi, jiankangjiexi: $jiankangjiexi)';
+    return 'Riganlunming(aiqingjiexi: $aiqingjiexi, caiyunjiexi: $caiyunjiexi, jiankangjiexi: $jiankangjiexi, shiyejiexi: $shiyejiexi, xinggejiexi: $xinggejiexi)';
   }
 
   @override
@@ -612,22 +638,22 @@ class _$RiganlunmingImpl implements _Riganlunming {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$RiganlunmingImpl &&
-            (identical(other.xinggejiexi, xinggejiexi) ||
-                other.xinggejiexi == xinggejiexi) &&
             (identical(other.aiqingjiexi, aiqingjiexi) ||
                 other.aiqingjiexi == aiqingjiexi) &&
-            (identical(other.shiyejiexi, shiyejiexi) ||
-                other.shiyejiexi == shiyejiexi) &&
             (identical(other.caiyunjiexi, caiyunjiexi) ||
                 other.caiyunjiexi == caiyunjiexi) &&
             (identical(other.jiankangjiexi, jiankangjiexi) ||
-                other.jiankangjiexi == jiankangjiexi));
+                other.jiankangjiexi == jiankangjiexi) &&
+            (identical(other.shiyejiexi, shiyejiexi) ||
+                other.shiyejiexi == shiyejiexi) &&
+            (identical(other.xinggejiexi, xinggejiexi) ||
+                other.xinggejiexi == xinggejiexi));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, xinggejiexi, aiqingjiexi,
-      shiyejiexi, caiyunjiexi, jiankangjiexi);
+  int get hashCode => Object.hash(runtimeType, aiqingjiexi, caiyunjiexi,
+      jiankangjiexi, shiyejiexi, xinggejiexi);
 
   /// Create a copy of Riganlunming
   /// with the given fields replaced by the non-null parameter values.
@@ -647,25 +673,31 @@ class _$RiganlunmingImpl implements _Riganlunming {
 
 abstract class _Riganlunming implements Riganlunming {
   const factory _Riganlunming(
-      {final String? xinggejiexi,
-      final String? aiqingjiexi,
-      final String? shiyejiexi,
-      final String? caiyunjiexi,
-      final String? jiankangjiexi}) = _$RiganlunmingImpl;
+          {@JsonKey(name: "aiqingjiexi") required final String aiqingjiexi,
+          @JsonKey(name: "caiyunjiexi") required final String caiyunjiexi,
+          @JsonKey(name: "jiankangjiexi") required final String jiankangjiexi,
+          @JsonKey(name: "shiyejiexi") required final String shiyejiexi,
+          @JsonKey(name: "xinggejiexi") required final String xinggejiexi}) =
+      _$RiganlunmingImpl;
 
   factory _Riganlunming.fromJson(Map<String, dynamic> json) =
       _$RiganlunmingImpl.fromJson;
 
   @override
-  String? get xinggejiexi;
+  @JsonKey(name: "aiqingjiexi")
+  String get aiqingjiexi;
   @override
-  String? get aiqingjiexi;
+  @JsonKey(name: "caiyunjiexi")
+  String get caiyunjiexi;
   @override
-  String? get shiyejiexi;
+  @JsonKey(name: "jiankangjiexi")
+  String get jiankangjiexi;
   @override
-  String? get caiyunjiexi;
+  @JsonKey(name: "shiyejiexi")
+  String get shiyejiexi;
   @override
-  String? get jiankangjiexi;
+  @JsonKey(name: "xinggejiexi")
+  String get xinggejiexi;
 
   /// Create a copy of Riganlunming
   /// with the given fields replaced by the non-null parameter values.
@@ -681,10 +713,14 @@ Riganrenge _$RiganrengeFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$Riganrenge {
-  String? get riganfenxi => throw _privateConstructorUsedError;
-  String? get riganrenge => throw _privateConstructorUsedError;
-  String? get ming => throw _privateConstructorUsedError;
-  String? get mingjieguo => throw _privateConstructorUsedError;
+  @JsonKey(name: "ming")
+  String get ming => throw _privateConstructorUsedError;
+  @JsonKey(name: "mingjieguo")
+  String get mingjieguo => throw _privateConstructorUsedError;
+  @JsonKey(name: "riganfenxi")
+  String get riganfenxi => throw _privateConstructorUsedError;
+  @JsonKey(name: "riganrenge")
+  String get riganrenge => throw _privateConstructorUsedError;
 
   /// Serializes this Riganrenge to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -703,10 +739,10 @@ abstract class $RiganrengeCopyWith<$Res> {
       _$RiganrengeCopyWithImpl<$Res, Riganrenge>;
   @useResult
   $Res call(
-      {String? riganfenxi,
-      String? riganrenge,
-      String? ming,
-      String? mingjieguo});
+      {@JsonKey(name: "ming") String ming,
+      @JsonKey(name: "mingjieguo") String mingjieguo,
+      @JsonKey(name: "riganfenxi") String riganfenxi,
+      @JsonKey(name: "riganrenge") String riganrenge});
 }
 
 /// @nodoc
@@ -724,28 +760,28 @@ class _$RiganrengeCopyWithImpl<$Res, $Val extends Riganrenge>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? riganfenxi = freezed,
-    Object? riganrenge = freezed,
-    Object? ming = freezed,
-    Object? mingjieguo = freezed,
+    Object? ming = null,
+    Object? mingjieguo = null,
+    Object? riganfenxi = null,
+    Object? riganrenge = null,
   }) {
     return _then(_value.copyWith(
-      riganfenxi: freezed == riganfenxi
-          ? _value.riganfenxi
-          : riganfenxi // ignore: cast_nullable_to_non_nullable
-              as String?,
-      riganrenge: freezed == riganrenge
-          ? _value.riganrenge
-          : riganrenge // ignore: cast_nullable_to_non_nullable
-              as String?,
-      ming: freezed == ming
+      ming: null == ming
           ? _value.ming
           : ming // ignore: cast_nullable_to_non_nullable
-              as String?,
-      mingjieguo: freezed == mingjieguo
+              as String,
+      mingjieguo: null == mingjieguo
           ? _value.mingjieguo
           : mingjieguo // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as String,
+      riganfenxi: null == riganfenxi
+          ? _value.riganfenxi
+          : riganfenxi // ignore: cast_nullable_to_non_nullable
+              as String,
+      riganrenge: null == riganrenge
+          ? _value.riganrenge
+          : riganrenge // ignore: cast_nullable_to_non_nullable
+              as String,
     ) as $Val);
   }
 }
@@ -759,10 +795,10 @@ abstract class _$$RiganrengeImplCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {String? riganfenxi,
-      String? riganrenge,
-      String? ming,
-      String? mingjieguo});
+      {@JsonKey(name: "ming") String ming,
+      @JsonKey(name: "mingjieguo") String mingjieguo,
+      @JsonKey(name: "riganfenxi") String riganfenxi,
+      @JsonKey(name: "riganrenge") String riganrenge});
 }
 
 /// @nodoc
@@ -778,28 +814,28 @@ class __$$RiganrengeImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? riganfenxi = freezed,
-    Object? riganrenge = freezed,
-    Object? ming = freezed,
-    Object? mingjieguo = freezed,
+    Object? ming = null,
+    Object? mingjieguo = null,
+    Object? riganfenxi = null,
+    Object? riganrenge = null,
   }) {
     return _then(_$RiganrengeImpl(
-      riganfenxi: freezed == riganfenxi
-          ? _value.riganfenxi
-          : riganfenxi // ignore: cast_nullable_to_non_nullable
-              as String?,
-      riganrenge: freezed == riganrenge
-          ? _value.riganrenge
-          : riganrenge // ignore: cast_nullable_to_non_nullable
-              as String?,
-      ming: freezed == ming
+      ming: null == ming
           ? _value.ming
           : ming // ignore: cast_nullable_to_non_nullable
-              as String?,
-      mingjieguo: freezed == mingjieguo
+              as String,
+      mingjieguo: null == mingjieguo
           ? _value.mingjieguo
           : mingjieguo // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as String,
+      riganfenxi: null == riganfenxi
+          ? _value.riganfenxi
+          : riganfenxi // ignore: cast_nullable_to_non_nullable
+              as String,
+      riganrenge: null == riganrenge
+          ? _value.riganrenge
+          : riganrenge // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -808,23 +844,30 @@ class __$$RiganrengeImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$RiganrengeImpl implements _Riganrenge {
   const _$RiganrengeImpl(
-      {this.riganfenxi, this.riganrenge, this.ming, this.mingjieguo});
+      {@JsonKey(name: "ming") required this.ming,
+      @JsonKey(name: "mingjieguo") required this.mingjieguo,
+      @JsonKey(name: "riganfenxi") required this.riganfenxi,
+      @JsonKey(name: "riganrenge") required this.riganrenge});
 
   factory _$RiganrengeImpl.fromJson(Map<String, dynamic> json) =>
       _$$RiganrengeImplFromJson(json);
 
   @override
-  final String? riganfenxi;
+  @JsonKey(name: "ming")
+  final String ming;
   @override
-  final String? riganrenge;
+  @JsonKey(name: "mingjieguo")
+  final String mingjieguo;
   @override
-  final String? ming;
+  @JsonKey(name: "riganfenxi")
+  final String riganfenxi;
   @override
-  final String? mingjieguo;
+  @JsonKey(name: "riganrenge")
+  final String riganrenge;
 
   @override
   String toString() {
-    return 'Riganrenge(riganfenxi: $riganfenxi, riganrenge: $riganrenge, ming: $ming, mingjieguo: $mingjieguo)';
+    return 'Riganrenge(ming: $ming, mingjieguo: $mingjieguo, riganfenxi: $riganfenxi, riganrenge: $riganrenge)';
   }
 
   @override
@@ -832,19 +875,19 @@ class _$RiganrengeImpl implements _Riganrenge {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$RiganrengeImpl &&
+            (identical(other.ming, ming) || other.ming == ming) &&
+            (identical(other.mingjieguo, mingjieguo) ||
+                other.mingjieguo == mingjieguo) &&
             (identical(other.riganfenxi, riganfenxi) ||
                 other.riganfenxi == riganfenxi) &&
             (identical(other.riganrenge, riganrenge) ||
-                other.riganrenge == riganrenge) &&
-            (identical(other.ming, ming) || other.ming == ming) &&
-            (identical(other.mingjieguo, mingjieguo) ||
-                other.mingjieguo == mingjieguo));
+                other.riganrenge == riganrenge));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode =>
-      Object.hash(runtimeType, riganfenxi, riganrenge, ming, mingjieguo);
+      Object.hash(runtimeType, ming, mingjieguo, riganfenxi, riganrenge);
 
   /// Create a copy of Riganrenge
   /// with the given fields replaced by the non-null parameter values.
@@ -864,22 +907,27 @@ class _$RiganrengeImpl implements _Riganrenge {
 
 abstract class _Riganrenge implements Riganrenge {
   const factory _Riganrenge(
-      {final String? riganfenxi,
-      final String? riganrenge,
-      final String? ming,
-      final String? mingjieguo}) = _$RiganrengeImpl;
+          {@JsonKey(name: "ming") required final String ming,
+          @JsonKey(name: "mingjieguo") required final String mingjieguo,
+          @JsonKey(name: "riganfenxi") required final String riganfenxi,
+          @JsonKey(name: "riganrenge") required final String riganrenge}) =
+      _$RiganrengeImpl;
 
   factory _Riganrenge.fromJson(Map<String, dynamic> json) =
       _$RiganrengeImpl.fromJson;
 
   @override
-  String? get riganfenxi;
+  @JsonKey(name: "ming")
+  String get ming;
   @override
-  String? get riganrenge;
+  @JsonKey(name: "mingjieguo")
+  String get mingjieguo;
   @override
-  String? get ming;
+  @JsonKey(name: "riganfenxi")
+  String get riganfenxi;
   @override
-  String? get mingjieguo;
+  @JsonKey(name: "riganrenge")
+  String get riganrenge;
 
   /// Create a copy of Riganrenge
   /// with the given fields replaced by the non-null parameter values.
@@ -895,9 +943,12 @@ Wuxingliliang _$WuxingliliangFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$Wuxingliliang {
-  String? get rizhuwuxing => throw _privateConstructorUsedError;
-  String? get shanyongshencankao => throw _privateConstructorUsedError;
-  String? get jielun => throw _privateConstructorUsedError;
+  @JsonKey(name: "jielun")
+  String get jielun => throw _privateConstructorUsedError;
+  @JsonKey(name: "rizhuwuxing")
+  String get rizhuwuxing => throw _privateConstructorUsedError;
+  @JsonKey(name: "shanyongshencankao")
+  String get shanyongshencankao => throw _privateConstructorUsedError;
 
   /// Serializes this Wuxingliliang to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -915,7 +966,10 @@ abstract class $WuxingliliangCopyWith<$Res> {
           Wuxingliliang value, $Res Function(Wuxingliliang) then) =
       _$WuxingliliangCopyWithImpl<$Res, Wuxingliliang>;
   @useResult
-  $Res call({String? rizhuwuxing, String? shanyongshencankao, String? jielun});
+  $Res call(
+      {@JsonKey(name: "jielun") String jielun,
+      @JsonKey(name: "rizhuwuxing") String rizhuwuxing,
+      @JsonKey(name: "shanyongshencankao") String shanyongshencankao});
 }
 
 /// @nodoc
@@ -933,23 +987,23 @@ class _$WuxingliliangCopyWithImpl<$Res, $Val extends Wuxingliliang>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? rizhuwuxing = freezed,
-    Object? shanyongshencankao = freezed,
-    Object? jielun = freezed,
+    Object? jielun = null,
+    Object? rizhuwuxing = null,
+    Object? shanyongshencankao = null,
   }) {
     return _then(_value.copyWith(
-      rizhuwuxing: freezed == rizhuwuxing
-          ? _value.rizhuwuxing
-          : rizhuwuxing // ignore: cast_nullable_to_non_nullable
-              as String?,
-      shanyongshencankao: freezed == shanyongshencankao
-          ? _value.shanyongshencankao
-          : shanyongshencankao // ignore: cast_nullable_to_non_nullable
-              as String?,
-      jielun: freezed == jielun
+      jielun: null == jielun
           ? _value.jielun
           : jielun // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as String,
+      rizhuwuxing: null == rizhuwuxing
+          ? _value.rizhuwuxing
+          : rizhuwuxing // ignore: cast_nullable_to_non_nullable
+              as String,
+      shanyongshencankao: null == shanyongshencankao
+          ? _value.shanyongshencankao
+          : shanyongshencankao // ignore: cast_nullable_to_non_nullable
+              as String,
     ) as $Val);
   }
 }
@@ -962,7 +1016,10 @@ abstract class _$$WuxingliliangImplCopyWith<$Res>
       __$$WuxingliliangImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String? rizhuwuxing, String? shanyongshencankao, String? jielun});
+  $Res call(
+      {@JsonKey(name: "jielun") String jielun,
+      @JsonKey(name: "rizhuwuxing") String rizhuwuxing,
+      @JsonKey(name: "shanyongshencankao") String shanyongshencankao});
 }
 
 /// @nodoc
@@ -978,23 +1035,23 @@ class __$$WuxingliliangImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? rizhuwuxing = freezed,
-    Object? shanyongshencankao = freezed,
-    Object? jielun = freezed,
+    Object? jielun = null,
+    Object? rizhuwuxing = null,
+    Object? shanyongshencankao = null,
   }) {
     return _then(_$WuxingliliangImpl(
-      rizhuwuxing: freezed == rizhuwuxing
-          ? _value.rizhuwuxing
-          : rizhuwuxing // ignore: cast_nullable_to_non_nullable
-              as String?,
-      shanyongshencankao: freezed == shanyongshencankao
-          ? _value.shanyongshencankao
-          : shanyongshencankao // ignore: cast_nullable_to_non_nullable
-              as String?,
-      jielun: freezed == jielun
+      jielun: null == jielun
           ? _value.jielun
           : jielun // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as String,
+      rizhuwuxing: null == rizhuwuxing
+          ? _value.rizhuwuxing
+          : rizhuwuxing // ignore: cast_nullable_to_non_nullable
+              as String,
+      shanyongshencankao: null == shanyongshencankao
+          ? _value.shanyongshencankao
+          : shanyongshencankao // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -1003,21 +1060,26 @@ class __$$WuxingliliangImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$WuxingliliangImpl implements _Wuxingliliang {
   const _$WuxingliliangImpl(
-      {this.rizhuwuxing, this.shanyongshencankao, this.jielun});
+      {@JsonKey(name: "jielun") required this.jielun,
+      @JsonKey(name: "rizhuwuxing") required this.rizhuwuxing,
+      @JsonKey(name: "shanyongshencankao") required this.shanyongshencankao});
 
   factory _$WuxingliliangImpl.fromJson(Map<String, dynamic> json) =>
       _$$WuxingliliangImplFromJson(json);
 
   @override
-  final String? rizhuwuxing;
+  @JsonKey(name: "jielun")
+  final String jielun;
   @override
-  final String? shanyongshencankao;
+  @JsonKey(name: "rizhuwuxing")
+  final String rizhuwuxing;
   @override
-  final String? jielun;
+  @JsonKey(name: "shanyongshencankao")
+  final String shanyongshencankao;
 
   @override
   String toString() {
-    return 'Wuxingliliang(rizhuwuxing: $rizhuwuxing, shanyongshencankao: $shanyongshencankao, jielun: $jielun)';
+    return 'Wuxingliliang(jielun: $jielun, rizhuwuxing: $rizhuwuxing, shanyongshencankao: $shanyongshencankao)';
   }
 
   @override
@@ -1025,17 +1087,17 @@ class _$WuxingliliangImpl implements _Wuxingliliang {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$WuxingliliangImpl &&
+            (identical(other.jielun, jielun) || other.jielun == jielun) &&
             (identical(other.rizhuwuxing, rizhuwuxing) ||
                 other.rizhuwuxing == rizhuwuxing) &&
             (identical(other.shanyongshencankao, shanyongshencankao) ||
-                other.shanyongshencankao == shanyongshencankao) &&
-            (identical(other.jielun, jielun) || other.jielun == jielun));
+                other.shanyongshencankao == shanyongshencankao));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode =>
-      Object.hash(runtimeType, rizhuwuxing, shanyongshencankao, jielun);
+      Object.hash(runtimeType, jielun, rizhuwuxing, shanyongshencankao);
 
   /// Create a copy of Wuxingliliang
   /// with the given fields replaced by the non-null parameter values.
@@ -1055,19 +1117,23 @@ class _$WuxingliliangImpl implements _Wuxingliliang {
 
 abstract class _Wuxingliliang implements Wuxingliliang {
   const factory _Wuxingliliang(
-      {final String? rizhuwuxing,
-      final String? shanyongshencankao,
-      final String? jielun}) = _$WuxingliliangImpl;
+      {@JsonKey(name: "jielun") required final String jielun,
+      @JsonKey(name: "rizhuwuxing") required final String rizhuwuxing,
+      @JsonKey(name: "shanyongshencankao")
+      required final String shanyongshencankao}) = _$WuxingliliangImpl;
 
   factory _Wuxingliliang.fromJson(Map<String, dynamic> json) =
       _$WuxingliliangImpl.fromJson;
 
   @override
-  String? get rizhuwuxing;
+  @JsonKey(name: "jielun")
+  String get jielun;
   @override
-  String? get shanyongshencankao;
+  @JsonKey(name: "rizhuwuxing")
+  String get rizhuwuxing;
   @override
-  String? get jielun;
+  @JsonKey(name: "shanyongshencankao")
+  String get shanyongshencankao;
 
   /// Create a copy of Wuxingliliang
   /// with the given fields replaced by the non-null parameter values.
@@ -1083,11 +1149,16 @@ Zonghemingpan _$ZonghemingpanFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$Zonghemingpan {
-  String? get wuxingzhixing => throw _privateConstructorUsedError;
-  String? get yicongshihangye => throw _privateConstructorUsedError;
-  Yuerishimingli? get yuerishimingli => throw _privateConstructorUsedError;
-  String? get shengxiaogexing => throw _privateConstructorUsedError;
-  String? get yunshi => throw _privateConstructorUsedError;
+  @JsonKey(name: "shengxiaogexing")
+  String get shengxiaogexing => throw _privateConstructorUsedError;
+  @JsonKey(name: "wuxingzhixing")
+  String get wuxingzhixing => throw _privateConstructorUsedError;
+  @JsonKey(name: "yicongshihangye")
+  String get yicongshihangye => throw _privateConstructorUsedError;
+  @JsonKey(name: "yuerishimingli")
+  Yuerishimingli get yuerishimingli => throw _privateConstructorUsedError;
+  @JsonKey(name: "yunshi")
+  String get yunshi => throw _privateConstructorUsedError;
 
   /// Serializes this Zonghemingpan to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -1106,13 +1177,13 @@ abstract class $ZonghemingpanCopyWith<$Res> {
       _$ZonghemingpanCopyWithImpl<$Res, Zonghemingpan>;
   @useResult
   $Res call(
-      {String? wuxingzhixing,
-      String? yicongshihangye,
-      Yuerishimingli? yuerishimingli,
-      String? shengxiaogexing,
-      String? yunshi});
+      {@JsonKey(name: "shengxiaogexing") String shengxiaogexing,
+      @JsonKey(name: "wuxingzhixing") String wuxingzhixing,
+      @JsonKey(name: "yicongshihangye") String yicongshihangye,
+      @JsonKey(name: "yuerishimingli") Yuerishimingli yuerishimingli,
+      @JsonKey(name: "yunshi") String yunshi});
 
-  $YuerishimingliCopyWith<$Res>? get yuerishimingli;
+  $YuerishimingliCopyWith<$Res> get yuerishimingli;
 }
 
 /// @nodoc
@@ -1130,33 +1201,33 @@ class _$ZonghemingpanCopyWithImpl<$Res, $Val extends Zonghemingpan>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? wuxingzhixing = freezed,
-    Object? yicongshihangye = freezed,
-    Object? yuerishimingli = freezed,
-    Object? shengxiaogexing = freezed,
-    Object? yunshi = freezed,
+    Object? shengxiaogexing = null,
+    Object? wuxingzhixing = null,
+    Object? yicongshihangye = null,
+    Object? yuerishimingli = null,
+    Object? yunshi = null,
   }) {
     return _then(_value.copyWith(
-      wuxingzhixing: freezed == wuxingzhixing
-          ? _value.wuxingzhixing
-          : wuxingzhixing // ignore: cast_nullable_to_non_nullable
-              as String?,
-      yicongshihangye: freezed == yicongshihangye
-          ? _value.yicongshihangye
-          : yicongshihangye // ignore: cast_nullable_to_non_nullable
-              as String?,
-      yuerishimingli: freezed == yuerishimingli
-          ? _value.yuerishimingli
-          : yuerishimingli // ignore: cast_nullable_to_non_nullable
-              as Yuerishimingli?,
-      shengxiaogexing: freezed == shengxiaogexing
+      shengxiaogexing: null == shengxiaogexing
           ? _value.shengxiaogexing
           : shengxiaogexing // ignore: cast_nullable_to_non_nullable
-              as String?,
-      yunshi: freezed == yunshi
+              as String,
+      wuxingzhixing: null == wuxingzhixing
+          ? _value.wuxingzhixing
+          : wuxingzhixing // ignore: cast_nullable_to_non_nullable
+              as String,
+      yicongshihangye: null == yicongshihangye
+          ? _value.yicongshihangye
+          : yicongshihangye // ignore: cast_nullable_to_non_nullable
+              as String,
+      yuerishimingli: null == yuerishimingli
+          ? _value.yuerishimingli
+          : yuerishimingli // ignore: cast_nullable_to_non_nullable
+              as Yuerishimingli,
+      yunshi: null == yunshi
           ? _value.yunshi
           : yunshi // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as String,
     ) as $Val);
   }
 
@@ -1164,12 +1235,8 @@ class _$ZonghemingpanCopyWithImpl<$Res, $Val extends Zonghemingpan>
   /// with the given fields replaced by the non-null parameter values.
   @override
   @pragma('vm:prefer-inline')
-  $YuerishimingliCopyWith<$Res>? get yuerishimingli {
-    if (_value.yuerishimingli == null) {
-      return null;
-    }
-
-    return $YuerishimingliCopyWith<$Res>(_value.yuerishimingli!, (value) {
+  $YuerishimingliCopyWith<$Res> get yuerishimingli {
+    return $YuerishimingliCopyWith<$Res>(_value.yuerishimingli, (value) {
       return _then(_value.copyWith(yuerishimingli: value) as $Val);
     });
   }
@@ -1184,14 +1251,14 @@ abstract class _$$ZonghemingpanImplCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {String? wuxingzhixing,
-      String? yicongshihangye,
-      Yuerishimingli? yuerishimingli,
-      String? shengxiaogexing,
-      String? yunshi});
+      {@JsonKey(name: "shengxiaogexing") String shengxiaogexing,
+      @JsonKey(name: "wuxingzhixing") String wuxingzhixing,
+      @JsonKey(name: "yicongshihangye") String yicongshihangye,
+      @JsonKey(name: "yuerishimingli") Yuerishimingli yuerishimingli,
+      @JsonKey(name: "yunshi") String yunshi});
 
   @override
-  $YuerishimingliCopyWith<$Res>? get yuerishimingli;
+  $YuerishimingliCopyWith<$Res> get yuerishimingli;
 }
 
 /// @nodoc
@@ -1207,33 +1274,33 @@ class __$$ZonghemingpanImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? wuxingzhixing = freezed,
-    Object? yicongshihangye = freezed,
-    Object? yuerishimingli = freezed,
-    Object? shengxiaogexing = freezed,
-    Object? yunshi = freezed,
+    Object? shengxiaogexing = null,
+    Object? wuxingzhixing = null,
+    Object? yicongshihangye = null,
+    Object? yuerishimingli = null,
+    Object? yunshi = null,
   }) {
     return _then(_$ZonghemingpanImpl(
-      wuxingzhixing: freezed == wuxingzhixing
-          ? _value.wuxingzhixing
-          : wuxingzhixing // ignore: cast_nullable_to_non_nullable
-              as String?,
-      yicongshihangye: freezed == yicongshihangye
-          ? _value.yicongshihangye
-          : yicongshihangye // ignore: cast_nullable_to_non_nullable
-              as String?,
-      yuerishimingli: freezed == yuerishimingli
-          ? _value.yuerishimingli
-          : yuerishimingli // ignore: cast_nullable_to_non_nullable
-              as Yuerishimingli?,
-      shengxiaogexing: freezed == shengxiaogexing
+      shengxiaogexing: null == shengxiaogexing
           ? _value.shengxiaogexing
           : shengxiaogexing // ignore: cast_nullable_to_non_nullable
-              as String?,
-      yunshi: freezed == yunshi
+              as String,
+      wuxingzhixing: null == wuxingzhixing
+          ? _value.wuxingzhixing
+          : wuxingzhixing // ignore: cast_nullable_to_non_nullable
+              as String,
+      yicongshihangye: null == yicongshihangye
+          ? _value.yicongshihangye
+          : yicongshihangye // ignore: cast_nullable_to_non_nullable
+              as String,
+      yuerishimingli: null == yuerishimingli
+          ? _value.yuerishimingli
+          : yuerishimingli // ignore: cast_nullable_to_non_nullable
+              as Yuerishimingli,
+      yunshi: null == yunshi
           ? _value.yunshi
           : yunshi // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as String,
     ));
   }
 }
@@ -1242,29 +1309,34 @@ class __$$ZonghemingpanImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$ZonghemingpanImpl implements _Zonghemingpan {
   const _$ZonghemingpanImpl(
-      {this.wuxingzhixing,
-      this.yicongshihangye,
-      this.yuerishimingli,
-      this.shengxiaogexing,
-      this.yunshi});
+      {@JsonKey(name: "shengxiaogexing") required this.shengxiaogexing,
+      @JsonKey(name: "wuxingzhixing") required this.wuxingzhixing,
+      @JsonKey(name: "yicongshihangye") required this.yicongshihangye,
+      @JsonKey(name: "yuerishimingli") required this.yuerishimingli,
+      @JsonKey(name: "yunshi") required this.yunshi});
 
   factory _$ZonghemingpanImpl.fromJson(Map<String, dynamic> json) =>
       _$$ZonghemingpanImplFromJson(json);
 
   @override
-  final String? wuxingzhixing;
+  @JsonKey(name: "shengxiaogexing")
+  final String shengxiaogexing;
   @override
-  final String? yicongshihangye;
+  @JsonKey(name: "wuxingzhixing")
+  final String wuxingzhixing;
   @override
-  final Yuerishimingli? yuerishimingli;
+  @JsonKey(name: "yicongshihangye")
+  final String yicongshihangye;
   @override
-  final String? shengxiaogexing;
+  @JsonKey(name: "yuerishimingli")
+  final Yuerishimingli yuerishimingli;
   @override
-  final String? yunshi;
+  @JsonKey(name: "yunshi")
+  final String yunshi;
 
   @override
   String toString() {
-    return 'Zonghemingpan(wuxingzhixing: $wuxingzhixing, yicongshihangye: $yicongshihangye, yuerishimingli: $yuerishimingli, shengxiaogexing: $shengxiaogexing, yunshi: $yunshi)';
+    return 'Zonghemingpan(shengxiaogexing: $shengxiaogexing, wuxingzhixing: $wuxingzhixing, yicongshihangye: $yicongshihangye, yuerishimingli: $yuerishimingli, yunshi: $yunshi)';
   }
 
   @override
@@ -1272,21 +1344,21 @@ class _$ZonghemingpanImpl implements _Zonghemingpan {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$ZonghemingpanImpl &&
+            (identical(other.shengxiaogexing, shengxiaogexing) ||
+                other.shengxiaogexing == shengxiaogexing) &&
             (identical(other.wuxingzhixing, wuxingzhixing) ||
                 other.wuxingzhixing == wuxingzhixing) &&
             (identical(other.yicongshihangye, yicongshihangye) ||
                 other.yicongshihangye == yicongshihangye) &&
             (identical(other.yuerishimingli, yuerishimingli) ||
                 other.yuerishimingli == yuerishimingli) &&
-            (identical(other.shengxiaogexing, shengxiaogexing) ||
-                other.shengxiaogexing == shengxiaogexing) &&
             (identical(other.yunshi, yunshi) || other.yunshi == yunshi));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, wuxingzhixing, yicongshihangye,
-      yuerishimingli, shengxiaogexing, yunshi);
+  int get hashCode => Object.hash(runtimeType, shengxiaogexing, wuxingzhixing,
+      yicongshihangye, yuerishimingli, yunshi);
 
   /// Create a copy of Zonghemingpan
   /// with the given fields replaced by the non-null parameter values.
@@ -1306,25 +1378,32 @@ class _$ZonghemingpanImpl implements _Zonghemingpan {
 
 abstract class _Zonghemingpan implements Zonghemingpan {
   const factory _Zonghemingpan(
-      {final String? wuxingzhixing,
-      final String? yicongshihangye,
-      final Yuerishimingli? yuerishimingli,
-      final String? shengxiaogexing,
-      final String? yunshi}) = _$ZonghemingpanImpl;
+      {@JsonKey(name: "shengxiaogexing") required final String shengxiaogexing,
+      @JsonKey(name: "wuxingzhixing") required final String wuxingzhixing,
+      @JsonKey(name: "yicongshihangye") required final String yicongshihangye,
+      @JsonKey(name: "yuerishimingli")
+      required final Yuerishimingli yuerishimingli,
+      @JsonKey(name: "yunshi")
+      required final String yunshi}) = _$ZonghemingpanImpl;
 
   factory _Zonghemingpan.fromJson(Map<String, dynamic> json) =
       _$ZonghemingpanImpl.fromJson;
 
   @override
-  String? get wuxingzhixing;
+  @JsonKey(name: "shengxiaogexing")
+  String get shengxiaogexing;
   @override
-  String? get yicongshihangye;
+  @JsonKey(name: "wuxingzhixing")
+  String get wuxingzhixing;
   @override
-  Yuerishimingli? get yuerishimingli;
+  @JsonKey(name: "yicongshihangye")
+  String get yicongshihangye;
   @override
-  String? get shengxiaogexing;
+  @JsonKey(name: "yuerishimingli")
+  Yuerishimingli get yuerishimingli;
   @override
-  String? get yunshi;
+  @JsonKey(name: "yunshi")
+  String get yunshi;
 
   /// Create a copy of Zonghemingpan
   /// with the given fields replaced by the non-null parameter values.
@@ -1340,9 +1419,12 @@ Yuerishimingli _$YuerishimingliFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$Yuerishimingli {
-  String? get yue => throw _privateConstructorUsedError;
-  String? get ri => throw _privateConstructorUsedError;
-  String? get shi => throw _privateConstructorUsedError;
+  @JsonKey(name: "ri")
+  String get ri => throw _privateConstructorUsedError;
+  @JsonKey(name: "shi")
+  String get shi => throw _privateConstructorUsedError;
+  @JsonKey(name: "yue")
+  String get yue => throw _privateConstructorUsedError;
 
   /// Serializes this Yuerishimingli to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -1360,7 +1442,10 @@ abstract class $YuerishimingliCopyWith<$Res> {
           Yuerishimingli value, $Res Function(Yuerishimingli) then) =
       _$YuerishimingliCopyWithImpl<$Res, Yuerishimingli>;
   @useResult
-  $Res call({String? yue, String? ri, String? shi});
+  $Res call(
+      {@JsonKey(name: "ri") String ri,
+      @JsonKey(name: "shi") String shi,
+      @JsonKey(name: "yue") String yue});
 }
 
 /// @nodoc
@@ -1378,23 +1463,23 @@ class _$YuerishimingliCopyWithImpl<$Res, $Val extends Yuerishimingli>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? yue = freezed,
-    Object? ri = freezed,
-    Object? shi = freezed,
+    Object? ri = null,
+    Object? shi = null,
+    Object? yue = null,
   }) {
     return _then(_value.copyWith(
-      yue: freezed == yue
-          ? _value.yue
-          : yue // ignore: cast_nullable_to_non_nullable
-              as String?,
-      ri: freezed == ri
+      ri: null == ri
           ? _value.ri
           : ri // ignore: cast_nullable_to_non_nullable
-              as String?,
-      shi: freezed == shi
+              as String,
+      shi: null == shi
           ? _value.shi
           : shi // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as String,
+      yue: null == yue
+          ? _value.yue
+          : yue // ignore: cast_nullable_to_non_nullable
+              as String,
     ) as $Val);
   }
 }
@@ -1407,7 +1492,10 @@ abstract class _$$YuerishimingliImplCopyWith<$Res>
       __$$YuerishimingliImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String? yue, String? ri, String? shi});
+  $Res call(
+      {@JsonKey(name: "ri") String ri,
+      @JsonKey(name: "shi") String shi,
+      @JsonKey(name: "yue") String yue});
 }
 
 /// @nodoc
@@ -1423,23 +1511,23 @@ class __$$YuerishimingliImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? yue = freezed,
-    Object? ri = freezed,
-    Object? shi = freezed,
+    Object? ri = null,
+    Object? shi = null,
+    Object? yue = null,
   }) {
     return _then(_$YuerishimingliImpl(
-      yue: freezed == yue
-          ? _value.yue
-          : yue // ignore: cast_nullable_to_non_nullable
-              as String?,
-      ri: freezed == ri
+      ri: null == ri
           ? _value.ri
           : ri // ignore: cast_nullable_to_non_nullable
-              as String?,
-      shi: freezed == shi
+              as String,
+      shi: null == shi
           ? _value.shi
           : shi // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as String,
+      yue: null == yue
+          ? _value.yue
+          : yue // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -1447,21 +1535,27 @@ class __$$YuerishimingliImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$YuerishimingliImpl implements _Yuerishimingli {
-  const _$YuerishimingliImpl({this.yue, this.ri, this.shi});
+  const _$YuerishimingliImpl(
+      {@JsonKey(name: "ri") required this.ri,
+      @JsonKey(name: "shi") required this.shi,
+      @JsonKey(name: "yue") required this.yue});
 
   factory _$YuerishimingliImpl.fromJson(Map<String, dynamic> json) =>
       _$$YuerishimingliImplFromJson(json);
 
   @override
-  final String? yue;
+  @JsonKey(name: "ri")
+  final String ri;
   @override
-  final String? ri;
+  @JsonKey(name: "shi")
+  final String shi;
   @override
-  final String? shi;
+  @JsonKey(name: "yue")
+  final String yue;
 
   @override
   String toString() {
-    return 'Yuerishimingli(yue: $yue, ri: $ri, shi: $shi)';
+    return 'Yuerishimingli(ri: $ri, shi: $shi, yue: $yue)';
   }
 
   @override
@@ -1469,14 +1563,14 @@ class _$YuerishimingliImpl implements _Yuerishimingli {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$YuerishimingliImpl &&
-            (identical(other.yue, yue) || other.yue == yue) &&
             (identical(other.ri, ri) || other.ri == ri) &&
-            (identical(other.shi, shi) || other.shi == shi));
+            (identical(other.shi, shi) || other.shi == shi) &&
+            (identical(other.yue, yue) || other.yue == yue));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, yue, ri, shi);
+  int get hashCode => Object.hash(runtimeType, ri, shi, yue);
 
   /// Create a copy of Yuerishimingli
   /// with the given fields replaced by the non-null parameter values.
@@ -1497,19 +1591,22 @@ class _$YuerishimingliImpl implements _Yuerishimingli {
 
 abstract class _Yuerishimingli implements Yuerishimingli {
   const factory _Yuerishimingli(
-      {final String? yue,
-      final String? ri,
-      final String? shi}) = _$YuerishimingliImpl;
+      {@JsonKey(name: "ri") required final String ri,
+      @JsonKey(name: "shi") required final String shi,
+      @JsonKey(name: "yue") required final String yue}) = _$YuerishimingliImpl;
 
   factory _Yuerishimingli.fromJson(Map<String, dynamic> json) =
       _$YuerishimingliImpl.fromJson;
 
   @override
-  String? get yue;
+  @JsonKey(name: "ri")
+  String get ri;
   @override
-  String? get ri;
+  @JsonKey(name: "shi")
+  String get shi;
   @override
-  String? get shi;
+  @JsonKey(name: "yue")
+  String get yue;
 
   /// Create a copy of Yuerishimingli
   /// with the given fields replaced by the non-null parameter values.

@@ -1,5 +1,7 @@
 import 'package:designer/common/app_const.dart';
+import 'package:designer/dtos/response_wrapper.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:logger/logger.dart';
 
 class HttpUtil {
@@ -28,53 +30,95 @@ class HttpUtil {
   /// 初始化 dio
   void _init() {
     // 添加拦截器
+    dio.interceptors.add(LoadingInterceptor());
     dio.interceptors.add(LogInterceptor());
+    dio.interceptors.add(VerificationResultInterceptor());
+  }
+
+  /// request
+  Future request(String url, {Object? data, Map<String, dynamic>? queryParameters, Options? options, CancelToken? requestToken}) async {
+    try {
+      Response response = await dio.request(url, data: data, queryParameters: queryParameters, options: options, cancelToken: requestToken);
+      return response.data;
+    } on BusinessLogicDioException catch (e) {
+      _handleBusinessLogicExceptions(e);
+    } on DioException catch (e) {
+      _handleExceptions(e);
+    }
+    return null;
   }
 
   /// get 请求
   Future get(String url, {Map<String, dynamic>? params, Options? options, CancelToken? requestToken}) async {
-    Response response = {} as Response;
-    response = await dio.get(url, queryParameters: params, options: options, cancelToken: requestToken);
-    return response.data;
+    try {
+      Response response = await dio.get(url, queryParameters: params, options: options, cancelToken: requestToken);
+      return response.data;
+    } on BusinessLogicDioException catch (e) {
+      _handleBusinessLogicExceptions(e);
+    } on DioException catch (e) {
+      _handleExceptions(e);
+    }
   }
 
   /// post 请求
-  Future post(String url, {Object? data, Options? options, CancelToken? requestToken}) async {
-    Response response;
-    response = await dio.post(url, data: data, options: options, cancelToken: requestToken);
-    return response.data;
+  Future post(String url, {Object? data, Map<String, dynamic>? queryParameters, Options? options, CancelToken? requestToken}) async {
+    try {
+      Response<ResponseWrapper> response =
+          await dio.post<ResponseWrapper>(url, data: data, queryParameters: queryParameters, options: options, cancelToken: requestToken);
+      return response.data?.data;
+    } on BusinessLogicDioException catch (e) {
+      _handleBusinessLogicExceptions(e);
+    } on DioException catch (e) {
+      _handleExceptions(e);
+    }
   }
 
   /// put 请求
   Future put(String url, {Map<String, dynamic>? data, Options? options, CancelToken? requestToken}) async {
-    // 可转为使用 request 代替，简化代码。
-    Response response = {} as Response;
-    response = await dio.put(url, data: data, options: options, cancelToken: requestToken);
-    return response.data;
+    try {
+      Response response = await dio.put(url, data: data, options: options, cancelToken: requestToken);
+      return response.data;
+    } on BusinessLogicDioException catch (e) {
+      _handleBusinessLogicExceptions(e);
+    } on DioException catch (e) {
+      _handleExceptions(e);
+    }
   }
 
   /// patch 请求
   Future patch(String url, {Map<String, dynamic>? data, Options? options, CancelToken? requestToken}) async {
-    Response response = {} as Response;
-    response = await dio.patch(url, data: data, options: options, cancelToken: requestToken);
-    return response.data;
+    try {
+      Response response = await dio.patch(url, data: data, options: options, cancelToken: requestToken);
+      return response.data;
+    } on BusinessLogicDioException catch (e) {
+      _handleBusinessLogicExceptions(e);
+    } on DioException catch (e) {
+      _handleExceptions(e);
+    }
   }
 
   /// delete 请求
   Future delete(String url, {Map<String, dynamic>? data, Options? options, CancelToken? requestToken}) async {
-    Response response = {} as Response;
-    response = await dio.delete(url, data: data, options: options, cancelToken: requestToken);
-    return response.data;
+    try {
+      Response response = await dio.delete(url, data: data, options: options, cancelToken: requestToken);
+      return response.data;
+    } on BusinessLogicDioException catch (e) {
+      _handleBusinessLogicExceptions(e);
+    } on DioException catch (e) {
+      _handleExceptions(e);
+    }
   }
 
   /// 下载文件
-  Future downloadFile(urlPath, savePath, {Options? options, CancelToken? requestToken}) async {
-    Response response = {} as Response;
-    response = await dio.download(urlPath, savePath, onReceiveProgress: (int count, int total) {
-      // 进度
-      print("$count $total");
-    }, options: options, cancelToken: requestToken);
-    return response.data;
+  Future downloadFile(urlPath, savePath, {Options? options, CancelToken? requestToken, ProgressCallback? onReceiveProgress}) async {
+    try {
+      Response response = await dio.download(urlPath, savePath, onReceiveProgress: onReceiveProgress, options: options, cancelToken: requestToken);
+      return response.data;
+    } on BusinessLogicDioException catch (e) {
+      _handleBusinessLogicExceptions(e);
+    } on DioException catch (e) {
+      _handleExceptions(e);
+    }
   }
 
   /// 设置当前 token
@@ -84,6 +128,89 @@ class HttpUtil {
     } else {
       dio.options.headers['authorization'] = token;
     }
+  }
+
+  void _handleBusinessLogicExceptions(DioException e) {
+    _handleExceptions(e);
+  }
+
+  void _handleExceptions(DioException e) {
+    EasyLoading.showToast(e.message!);
+  }
+}
+
+class VerificationResultInterceptor extends Interceptor {
+  @override
+  void onResponse(Response response, ResponseInterceptorHandler handler) {
+    if (response.statusCode == 200 && response.requestOptions.path.contains('/oauth/token')) {
+      super.onResponse(response, handler);
+    } else {
+      ResponseWrapper responseWrapper = ResponseWrapper.fromJson(response.data);
+      if (!responseWrapper.flag) {
+        BusinessLogicDioException error = BusinessLogicDioException(
+          requestOptions: response.requestOptions,
+          response: response,
+          type: DioExceptionType.unknown,
+          message: responseWrapper.message,
+        );
+        handler.reject(error);
+      } else {
+        super.onResponse(response, handler);
+      }
+    }
+  }
+
+  @override
+  void onError(DioException err, ErrorInterceptorHandler handler) {
+    // TODO 特殊返回结果处理
+    if (err.response?.statusCode == 426) {
+      super.onError(BusinessLogicDioException.formDioException(error: err), handler);
+    } else {
+      super.onError(err, handler);
+    }
+  }
+}
+
+class BusinessLogicDioException extends DioException {
+  BusinessLogicDioException({
+    required super.requestOptions,
+    super.response,
+    super.type = DioExceptionType.unknown,
+    super.error,
+    StackTrace? stackTrace,
+    super.message,
+  });
+
+  factory BusinessLogicDioException.formDioException({
+    required DioException error,
+  }) =>
+      BusinessLogicDioException(
+        type: error.type,
+        requestOptions: error.requestOptions,
+        response: error.response,
+        error: error.error,
+        stackTrace: error.stackTrace,
+        message: error.message,
+      );
+}
+
+class LoadingInterceptor extends Interceptor {
+  @override
+  void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
+    EasyLoading.show(status: AppConst.loadingText);
+    super.onRequest(options, handler);
+  }
+
+  @override
+  void onResponse(Response response, ResponseInterceptorHandler handler) {
+    EasyLoading.dismiss();
+    super.onResponse(response, handler);
+  }
+
+  @override
+  void onError(DioException err, ErrorInterceptorHandler handler) {
+    EasyLoading.dismiss();
+    super.onError(err, handler);
   }
 }
 
@@ -95,11 +222,14 @@ class LogInterceptor extends Interceptor {
 
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
-    logger.d("请求url：${options.path}");
-    logger.d("请求QueryParameters：${options.queryParameters}");
-    logger.d("请求头：${options.headers}");
-    logger.d("请求方法：${options.method}");
-    logger.d("请求参数：${options.data}");
+    StringBuffer buffer = StringBuffer();
+    buffer.writeln("请求url：${options.path}");
+    buffer.writeln("请求url：${options.path}");
+    buffer.writeln("请求QueryParameters：${options.queryParameters}");
+    buffer.writeln("请求头：${options.headers}");
+    buffer.writeln("请求方法：${options.method}");
+    buffer.write("请求参数：${options.data}");
+    logger.d(buffer.toString());
     super.onRequest(options, handler);
   }
 
@@ -111,7 +241,7 @@ class LogInterceptor extends Interceptor {
 
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) {
-    logger.d("请求错误：${err.message}");
+    logger.e("请求错误：${err.message}");
     super.onError(err, handler);
   }
 }
