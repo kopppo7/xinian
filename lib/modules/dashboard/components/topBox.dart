@@ -1,20 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:designer/util/color_util.dart';
-import 'package:get/get.dart';
 
-class topBox extends StatelessWidget {
+class TopBox extends StatelessWidget {
   final String imgUrl;
   final String subTitle;
   final String iconUrl;
   final VoidCallback onTap;
 
-  const topBox(
-      {required this.onTap,
-      required this.imgUrl,
-      required this.subTitle,
-      required this.iconUrl,
-      super.key});
+  const TopBox({super.key, required this.imgUrl, required this.subTitle, required this.iconUrl, required this.onTap});
 
   @override
   Widget build(BuildContext context) {

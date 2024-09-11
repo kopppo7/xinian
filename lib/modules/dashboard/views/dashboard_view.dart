@@ -1,10 +1,10 @@
-import 'package:designer/components/SizedBox18.dart';
+import 'package:designer/components/separator.dart';
 import 'package:designer/modules/dashboard/controllers/dashboard_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:designer/util/color_util.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../components/topBox.dart';
+import '../components/TopBox.dart';
 
 class DashboardView extends GetView<DashboardController> {
   const DashboardView({super.key});
@@ -16,7 +16,7 @@ class DashboardView extends GetView<DashboardController> {
         padding: EdgeInsets.all(18.w),
         child: Column(
           children: [
-            const SizedBox18(),
+            Separator.sizedBox18,
             Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -24,7 +24,7 @@ class DashboardView extends GetView<DashboardController> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     // 第一个盒子
-                    topBox(
+                    TopBox(
                       imgUrl: 'asset/images/wuxingyuce.png',
                       subTitle: '查五行测运势',
                       iconUrl: 'asset/images/magic_circle_icon.png',
@@ -34,7 +34,7 @@ class DashboardView extends GetView<DashboardController> {
                     ),
                     SizedBox(width: 15.w), // 两个盒子之间的间距
                     // 第二个盒子
-                    topBox(
+                    TopBox(
                       imgUrl: 'asset/images/yunshitisheng.png',
                       subTitle: '大力运势提升',
                       iconUrl: 'asset/images/hand_icon.png',
@@ -67,7 +67,7 @@ class DashboardView extends GetView<DashboardController> {
                 ),
               ],
             ),
-            const SizedBox18(),
+            Separator.sizedBox18,
             Expanded(
                 child: CustomScrollView(
               slivers: [

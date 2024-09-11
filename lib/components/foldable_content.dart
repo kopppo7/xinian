@@ -1,6 +1,6 @@
 ///  jh_collapse_view.dart
 ///
-///  Created by iotjin on 2024/04/12.
+///  Created by iodin on 2024/04/12.
 ///  description:  折叠面板
 library;
 
@@ -71,14 +71,12 @@ class _JhCollapseViewState extends State<JhCollapseView> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     _isFold = widget.isFold;
   }
 
   @override
   void didUpdateWidget(covariant JhCollapseView oldWidget) {
-    // TODO: implement didUpdateWidget
     super.didUpdateWidget(oldWidget);
     if (widget.isFold != oldWidget.isFold) {
       _isFold = widget.isFold;
@@ -119,7 +117,6 @@ class _JhCollapseViewState extends State<JhCollapseView> {
 
   _headerW() {
     var headerColor = widget.headerColor ?? const Color.fromARGB(0, 255, 255, 255);
-    var textColor = Colors.red;
     var lineColor = const Color.fromARGB(0, 255, 255, 255);
     var titleStyle = widget.titleStyle ?? const TextStyle(color: Color.fromARGB(0, 255, 255, 255));
 

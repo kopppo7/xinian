@@ -3,8 +3,10 @@ import 'package:designer/util/color_util.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CommonInput extends StatelessWidget {
-  final hintText;
-  const CommonInput({required this.hintText, super.key});
+  final String hintText;
+  final bool readOnly;
+  final VoidCallback? onTap;
+  const CommonInput({required this.hintText, this.readOnly = false, this.onTap, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +15,11 @@ class CommonInput extends StatelessWidget {
         borderSide: const BorderSide(style: BorderStyle.none));
 
     return Material(
-      child: TextField(
+      color: Colors.transparent,
+      child: GestureDetector(
+        onTap: onTap ?? () {},
+        child: TextField(
+        readOnly: readOnly,
         decoration: InputDecoration(
           border: customBorder,
           enabledBorder: customBorder,
@@ -28,14 +34,11 @@ class CommonInput extends StatelessWidget {
             fontSize: 14.sp,
           ),
           prefixIcon: Icon(Icons.search, color: ColorUtil.fromHex('DEB36E')),
-          // border: OutlineInputBorder(
-          //   borderRadius: BorderRadius.circular(20.r),
-          //   borderSide: BorderSide.none,
-          // ),
           contentPadding: EdgeInsets.symmetric(horizontal: 16.sp),
         ),
         style: TextStyle(fontSize: 16.sp),
       ),
+      )
     );
   }
 }
