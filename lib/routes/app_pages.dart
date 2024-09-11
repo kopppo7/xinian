@@ -1,4 +1,3 @@
-import 'package:designer/middleware/auth_middleware.dart';
 import 'package:designer/modules/dashboard/index.dart';
 import 'package:designer/modules/home/index.dart';
 import 'package:designer/modules/improveLuck/index.dart';
