@@ -5,27 +5,20 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 
 class DashboardController extends GetxController {
-  Future login() async {
+  Future getList() async {
     HttpUtil httpUtil = HttpUtil.getInstance();
     httpUtil.setAuthToken('Basic YnVlcnl1bl9wYzpidWVyeXVuX3Bj');
 
-    // final formData = dio.FormData.fromMap({
-    //   'admin': 'admin',
-    //   'password': 'admin',
-    // });
-
-    var response = await httpUtil.request('/oauth/token',
+    var response = await httpUtil.request('/customerSoothsaying/list',
         options: dio.Options(
           contentType: dio.Headers.formUrlEncodedContentType,
           method: 'post',
         ),
         data: {
-          'admin': 'admin',
-          'password': 'admin',
-        },
-        queryParameters: {
-          'grant_type': 'password',
+          'current': '1',
+          'size': '10',
         });
+
     if (response != null) {
       LoginResult loginResult = LoginResult.fromJson(response);
       EasyLoading.showToast(loginResult.accessToken);
