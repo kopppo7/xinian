@@ -1,4 +1,5 @@
 import 'package:designer/routes/app_pages.dart';
+import 'package:designer/util/color_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
@@ -11,6 +12,7 @@ void main() {
     defaultTransition: Transition.leftToRight,
     initialBinding: InitialBinding(),
     builder: EasyLoading.init(),
+    theme: ThemeData.light().copyWith(scaffoldBackgroundColor: ColorUtil.fromHex("#FF04181D")),
   ));
 }
 
