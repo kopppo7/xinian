@@ -55,8 +55,8 @@ class DashboardView extends GetView<DashboardController> {
                       color: ColorUtil.fromHex('#7D8592'),
                       fontSize: 14.sp,
                     ),
-                    prefixIcon:
-                        Icon(Icons.search, color: ColorUtil.fromHex('DEB36E')),
+                    prefixIcon: Icon(Icons.search,
+                        color: ColorUtil.fromHex('DEB36E'), size: 30),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(20.r),
                       borderSide: BorderSide.none,
@@ -92,7 +92,7 @@ class DashboardView extends GetView<DashboardController> {
                               Text(
                                 '姓名: Item $index',
                                 style: TextStyle(
-                                  fontSize: 14.sp,
+                                  fontSize: 15.sp,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -115,67 +115,44 @@ class DashboardView extends GetView<DashboardController> {
                                   fontSize: 14.sp,
                                 ),
                               ),
-                              SizedBox(width: 11.h),
-                              Container(
-                                padding:
-                                    EdgeInsets.symmetric(horizontal: 10.sp),
-                                child: Align(
-                                  alignment: Alignment.center,
-                                  child: Stack(
+                              Separator.sizedBox4,
+                              Center(
+                                child: Container(
+                                  width: 273.w,
+                                  height: 63.h,
+                                  decoration: const BoxDecoration(
+                                    image: DecorationImage(
+                                      image:
+                                          AssetImage('asset/images/btn_bg.png'),
+                                      fit: BoxFit.cover,
+                                    ),
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
+                                      TextButton(
+                                          onPressed: controller.goSoothsayingdetail,
+                                          child: Text("运势结果",
+                                              style: TextStyle(
+                                                fontSize: 12.sp,
+                                                color: Colors.white,
+                                              ))),
                                       Image(
-                                          width: 273.w,
-                                          height: 63.h,
+                                          width: 50.w,
+                                          height: 50.h,
                                           image: const AssetImage(
-                                              'asset/images/btn_bg.png')),
-                                      Positioned(
-                                        top: 0,
-                                        bottom: 0,
-                                        left: 0,
-                                        right: 0,
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            TextButton(
-                                              onPressed: () {
-                                                Get.toNamed(
-                                                    '/soothsaying/detail');
-                                              },
-                                              child: Text(
-                                                '运势结果',
-                                                style: TextStyle(
-                                                  fontSize: 12.sp,
-                                                  color: Colors.white,
-                                                ),
-                                              ),
-                                            ),
-                                            Image(
-                                                width: 50.w,
-                                                height: 50.h,
-                                                image: const AssetImage(
-                                                    'asset/images/btn_separator_bg.png')),
-                                            SizedBox(width: 8.w),
-                                            TextButton(
-                                              onPressed: () {
-                                                Get.toNamed(
-                                                    '/improveLuck/detail');
-                                              },
-                                              child: Text(
-                                                '五行结果',
-                                                style: TextStyle(
-                                                  fontSize: 12.sp,
-                                                  color: Colors.white,
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
+                                              'asset/images/btn_separator_bg.png')),
+                                      TextButton(
+                                          onPressed: controller.goImproveLuckdetail,
+                                          child: Text("五行结果",
+                                              style: TextStyle(
+                                                fontSize: 12.sp,
+                                                color: Colors.white,
+                                              ))),
                                     ],
                                   ),
                                 ),
-                              ),
+                              )
                             ],
                           ),
                         ),

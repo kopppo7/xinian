@@ -8,7 +8,12 @@ class TopBox extends StatelessWidget {
   final String iconUrl;
   final VoidCallback onTap;
 
-  const TopBox({super.key, required this.imgUrl, required this.subTitle, required this.iconUrl, required this.onTap});
+  const TopBox(
+      {super.key,
+      required this.imgUrl,
+      required this.subTitle,
+      required this.iconUrl,
+      required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -28,43 +33,29 @@ class TopBox extends StatelessWidget {
           borderRadius: BorderRadius.circular(24.r),
         ),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Image(width: 96.w, height: 29.h, image: AssetImage(imgUrl)),
-              ],
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                SizedBox(width: 6.w),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    subTitle,
-                    style: TextStyle(
-                      fontSize: 12.sp,
-                      color: ColorUtil.fromHex('#0F8B7D'),
-                    ),
+                Image(width: 96.w, height: 29.h, alignment: Alignment.topLeft, image: AssetImage(imgUrl)),
+                Text(
+                  subTitle,
+                  style: TextStyle(
+                    fontSize: 12.sp,
+                    color: ColorUtil.fromHex('#0F8B7D'),
                   ),
-                ),
+                )
               ],
             ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                Align(
-                  alignment: Alignment.center,
-                  child: Image(
-                    width: 39.w,
-                    height: 38.h,
-                    image: AssetImage(iconUrl),
-                  ),
-                ),
-              ],
-            ),
+            Container(
+              alignment: Alignment.bottomRight,
+              child: Image(
+                width: 39.w,
+                height: 38.h,
+                image: AssetImage(iconUrl),
+              ),
+            )
           ],
         ),
       ),

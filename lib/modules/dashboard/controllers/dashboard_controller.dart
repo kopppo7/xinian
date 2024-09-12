@@ -24,4 +24,12 @@ class DashboardController extends GetxController {
       EasyLoading.showToast(loginResult.accessToken);
     }
   }
+
+  goSoothsayingdetail() {
+    Get.toNamed('/soothsaying/detail');
+  }
+
+  goImproveLuckdetail() {
+    Get.toNamed('/improveLuck/detail');
+  }
 }
