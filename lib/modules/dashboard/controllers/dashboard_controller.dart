@@ -1,10 +1,25 @@
 import 'package:designer/dtos/login_result.dart';
+import 'package:designer/models/improve_luck.dart';
 import 'package:designer/util/http_util.dart';
 import 'package:dio/dio.dart' as dio;
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
+import 'package:logger/logger.dart';
 
 class DashboardController extends GetxController {
+  Logger logger = Logger(
+      printer: PrettyPrinter(
+    methodCount: 0,
+  ));
+
+  List list = [];
+  @override
+  void onReady() {
+    print('onReady called');
+    super.onReady();
+    getList();
+  }
+
   Future getList() async {
     HttpUtil httpUtil = HttpUtil.getInstance();
     httpUtil.setAuthToken('Basic YnVlcnl1bl9wYzpidWVyeXVuX3Bj');
@@ -20,8 +35,9 @@ class DashboardController extends GetxController {
         });
 
     if (response != null) {
-      LoginResult loginResult = LoginResult.fromJson(response);
-      EasyLoading.showToast(loginResult.accessToken);
+      ImproveLuck personResult = ImproveLuck.fromJson(response);
+      // logger.e("请求：$personResult");
+      EasyLoading.showToast(personResult.bazi);
     }
   }
 

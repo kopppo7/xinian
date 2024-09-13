@@ -1,7 +1,3 @@
-///  jh_collapse_view.dart
-///
-///  Created by iodin on 2024/04/12.
-///  description:  折叠面板
 library;
 
 import 'package:flutter/material.dart';

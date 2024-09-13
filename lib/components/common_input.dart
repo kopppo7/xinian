@@ -6,7 +6,8 @@ class CommonInput extends StatelessWidget {
   final String hintText;
   final bool readOnly;
   final VoidCallback? onTap;
-  const CommonInput({required this.hintText, this.readOnly = false, this.onTap, super.key});
+  final TextEditingController? textEditingController;
+  const CommonInput({required this.hintText, this.readOnly = false, this.onTap, super.key, this.textEditingController});
 
   @override
   Widget build(BuildContext context) {
@@ -37,6 +38,7 @@ class CommonInput extends StatelessWidget {
           contentPadding: EdgeInsets.symmetric(horizontal: 16.sp),
         ),
         style: TextStyle(fontSize: 16.sp),
+        controller: textEditingController,
       ),
       )
     );

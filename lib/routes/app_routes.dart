@@ -7,7 +7,7 @@ abstract class Routes {
   static const dashboard = _Paths.home + _Paths.dashboard;
   static const mine = _Paths.home + _Paths.mine;
 
-  static const soothsaying = _Paths.soothsaying + _Paths.detail;
+  static const soothsaying = _Paths.soothsaying;
   static const improveLuck = _Paths.improveLuck;
   static const customerSelection = _Paths.improveLuck + _Paths.customerSelection;
 
