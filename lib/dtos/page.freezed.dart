@@ -21,21 +21,21 @@ Page _$PageFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$Page {
   @JsonKey(name: "current")
-  int? get current => throw _privateConstructorUsedError;
+  int get current => throw _privateConstructorUsedError;
   @JsonKey(name: "optimizeCountSql")
   bool? get optimizeCountSql => throw _privateConstructorUsedError;
   @JsonKey(name: "orders")
   List<Order>? get orders => throw _privateConstructorUsedError;
   @JsonKey(name: "pages")
-  int? get pages => throw _privateConstructorUsedError;
+  int get pages => throw _privateConstructorUsedError;
   @JsonKey(name: "records")
-  List<dynamic>? get records => throw _privateConstructorUsedError;
+  List<dynamic> get records => throw _privateConstructorUsedError;
   @JsonKey(name: "searchCount")
   bool? get searchCount => throw _privateConstructorUsedError;
   @JsonKey(name: "size")
-  int? get size => throw _privateConstructorUsedError;
+  int get size => throw _privateConstructorUsedError;
   @JsonKey(name: "total")
-  int? get total => throw _privateConstructorUsedError;
+  int get total => throw _privateConstructorUsedError;
 
   /// Serializes this Page to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -52,14 +52,14 @@ abstract class $PageCopyWith<$Res> {
       _$PageCopyWithImpl<$Res, Page>;
   @useResult
   $Res call(
-      {@JsonKey(name: "current") int? current,
+      {@JsonKey(name: "current") int current,
       @JsonKey(name: "optimizeCountSql") bool? optimizeCountSql,
       @JsonKey(name: "orders") List<Order>? orders,
-      @JsonKey(name: "pages") int? pages,
-      @JsonKey(name: "records") List<dynamic>? records,
+      @JsonKey(name: "pages") int pages,
+      @JsonKey(name: "records") List<dynamic> records,
       @JsonKey(name: "searchCount") bool? searchCount,
-      @JsonKey(name: "size") int? size,
-      @JsonKey(name: "total") int? total});
+      @JsonKey(name: "size") int size,
+      @JsonKey(name: "total") int total});
 }
 
 /// @nodoc
@@ -77,20 +77,20 @@ class _$PageCopyWithImpl<$Res, $Val extends Page>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? current = freezed,
+    Object? current = null,
     Object? optimizeCountSql = freezed,
     Object? orders = freezed,
-    Object? pages = freezed,
-    Object? records = freezed,
+    Object? pages = null,
+    Object? records = null,
     Object? searchCount = freezed,
-    Object? size = freezed,
-    Object? total = freezed,
+    Object? size = null,
+    Object? total = null,
   }) {
     return _then(_value.copyWith(
-      current: freezed == current
+      current: null == current
           ? _value.current
           : current // ignore: cast_nullable_to_non_nullable
-              as int?,
+              as int,
       optimizeCountSql: freezed == optimizeCountSql
           ? _value.optimizeCountSql
           : optimizeCountSql // ignore: cast_nullable_to_non_nullable
@@ -99,26 +99,26 @@ class _$PageCopyWithImpl<$Res, $Val extends Page>
           ? _value.orders
           : orders // ignore: cast_nullable_to_non_nullable
               as List<Order>?,
-      pages: freezed == pages
+      pages: null == pages
           ? _value.pages
           : pages // ignore: cast_nullable_to_non_nullable
-              as int?,
-      records: freezed == records
+              as int,
+      records: null == records
           ? _value.records
           : records // ignore: cast_nullable_to_non_nullable
-              as List<dynamic>?,
+              as List<dynamic>,
       searchCount: freezed == searchCount
           ? _value.searchCount
           : searchCount // ignore: cast_nullable_to_non_nullable
               as bool?,
-      size: freezed == size
+      size: null == size
           ? _value.size
           : size // ignore: cast_nullable_to_non_nullable
-              as int?,
-      total: freezed == total
+              as int,
+      total: null == total
           ? _value.total
           : total // ignore: cast_nullable_to_non_nullable
-              as int?,
+              as int,
     ) as $Val);
   }
 }
@@ -131,14 +131,14 @@ abstract class _$$PageImplCopyWith<$Res> implements $PageCopyWith<$Res> {
   @override
   @useResult
   $Res call(
-      {@JsonKey(name: "current") int? current,
+      {@JsonKey(name: "current") int current,
       @JsonKey(name: "optimizeCountSql") bool? optimizeCountSql,
       @JsonKey(name: "orders") List<Order>? orders,
-      @JsonKey(name: "pages") int? pages,
-      @JsonKey(name: "records") List<dynamic>? records,
+      @JsonKey(name: "pages") int pages,
+      @JsonKey(name: "records") List<dynamic> records,
       @JsonKey(name: "searchCount") bool? searchCount,
-      @JsonKey(name: "size") int? size,
-      @JsonKey(name: "total") int? total});
+      @JsonKey(name: "size") int size,
+      @JsonKey(name: "total") int total});
 }
 
 /// @nodoc
@@ -153,20 +153,20 @@ class __$$PageImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? current = freezed,
+    Object? current = null,
     Object? optimizeCountSql = freezed,
     Object? orders = freezed,
-    Object? pages = freezed,
-    Object? records = freezed,
+    Object? pages = null,
+    Object? records = null,
     Object? searchCount = freezed,
-    Object? size = freezed,
-    Object? total = freezed,
+    Object? size = null,
+    Object? total = null,
   }) {
     return _then(_$PageImpl(
-      current: freezed == current
+      current: null == current
           ? _value.current
           : current // ignore: cast_nullable_to_non_nullable
-              as int?,
+              as int,
       optimizeCountSql: freezed == optimizeCountSql
           ? _value.optimizeCountSql
           : optimizeCountSql // ignore: cast_nullable_to_non_nullable
@@ -175,26 +175,26 @@ class __$$PageImplCopyWithImpl<$Res>
           ? _value._orders
           : orders // ignore: cast_nullable_to_non_nullable
               as List<Order>?,
-      pages: freezed == pages
+      pages: null == pages
           ? _value.pages
           : pages // ignore: cast_nullable_to_non_nullable
-              as int?,
-      records: freezed == records
+              as int,
+      records: null == records
           ? _value._records
           : records // ignore: cast_nullable_to_non_nullable
-              as List<dynamic>?,
+              as List<dynamic>,
       searchCount: freezed == searchCount
           ? _value.searchCount
           : searchCount // ignore: cast_nullable_to_non_nullable
               as bool?,
-      size: freezed == size
+      size: null == size
           ? _value.size
           : size // ignore: cast_nullable_to_non_nullable
-              as int?,
-      total: freezed == total
+              as int,
+      total: null == total
           ? _value.total
           : total // ignore: cast_nullable_to_non_nullable
-              as int?,
+              as int,
     ));
   }
 }
@@ -203,14 +203,14 @@ class __$$PageImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$PageImpl implements _Page {
   const _$PageImpl(
-      {@JsonKey(name: "current") this.current,
+      {@JsonKey(name: "current") required this.current,
       @JsonKey(name: "optimizeCountSql") this.optimizeCountSql,
       @JsonKey(name: "orders") final List<Order>? orders,
-      @JsonKey(name: "pages") this.pages,
-      @JsonKey(name: "records") final List<dynamic>? records,
+      @JsonKey(name: "pages") required this.pages,
+      @JsonKey(name: "records") required final List<dynamic> records,
       @JsonKey(name: "searchCount") this.searchCount,
-      @JsonKey(name: "size") this.size,
-      @JsonKey(name: "total") this.total})
+      @JsonKey(name: "size") required this.size,
+      @JsonKey(name: "total") required this.total})
       : _orders = orders,
         _records = records;
 
@@ -219,7 +219,7 @@ class _$PageImpl implements _Page {
 
   @override
   @JsonKey(name: "current")
-  final int? current;
+  final int current;
   @override
   @JsonKey(name: "optimizeCountSql")
   final bool? optimizeCountSql;
@@ -236,16 +236,14 @@ class _$PageImpl implements _Page {
 
   @override
   @JsonKey(name: "pages")
-  final int? pages;
-  final List<dynamic>? _records;
+  final int pages;
+  final List<dynamic> _records;
   @override
   @JsonKey(name: "records")
-  List<dynamic>? get records {
-    final value = _records;
-    if (value == null) return null;
+  List<dynamic> get records {
     if (_records is EqualUnmodifiableListView) return _records;
     // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(value);
+    return EqualUnmodifiableListView(_records);
   }
 
   @override
@@ -253,10 +251,10 @@ class _$PageImpl implements _Page {
   final bool? searchCount;
   @override
   @JsonKey(name: "size")
-  final int? size;
+  final int size;
   @override
   @JsonKey(name: "total")
-  final int? total;
+  final int total;
 
   @override
   String toString() {
@@ -311,20 +309,20 @@ class _$PageImpl implements _Page {
 
 abstract class _Page implements Page {
   const factory _Page(
-      {@JsonKey(name: "current") final int? current,
+      {@JsonKey(name: "current") required final int current,
       @JsonKey(name: "optimizeCountSql") final bool? optimizeCountSql,
       @JsonKey(name: "orders") final List<Order>? orders,
-      @JsonKey(name: "pages") final int? pages,
-      @JsonKey(name: "records") final List<dynamic>? records,
+      @JsonKey(name: "pages") required final int pages,
+      @JsonKey(name: "records") required final List<dynamic> records,
       @JsonKey(name: "searchCount") final bool? searchCount,
-      @JsonKey(name: "size") final int? size,
-      @JsonKey(name: "total") final int? total}) = _$PageImpl;
+      @JsonKey(name: "size") required final int size,
+      @JsonKey(name: "total") required final int total}) = _$PageImpl;
 
   factory _Page.fromJson(Map<String, dynamic> json) = _$PageImpl.fromJson;
 
   @override
   @JsonKey(name: "current")
-  int? get current;
+  int get current;
   @override
   @JsonKey(name: "optimizeCountSql")
   bool? get optimizeCountSql;
@@ -333,19 +331,19 @@ abstract class _Page implements Page {
   List<Order>? get orders;
   @override
   @JsonKey(name: "pages")
-  int? get pages;
+  int get pages;
   @override
   @JsonKey(name: "records")
-  List<dynamic>? get records;
+  List<dynamic> get records;
   @override
   @JsonKey(name: "searchCount")
   bool? get searchCount;
   @override
   @JsonKey(name: "size")
-  int? get size;
+  int get size;
   @override
   @JsonKey(name: "total")
-  int? get total;
+  int get total;
 
   /// Create a copy of Page
   /// with the given fields replaced by the non-null parameter values.

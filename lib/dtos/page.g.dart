@@ -7,16 +7,16 @@ part of 'page.dart';
 // **************************************************************************
 
 _$PageImpl _$$PageImplFromJson(Map<String, dynamic> json) => _$PageImpl(
-      current: (json['current'] as num?)?.toInt(),
+      current: (json['current'] as num).toInt(),
       optimizeCountSql: json['optimizeCountSql'] as bool?,
       orders: (json['orders'] as List<dynamic>?)
           ?.map((e) => Order.fromJson(e as Map<String, dynamic>))
           .toList(),
-      pages: (json['pages'] as num?)?.toInt(),
-      records: json['records'] as List<dynamic>?,
+      pages: (json['pages'] as num).toInt(),
+      records: json['records'] as List<dynamic>,
       searchCount: json['searchCount'] as bool?,
-      size: (json['size'] as num?)?.toInt(),
-      total: (json['total'] as num?)?.toInt(),
+      size: (json['size'] as num).toInt(),
+      total: (json['total'] as num).toInt(),
     );
 
 Map<String, dynamic> _$$PageImplToJson(_$PageImpl instance) =>

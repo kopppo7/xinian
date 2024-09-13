@@ -16,14 +16,14 @@ String pageToJson(Page data) => json.encode(data.toJson());
 @freezed
 class Page with _$Page {
   const factory Page({
-    @JsonKey(name: "current") int? current,
+    @JsonKey(name: "current") required int current,
     @JsonKey(name: "optimizeCountSql") bool? optimizeCountSql,
     @JsonKey(name: "orders") List<Order>? orders,
-    @JsonKey(name: "pages") int? pages,
-    @JsonKey(name: "records") List<dynamic>? records,
+    @JsonKey(name: "pages") required int pages,
+    @JsonKey(name: "records") required List<dynamic> records,
     @JsonKey(name: "searchCount") bool? searchCount,
-    @JsonKey(name: "size") int? size,
-    @JsonKey(name: "total") int? total,
+    @JsonKey(name: "size") required int size,
+    @JsonKey(name: "total") required int total,
   }) = _Page;
 
   factory Page.fromJson(Map<String, dynamic> json) => _$PageFromJson(json);

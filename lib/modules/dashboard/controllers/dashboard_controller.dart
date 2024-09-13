@@ -20,10 +20,8 @@ class DashboardController extends GetxController {
 
     if (response != null) {
       Page page = Page.fromJson(response);
-      if (page.records != null) {
-        for (var i = 0; i < page.records!.length; i++) {
-          soothsayingDetails.add(SoothsayingDetail.fromJson(page.records![i]));
-        }
+      for (var item in page.records) {
+        soothsayingDetails.add(SoothsayingDetail.fromJson(item));
       }
     }
   }
