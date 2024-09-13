@@ -1,28 +1,37 @@
-import 'package:designer/dtos/login_result.dart';
+import 'package:designer/dtos/page.dart';
+import 'package:designer/models/soothsaying_detail.dart';
 import 'package:designer/util/http_util.dart';
-import 'package:dio/dio.dart' as dio;
-import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 
 class DashboardController extends GetxController {
-  Future getList() async {
-    HttpUtil httpUtil = HttpUtil.getInstance();
-    httpUtil.setAuthToken('Basic YnVlcnl1bl9wYzpidWVyeXVuX3Bj');
+  List<SoothsayingDetail> soothsayingDetails = <SoothsayingDetail>[].obs;
+  int current = 1;
 
-    var response = await httpUtil.request('/customerSoothsaying/list',
-        options: dio.Options(
-          contentType: dio.Headers.formUrlEncodedContentType,
-          method: 'post',
-        ),
-        data: {
-          'current': '1',
-          'size': '10',
-        });
+  @override
+  void onReady() {
+    super.onReady();
+    getList(current);
+  }
+
+  Future getList(int current) async {
+    HttpUtil httpUtil = HttpUtil.getInstance();
+
+    var response = await httpUtil.post('/customerSoothsaying/list', data: {'current': current, 'size': 10});
 
     if (response != null) {
-      LoginResult loginResult = LoginResult.fromJson(response);
-      EasyLoading.showToast(loginResult.accessToken);
+      Page page = Page.fromJson(response);
+      if (page.records != null) {
+        for (var i = 0; i < page.records!.length; i++) {
+          soothsayingDetails.add(SoothsayingDetail.fromJson(page.records![i]));
+        }
+      }
     }
+  }
+
+  Future refreshList() {
+    soothsayingDetails.clear();
+    current = 1;
+    return getList(current);
   }
 
   goSoothsayingdetail() {

@@ -46,71 +46,74 @@ class DashboardView extends GetView<DashboardController> {
                 ),
                 SizedBox(height: 17.h), // 间距
                 // 输入框
-                TextField(
-                  decoration: InputDecoration(
-                    filled: true,
-                    fillColor: ColorUtil.fromHex('#FFF5DD'),
-                    hintText: '请输入姓名搜索',
-                    hintStyle: TextStyle(
-                      color: ColorUtil.fromHex('#7D8592'),
-                      fontSize: 14.sp,
-                    ),
-                    prefixIcon: Icon(Icons.search,
-                        color: ColorUtil.fromHex('DEB36E'), size: 30),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(20.r),
-                      borderSide: BorderSide.none,
-                    ),
-                    contentPadding: EdgeInsets.symmetric(horizontal: 16.sp),
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: ColorUtil.fromHex('#FFF5DD'),
+                    borderRadius: BorderRadius.circular(20.r),
                   ),
-                  style: TextStyle(fontSize: 16.sp),
+                  child: TextField(
+                    decoration: InputDecoration(
+                      filled: true,
+                      fillColor: ColorUtil.fromHex('#FFF5DD'),
+                      hintText: '请输入姓名搜索',
+                      hintStyle: TextStyle(
+                        color: ColorUtil.fromHex('#7D8592'),
+                        fontSize: 14.sp,
+                      ),
+                      prefixIcon: Icon(Icons.search, color: ColorUtil.fromHex('DEB36E'), size: 30),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(20.r),
+                        borderSide: BorderSide.none,
+                      ),
+                      contentPadding: EdgeInsets.symmetric(horizontal: 16.sp),
+                    ),
+                    style: TextStyle(fontSize: 16.sp),
+                  ),
                 ),
               ],
             ),
             Separator.sizedBox18,
             Expanded(
-                child: CustomScrollView(
-              slivers: [
-                SliverList(
-                  delegate: SliverChildBuilderDelegate(
-                    (BuildContext context, int index) {
+              child: Obx(
+                () => RefreshIndicator(
+                  onRefresh: controller.refreshList,
+                  child: ListView.builder(
+                    itemCount: controller.soothsayingDetails.length,
+                    itemBuilder: (context, index) {
                       return Container(
                         width: 332.w,
-                        height: 206.h,
-                        margin: index == 0
-                            ? EdgeInsets.only(top: 0.h)
-                            : EdgeInsets.only(top: 15.h),
-                        decoration: BoxDecoration(
-                            color: ColorUtil.fromHex('#FFF5DD'),
-                            borderRadius: BorderRadius.circular(20.r)),
+                        margin: index == 0 ? EdgeInsets.only(top: 0.h) : EdgeInsets.only(top: 15.h),
+                        decoration: BoxDecoration(color: ColorUtil.fromHex('#FFF5DD'), borderRadius: BorderRadius.circular(20.r)),
                         child: Padding(
-                          padding: const EdgeInsets.only(
-                              top: 20, left: 15, right: 15, bottom: 0),
+                          padding: EdgeInsets.only(top: 22.h, left: 16.w, right: 16.w, bottom: 8.h),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                '姓名: Item $index',
+                                '姓名: ${controller.soothsayingDetails[index].name}',
                                 style: TextStyle(
                                   fontSize: 15.sp,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
-                              const Divider(),
+                              Divider(
+                                color: ColorUtil.fromHex('#FFD8CEB4'),
+                              ),
                               Text(
-                                '性别: 男/女',
+                                '性别: ${controller.soothsayingDetails[index].gender == '1' ? '男' : '女'}',
                                 style: TextStyle(
                                   fontSize: 14.sp,
                                 ),
                               ),
                               Text(
-                                '生辰: YYYY-MM-DD',
+                                '生辰: ${controller.soothsayingDetails[index].birthday}',
                                 style: TextStyle(
                                   fontSize: 14.sp,
                                 ),
                               ),
                               Text(
-                                '测算时间: HH:MM',
+                                '测算时间: ${controller.soothsayingDetails[index].createTime}',
                                 style: TextStyle(
                                   fontSize: 14.sp,
                                 ),
@@ -122,8 +125,7 @@ class DashboardView extends GetView<DashboardController> {
                                   height: 63.h,
                                   decoration: const BoxDecoration(
                                     image: DecorationImage(
-                                      image:
-                                          AssetImage('asset/images/btn_bg.png'),
+                                      image: AssetImage('asset/images/btn_bg.png'),
                                       fit: BoxFit.cover,
                                     ),
                                   ),
@@ -137,11 +139,7 @@ class DashboardView extends GetView<DashboardController> {
                                                 fontSize: 12.sp,
                                                 color: Colors.white,
                                               ))),
-                                      Image(
-                                          width: 50.w,
-                                          height: 50.h,
-                                          image: const AssetImage(
-                                              'asset/images/btn_separator_bg.png')),
+                                      Image(width: 50.w, height: 50.h, image: const AssetImage('asset/images/btn_separator_bg.png')),
                                       TextButton(
                                           onPressed: controller.goImproveLuckdetail,
                                           child: Text("五行结果",
@@ -160,8 +158,8 @@ class DashboardView extends GetView<DashboardController> {
                     },
                   ),
                 ),
-              ],
-            ))
+              ),
+            ),
           ],
         ),
       ),

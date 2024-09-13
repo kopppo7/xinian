@@ -13,9 +13,7 @@ _$PageImpl _$$PageImplFromJson(Map<String, dynamic> json) => _$PageImpl(
           ?.map((e) => Order.fromJson(e as Map<String, dynamic>))
           .toList(),
       pages: (json['pages'] as num?)?.toInt(),
-      records: (json['records'] as List<dynamic>?)
-          ?.map((e) => e as Map<String, dynamic>)
-          .toList(),
+      records: json['records'] as List<dynamic>?,
       searchCount: json['searchCount'] as bool?,
       size: (json['size'] as num?)?.toInt(),
       total: (json['total'] as num?)?.toInt(),

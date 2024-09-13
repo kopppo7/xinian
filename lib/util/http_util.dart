@@ -52,7 +52,8 @@ class HttpUtil {
   Future get(String url, {Map<String, dynamic>? params, Options? options, CancelToken? requestToken}) async {
     try {
       Response response = await dio.get(url, queryParameters: params, options: options, cancelToken: requestToken);
-      return response.data;
+      ResponseWrapper responseWrapper = ResponseWrapper.fromJson(response.data);
+      return responseWrapper.data;
     } on BusinessLogicDioException catch (e) {
       _handleBusinessLogicExceptions(e);
     } on DioException catch (e) {
@@ -63,9 +64,9 @@ class HttpUtil {
   /// post 请求
   Future post(String url, {Object? data, Map<String, dynamic>? queryParameters, Options? options, CancelToken? requestToken}) async {
     try {
-      Response<ResponseWrapper> response =
-          await dio.post<ResponseWrapper>(url, data: data, queryParameters: queryParameters, options: options, cancelToken: requestToken);
-      return response.data?.data;
+      Response response = await dio.post(url, data: data, queryParameters: queryParameters, options: options, cancelToken: requestToken);
+      ResponseWrapper responseWrapper = ResponseWrapper.fromJson(response.data);
+      return responseWrapper.data;
     } on BusinessLogicDioException catch (e) {
       _handleBusinessLogicExceptions(e);
     } on DioException catch (e) {
@@ -77,7 +78,8 @@ class HttpUtil {
   Future put(String url, {Map<String, dynamic>? data, Options? options, CancelToken? requestToken}) async {
     try {
       Response response = await dio.put(url, data: data, options: options, cancelToken: requestToken);
-      return response.data;
+      ResponseWrapper responseWrapper = ResponseWrapper.fromJson(response.data);
+      return responseWrapper.data;
     } on BusinessLogicDioException catch (e) {
       _handleBusinessLogicExceptions(e);
     } on DioException catch (e) {
@@ -89,7 +91,8 @@ class HttpUtil {
   Future patch(String url, {Map<String, dynamic>? data, Options? options, CancelToken? requestToken}) async {
     try {
       Response response = await dio.patch(url, data: data, options: options, cancelToken: requestToken);
-      return response.data;
+      ResponseWrapper responseWrapper = ResponseWrapper.fromJson(response.data);
+      return responseWrapper.data;
     } on BusinessLogicDioException catch (e) {
       _handleBusinessLogicExceptions(e);
     } on DioException catch (e) {
@@ -101,7 +104,8 @@ class HttpUtil {
   Future delete(String url, {Map<String, dynamic>? data, Options? options, CancelToken? requestToken}) async {
     try {
       Response response = await dio.delete(url, data: data, options: options, cancelToken: requestToken);
-      return response.data;
+      ResponseWrapper responseWrapper = ResponseWrapper.fromJson(response.data);
+      return responseWrapper.data;
     } on BusinessLogicDioException catch (e) {
       _handleBusinessLogicExceptions(e);
     } on DioException catch (e) {

@@ -20,7 +20,7 @@ class Page with _$Page {
     @JsonKey(name: "optimizeCountSql") bool? optimizeCountSql,
     @JsonKey(name: "orders") List<Order>? orders,
     @JsonKey(name: "pages") int? pages,
-    @JsonKey(name: "records") List<Map<String, dynamic>>? records,
+    @JsonKey(name: "records") List<dynamic>? records,
     @JsonKey(name: "searchCount") bool? searchCount,
     @JsonKey(name: "size") int? size,
     @JsonKey(name: "total") int? total,
