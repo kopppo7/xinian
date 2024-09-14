@@ -22,5 +22,11 @@ class SoothsayingDetailController extends GetxController {
     if (response != null) {
       soothsayingDetail.value = SoothsayingDetail.fromJson(response);
     }
+    update();
+  }
+
+  // 提升运势
+  goImproveLuckdetail() {
+    Get.toNamed('/improveLuck/detail');
   }
 }

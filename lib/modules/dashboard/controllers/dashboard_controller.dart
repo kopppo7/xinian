@@ -2,7 +2,6 @@ import 'package:designer/dtos/page.dart';
 import 'package:designer/models/soothsaying.dart';
 import 'package:designer/util/http_util.dart';
 import 'package:get/get.dart';
-import 'package:logger/logger.dart';
 
 class DashboardController extends GetxController {
   List<Soothsaying> soothsayingDetails = <Soothsaying>[].obs;
@@ -33,11 +32,11 @@ class DashboardController extends GetxController {
     return getList(current);
   }
 
-  goSoothsayingdetail() {
-    Get.toNamed('/soothsaying/detail');
-  }
-
   goImproveLuckdetail() {
     Get.toNamed('/improveLuck/detail');
+  }
+
+  goSoothsayingdetail() {
+    Get.toNamed('/soothsaying/detail');
   }
 }

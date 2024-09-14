@@ -27,7 +27,7 @@ class TopBox extends StatelessWidget {
           right: 18.w,
         ),
         width: 162.w,
-        height: 134.h,
+        // height: 134.h,
         decoration: BoxDecoration(
           color: ColorUtil.fromHex('#F1E8D1'),
           borderRadius: BorderRadius.circular(24.r),
