@@ -10,35 +10,32 @@ class CommonInput extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var customBorder = OutlineInputBorder(
-        borderRadius: BorderRadius.circular(24),
-        borderSide: const BorderSide(style: BorderStyle.none));
-
-    return Material(
+    var customBorder = OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: const BorderSide(style: BorderStyle.none));
+    return Container(
       color: Colors.transparent,
       child: GestureDetector(
         onTap: onTap ?? () {},
         child: TextField(
-        readOnly: readOnly,
-        decoration: InputDecoration(
-          border: customBorder,
-          enabledBorder: customBorder,
-          focusedBorder: customBorder,
-          focusedErrorBorder: customBorder,
-          errorBorder: customBorder,
-          filled: true,
-          fillColor: ColorUtil.fromHex('#FFF5DD'),
-          hintText: hintText,
-          hintStyle: TextStyle(
-            color: ColorUtil.fromHex('#7D8592'),
-            fontSize: 14.sp,
+          readOnly: readOnly,
+          decoration: InputDecoration(
+            border: customBorder,
+            enabledBorder: customBorder,
+            focusedBorder: customBorder,
+            focusedErrorBorder: customBorder,
+            errorBorder: customBorder,
+            filled: true,
+            fillColor: ColorUtil.fromHex('#FFF5DD'),
+            hintText: hintText,
+            hintStyle: TextStyle(
+              color: ColorUtil.fromHex('#7D8592'),
+              fontSize: 14.sp,
+            ),
+            prefixIcon: Icon(Icons.search, color: ColorUtil.fromHex('DEB36E')),
+            contentPadding: EdgeInsets.symmetric(horizontal: 16.sp),
           ),
-          prefixIcon: Icon(Icons.search, color: ColorUtil.fromHex('DEB36E')),
-          contentPadding: EdgeInsets.symmetric(horizontal: 16.sp),
+          style: TextStyle(fontSize: 16.sp),
         ),
-        style: TextStyle(fontSize: 16.sp),
       ),
-      )
     );
   }
 }

@@ -8,4 +8,6 @@ abstract class AppConst {
   static const sendTimeout = 60000;
   // 发送超时时间
   static const loadingText = '加载中...';
+
+  static const placeholder = '请输入...';
 }
