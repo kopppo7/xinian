@@ -20,15 +20,30 @@ class ImproveLuckView extends GetView<ImproveLuckController> {
             children: [
               const TitleView(title: "姓名"),
               Separator.sizedBox12,
-              CommonInput(hintText: "请选择客户", readOnly: true, onTap: () { Get.toNamed('/improveLuck/customerSelection'); }),
+              CommonInput(
+                  hintText: "请选择客户",
+                  readOnly: true,
+                  onTap: () {
+                    Get.toNamed('/improveLuck/customerSelection');
+                  }),
               Separator.sizedBox27,
               const TitleView(title: "性别"),
               Separator.sizedBox12,
-              CommonInput(hintText: "请选择客户", readOnly: true, onTap: () { Get.toNamed('/improveLuck/customerSelection'); }),
+              CommonInput(
+                  hintText: "请选择客户",
+                  readOnly: true,
+                  onTap: () {
+                    Get.toNamed('/improveLuck/customerSelection');
+                  }),
               Separator.sizedBox27,
               const TitleView(title: "生日阳历"),
               Separator.sizedBox12,
-              CommonInput(hintText: "请选择客户", readOnly: true, onTap: () { Get.toNamed('/improveLuck/customerSelection'); }),
+              CommonInput(
+                  hintText: "请选择客户",
+                  readOnly: true,
+                  onTap: () {
+                    Get.toNamed('/improveLuck/customerSelection');
+                  }),
               Separator.sizedBox27,
               const TitleView(title: "提起"),
               Separator.sizedBox12,
@@ -45,7 +60,7 @@ class ImproveLuckView extends GetView<ImproveLuckController> {
           width: 353.w,
           height: 81.h,
           text: "开始提运",
-          onPressed: () {  },
+          onPressed: () {},
         ),
       ],
     );
@@ -92,9 +107,7 @@ class FieldSelectorState extends State<FieldSelector> {
             height: 35.h,
             margin: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
             decoration: BoxDecoration(
-              color: isSelected
-                  ? const Color(0xFFD4AC6A)
-                  : const Color(0xFFF1E8D1),
+              color: isSelected ? const Color(0xFFD4AC6A) : const Color(0xFFF1E8D1),
               border: Border.all(color: const Color(0xFFD4AC6A)),
               borderRadius: BorderRadius.circular(25),
             ),
@@ -103,7 +116,9 @@ class FieldSelectorState extends State<FieldSelector> {
                 field,
                 style: TextStyle(
                   color: isSelected ? Colors.white : const Color(0xFFD4AC6A),
-                  fontSize: 16, fontWeight: FontWeight.w100, decoration: TextDecoration.none,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w100,
+                  decoration: TextDecoration.none,
                 ),
               ),
             ),

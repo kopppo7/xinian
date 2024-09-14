@@ -22,7 +22,7 @@ class ImproveLuckController extends GetxController {
     );
     if (response != null) {
       ImproveLuck improveLuck = ImproveLuck.fromJson(response);
-      EasyLoading.showToast(improveLuck.bazi);
+      EasyLoading.showToast(improveLuck.bazi.toString());
     }
   }
 }

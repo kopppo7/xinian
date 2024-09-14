@@ -90,7 +90,7 @@ class SoothsayingView extends GetView<SoothsayingController> {
           width: 353.w,
           height: 81.h,
           text: "开始测算",
-          onPressed: controller.start,
+          onPressed: () {},
         )
       ],
     );
