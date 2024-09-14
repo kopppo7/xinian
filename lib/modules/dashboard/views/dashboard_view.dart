@@ -1,3 +1,5 @@
+import 'package:designer/components/d_btn.dart';
+import 'package:designer/components/d_input.dart';
 import 'package:designer/components/separator.dart';
 import 'package:designer/modules/dashboard/controllers/dashboard_controller.dart';
 import 'package:flutter/material.dart';
@@ -18,7 +20,6 @@ class DashboardView extends GetView<DashboardController> {
         padding: EdgeInsets.all(18.w),
         child: Column(
           children: [
-            Separator.sizedBox18,
             Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -47,30 +48,10 @@ class DashboardView extends GetView<DashboardController> {
                   ],
                 ),
                 SizedBox(height: 17.h), // 间距
-                // 输入框
-                Container(
-                  padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: ColorUtil.fromHex('#FFF5DD'),
-                    borderRadius: BorderRadius.circular(20.r),
-                  ),
-                  child: TextField(
-                    decoration: InputDecoration(
-                      filled: true,
-                      fillColor: ColorUtil.fromHex('#FFF5DD'),
-                      hintText: '请输入姓名搜索',
-                      hintStyle: TextStyle(
-                        color: ColorUtil.fromHex('#7D8592'),
-                        fontSize: 14.sp,
-                      ),
-                      prefixIcon: Icon(Icons.search, color: ColorUtil.fromHex('DEB36E'), size: 30),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(20.r),
-                        borderSide: BorderSide.none,
-                      ),
-                      contentPadding: EdgeInsets.symmetric(horizontal: 16.sp),
-                    ),
-                    style: TextStyle(fontSize: 16.sp),
+                SizedBox(
+                  height: 45.h,
+                  child: const DInput(
+                    showIcon: true,
                   ),
                 ),
               ],
@@ -120,70 +101,21 @@ class DashboardView extends GetView<DashboardController> {
                                   fontSize: 14.sp,
                                 ),
                               ),
-                              Separator.sizedBox4,
+                              Separator.sizedBox12,
                               Center(
-                                child: Container(
-                                  width: 273.w,
-                                  height: 63.h,
-                                  decoration: const BoxDecoration(
-                                    image: DecorationImage(
-                                      image: AssetImage('asset/images/btn_bg.png'),
-                                      fit: BoxFit.cover,
-                                    ),
-                                  ),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      TextButton(
-                                          onPressed: controller.goSoothsayingdetail,
-                                          child: Text("运势结果",
-                                              style: TextStyle(
-                                                fontSize: 12.sp,
-                                                color: Colors.white,
-                                              ))),
-                                      Image(width: 50.w, height: 50.h, image: const AssetImage('asset/images/btn_separator_bg.png')),
-                                      TextButton(
-                                          onPressed: controller.goImproveLuckdetail,
-                                          child: Text("五行结果",
-                                              style: TextStyle(
-                                                fontSize: 12.sp,
-                                                color: Colors.white,
-                                              ))),
-                                    ],
-                                  ),
-                                ),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    TextButton(
-                                        onPressed:
-                                            controller.goSoothsayingdetail,
-                                        child: Text("运势结果",
-                                            style: TextStyle(
-                                              fontSize: 12.sp,
-                                              color: Colors.white,
-                                            ))),
-                                    Image(
-                                        width: 50.w,
-                                        height: 50.h,
-                                        image: const AssetImage(
-                                            'asset/images/btn_separator_bg.png')),
-                                    TextButton(
-                                        onPressed:
-                                            controller.goImproveLuckdetail,
-                                        child: Text("五行结果",
-                                            style: TextStyle(
-                                              fontSize: 12.sp,
-                                              color: Colors.white,
-                                            ))),
-                                  ],
+                                child: DBtn(
+                                  isSingle: false,
+                                  fristText: '运势结果',
+                                  onFristTap: controller.goSoothsayingdetail,
+                                  secondText: '五行结果',
+                                  onSecondTap: controller.goImproveLuckdetail,
                                 ),
                               ),
-                            )
-                          ],
+                            ],
+                          ),
                         ),
                       ),
-                    );
+                    )
                   }, childCount: controller.list.length + 1),
                 ),
               ),
