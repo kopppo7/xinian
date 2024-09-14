@@ -16,18 +16,17 @@ String improveLuckToJson(ImproveLuck data) => json.encode(data.toJson());
 @freezed
 class ImproveLuck with _$ImproveLuck {
   const factory ImproveLuck({
-    required String bazi,
-    required String birthday,
-    required String duiyingjingshi,
-    required String duiyingyanse,
-    required int gender,
-    required String name,
-    required String pinghengfangshi,
-    required String shiyongyuansu,
-    required String tiyunjingshi,
-    required String wuxingqianruo,
-    required String yunshifenxi,
-    required String zishenwuxing,
+    @JsonKey(name: "bazi") String? bazi,
+    @JsonKey(name: "birthday") String? birthday,
+    @JsonKey(name: "duiyingjingshi") String? duiyingjingshi,
+    @JsonKey(name: "duiyingyanse") String? duiyingyanse,
+    @JsonKey(name: "gender") int? gender,
+    @JsonKey(name: "name") String? name,
+    @JsonKey(name: "pinghengfangshi") String? pinghengfangshi,
+    @JsonKey(name: "shiyongyuansu") String? shiyongyuansu,
+    @JsonKey(name: "wuxingqianruo") String? wuxingqianruo,
+    @JsonKey(name: "yunshifenxi") String? yunshifenxi,
+    @JsonKey(name: "zishenwuxing") String? zishenwuxing,
   }) = _ImproveLuck;
 
   factory ImproveLuck.fromJson(Map<String, dynamic> json) => _$ImproveLuckFromJson(json);

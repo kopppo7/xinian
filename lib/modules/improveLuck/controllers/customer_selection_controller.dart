@@ -162,7 +162,7 @@ class CustomerSelectionController extends GetxController {
 
     if (response != null) {
       ImproveLuck list = ImproveLuck.fromJson(response);
-      EasyLoading.showToast(list.bazi);
+      EasyLoading.showToast(list.bazi.toString());
     }
   }
 }

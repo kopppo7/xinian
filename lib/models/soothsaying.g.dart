@@ -8,114 +8,28 @@ part of 'soothsaying.dart';
 
 _$SoothsayingImpl _$$SoothsayingImplFromJson(Map<String, dynamic> json) =>
     _$SoothsayingImpl(
-      birthday: json['birthday'] as String,
-      eightCharacters: json['eight_characters'] as String,
-      fiveElements: json['five_elements'] as String,
-      gender: (json['gender'] as num).toInt(),
-      lunarCalendar: json['lunar_calendar'] as String,
-      name: json['name'] as String,
-      riganlunming:
-          Riganlunming.fromJson(json['riganlunming'] as Map<String, dynamic>),
-      riganrenge:
-          Riganrenge.fromJson(json['riganrenge'] as Map<String, dynamic>),
-      wuxingliliang:
-          Wuxingliliang.fromJson(json['wuxingliliang'] as Map<String, dynamic>),
-      zonghemingpan:
-          Zonghemingpan.fromJson(json['zonghemingpan'] as Map<String, dynamic>),
+      birthday: json['birthday'] as String?,
+      createTime: json['create_time'] as String?,
+      createUserId: (json['create_user_id'] as num?)?.toInt(),
+      createUserName: json['create_user_name'] as String?,
+      gender: json['gender'] as String?,
+      id: (json['id'] as num?)?.toInt(),
+      name: json['name'] as String?,
+      updateTime: json['update_time'] as String?,
+      updateUserId: (json['update_user_id'] as num?)?.toInt(),
+      updateUserName: json['update_user_name'] as String?,
     );
 
 Map<String, dynamic> _$$SoothsayingImplToJson(_$SoothsayingImpl instance) =>
     <String, dynamic>{
       'birthday': instance.birthday,
-      'eight_characters': instance.eightCharacters,
-      'five_elements': instance.fiveElements,
+      'create_time': instance.createTime,
+      'create_user_id': instance.createUserId,
+      'create_user_name': instance.createUserName,
       'gender': instance.gender,
-      'lunar_calendar': instance.lunarCalendar,
+      'id': instance.id,
       'name': instance.name,
-      'riganlunming': instance.riganlunming,
-      'riganrenge': instance.riganrenge,
-      'wuxingliliang': instance.wuxingliliang,
-      'zonghemingpan': instance.zonghemingpan,
-    };
-
-_$RiganlunmingImpl _$$RiganlunmingImplFromJson(Map<String, dynamic> json) =>
-    _$RiganlunmingImpl(
-      aiqingjiexi: json['aiqingjiexi'] as String,
-      caiyunjiexi: json['caiyunjiexi'] as String,
-      jiankangjiexi: json['jiankangjiexi'] as String,
-      shiyejiexi: json['shiyejiexi'] as String,
-      xinggejiexi: json['xinggejiexi'] as String,
-    );
-
-Map<String, dynamic> _$$RiganlunmingImplToJson(_$RiganlunmingImpl instance) =>
-    <String, dynamic>{
-      'aiqingjiexi': instance.aiqingjiexi,
-      'caiyunjiexi': instance.caiyunjiexi,
-      'jiankangjiexi': instance.jiankangjiexi,
-      'shiyejiexi': instance.shiyejiexi,
-      'xinggejiexi': instance.xinggejiexi,
-    };
-
-_$RiganrengeImpl _$$RiganrengeImplFromJson(Map<String, dynamic> json) =>
-    _$RiganrengeImpl(
-      ming: json['ming'] as String,
-      mingjieguo: json['mingjieguo'] as String,
-      riganfenxi: json['riganfenxi'] as String,
-      riganrenge: json['riganrenge'] as String,
-    );
-
-Map<String, dynamic> _$$RiganrengeImplToJson(_$RiganrengeImpl instance) =>
-    <String, dynamic>{
-      'ming': instance.ming,
-      'mingjieguo': instance.mingjieguo,
-      'riganfenxi': instance.riganfenxi,
-      'riganrenge': instance.riganrenge,
-    };
-
-_$WuxingliliangImpl _$$WuxingliliangImplFromJson(Map<String, dynamic> json) =>
-    _$WuxingliliangImpl(
-      jielun: json['jielun'] as String,
-      rizhuwuxing: json['rizhuwuxing'] as String,
-      shanyongshencankao: json['shanyongshencankao'] as String,
-    );
-
-Map<String, dynamic> _$$WuxingliliangImplToJson(_$WuxingliliangImpl instance) =>
-    <String, dynamic>{
-      'jielun': instance.jielun,
-      'rizhuwuxing': instance.rizhuwuxing,
-      'shanyongshencankao': instance.shanyongshencankao,
-    };
-
-_$ZonghemingpanImpl _$$ZonghemingpanImplFromJson(Map<String, dynamic> json) =>
-    _$ZonghemingpanImpl(
-      shengxiaogexing: json['shengxiaogexing'] as String,
-      wuxingzhixing: json['wuxingzhixing'] as String,
-      yicongshihangye: json['yicongshihangye'] as String,
-      yuerishimingli: Yuerishimingli.fromJson(
-          json['yuerishimingli'] as Map<String, dynamic>),
-      yunshi: json['yunshi'] as String,
-    );
-
-Map<String, dynamic> _$$ZonghemingpanImplToJson(_$ZonghemingpanImpl instance) =>
-    <String, dynamic>{
-      'shengxiaogexing': instance.shengxiaogexing,
-      'wuxingzhixing': instance.wuxingzhixing,
-      'yicongshihangye': instance.yicongshihangye,
-      'yuerishimingli': instance.yuerishimingli,
-      'yunshi': instance.yunshi,
-    };
-
-_$YuerishimingliImpl _$$YuerishimingliImplFromJson(Map<String, dynamic> json) =>
-    _$YuerishimingliImpl(
-      ri: json['ri'] as String,
-      shi: json['shi'] as String,
-      yue: json['yue'] as String,
-    );
-
-Map<String, dynamic> _$$YuerishimingliImplToJson(
-        _$YuerishimingliImpl instance) =>
-    <String, dynamic>{
-      'ri': instance.ri,
-      'shi': instance.shi,
-      'yue': instance.yue,
+      'update_time': instance.updateTime,
+      'update_user_id': instance.updateUserId,
+      'update_user_name': instance.updateUserName,
     };

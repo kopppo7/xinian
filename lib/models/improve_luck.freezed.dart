@@ -20,18 +20,28 @@ ImproveLuck _$ImproveLuckFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$ImproveLuck {
-  String get bazi => throw _privateConstructorUsedError;
-  String get birthday => throw _privateConstructorUsedError;
-  String get duiyingjingshi => throw _privateConstructorUsedError;
-  String get duiyingyanse => throw _privateConstructorUsedError;
-  int get gender => throw _privateConstructorUsedError;
-  String get name => throw _privateConstructorUsedError;
-  String get pinghengfangshi => throw _privateConstructorUsedError;
-  String get shiyongyuansu => throw _privateConstructorUsedError;
-  String get tiyunjingshi => throw _privateConstructorUsedError;
-  String get wuxingqianruo => throw _privateConstructorUsedError;
-  String get yunshifenxi => throw _privateConstructorUsedError;
-  String get zishenwuxing => throw _privateConstructorUsedError;
+  @JsonKey(name: "bazi")
+  String? get bazi => throw _privateConstructorUsedError;
+  @JsonKey(name: "birthday")
+  String? get birthday => throw _privateConstructorUsedError;
+  @JsonKey(name: "duiyingjingshi")
+  String? get duiyingjingshi => throw _privateConstructorUsedError;
+  @JsonKey(name: "duiyingyanse")
+  String? get duiyingyanse => throw _privateConstructorUsedError;
+  @JsonKey(name: "gender")
+  int? get gender => throw _privateConstructorUsedError;
+  @JsonKey(name: "name")
+  String? get name => throw _privateConstructorUsedError;
+  @JsonKey(name: "pinghengfangshi")
+  String? get pinghengfangshi => throw _privateConstructorUsedError;
+  @JsonKey(name: "shiyongyuansu")
+  String? get shiyongyuansu => throw _privateConstructorUsedError;
+  @JsonKey(name: "wuxingqianruo")
+  String? get wuxingqianruo => throw _privateConstructorUsedError;
+  @JsonKey(name: "yunshifenxi")
+  String? get yunshifenxi => throw _privateConstructorUsedError;
+  @JsonKey(name: "zishenwuxing")
+  String? get zishenwuxing => throw _privateConstructorUsedError;
 
   /// Serializes this ImproveLuck to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -50,18 +60,17 @@ abstract class $ImproveLuckCopyWith<$Res> {
       _$ImproveLuckCopyWithImpl<$Res, ImproveLuck>;
   @useResult
   $Res call(
-      {String bazi,
-      String birthday,
-      String duiyingjingshi,
-      String duiyingyanse,
-      int gender,
-      String name,
-      String pinghengfangshi,
-      String shiyongyuansu,
-      String tiyunjingshi,
-      String wuxingqianruo,
-      String yunshifenxi,
-      String zishenwuxing});
+      {@JsonKey(name: "bazi") String? bazi,
+      @JsonKey(name: "birthday") String? birthday,
+      @JsonKey(name: "duiyingjingshi") String? duiyingjingshi,
+      @JsonKey(name: "duiyingyanse") String? duiyingyanse,
+      @JsonKey(name: "gender") int? gender,
+      @JsonKey(name: "name") String? name,
+      @JsonKey(name: "pinghengfangshi") String? pinghengfangshi,
+      @JsonKey(name: "shiyongyuansu") String? shiyongyuansu,
+      @JsonKey(name: "wuxingqianruo") String? wuxingqianruo,
+      @JsonKey(name: "yunshifenxi") String? yunshifenxi,
+      @JsonKey(name: "zishenwuxing") String? zishenwuxing});
 }
 
 /// @nodoc
@@ -79,68 +88,63 @@ class _$ImproveLuckCopyWithImpl<$Res, $Val extends ImproveLuck>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? bazi = null,
-    Object? birthday = null,
-    Object? duiyingjingshi = null,
-    Object? duiyingyanse = null,
-    Object? gender = null,
-    Object? name = null,
-    Object? pinghengfangshi = null,
-    Object? shiyongyuansu = null,
-    Object? tiyunjingshi = null,
-    Object? wuxingqianruo = null,
-    Object? yunshifenxi = null,
-    Object? zishenwuxing = null,
+    Object? bazi = freezed,
+    Object? birthday = freezed,
+    Object? duiyingjingshi = freezed,
+    Object? duiyingyanse = freezed,
+    Object? gender = freezed,
+    Object? name = freezed,
+    Object? pinghengfangshi = freezed,
+    Object? shiyongyuansu = freezed,
+    Object? wuxingqianruo = freezed,
+    Object? yunshifenxi = freezed,
+    Object? zishenwuxing = freezed,
   }) {
     return _then(_value.copyWith(
-      bazi: null == bazi
+      bazi: freezed == bazi
           ? _value.bazi
           : bazi // ignore: cast_nullable_to_non_nullable
-              as String,
-      birthday: null == birthday
+              as String?,
+      birthday: freezed == birthday
           ? _value.birthday
           : birthday // ignore: cast_nullable_to_non_nullable
-              as String,
-      duiyingjingshi: null == duiyingjingshi
+              as String?,
+      duiyingjingshi: freezed == duiyingjingshi
           ? _value.duiyingjingshi
           : duiyingjingshi // ignore: cast_nullable_to_non_nullable
-              as String,
-      duiyingyanse: null == duiyingyanse
+              as String?,
+      duiyingyanse: freezed == duiyingyanse
           ? _value.duiyingyanse
           : duiyingyanse // ignore: cast_nullable_to_non_nullable
-              as String,
-      gender: null == gender
+              as String?,
+      gender: freezed == gender
           ? _value.gender
           : gender // ignore: cast_nullable_to_non_nullable
-              as int,
-      name: null == name
+              as int?,
+      name: freezed == name
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
-              as String,
-      pinghengfangshi: null == pinghengfangshi
+              as String?,
+      pinghengfangshi: freezed == pinghengfangshi
           ? _value.pinghengfangshi
           : pinghengfangshi // ignore: cast_nullable_to_non_nullable
-              as String,
-      shiyongyuansu: null == shiyongyuansu
+              as String?,
+      shiyongyuansu: freezed == shiyongyuansu
           ? _value.shiyongyuansu
           : shiyongyuansu // ignore: cast_nullable_to_non_nullable
-              as String,
-      tiyunjingshi: null == tiyunjingshi
-          ? _value.tiyunjingshi
-          : tiyunjingshi // ignore: cast_nullable_to_non_nullable
-              as String,
-      wuxingqianruo: null == wuxingqianruo
+              as String?,
+      wuxingqianruo: freezed == wuxingqianruo
           ? _value.wuxingqianruo
           : wuxingqianruo // ignore: cast_nullable_to_non_nullable
-              as String,
-      yunshifenxi: null == yunshifenxi
+              as String?,
+      yunshifenxi: freezed == yunshifenxi
           ? _value.yunshifenxi
           : yunshifenxi // ignore: cast_nullable_to_non_nullable
-              as String,
-      zishenwuxing: null == zishenwuxing
+              as String?,
+      zishenwuxing: freezed == zishenwuxing
           ? _value.zishenwuxing
           : zishenwuxing // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
     ) as $Val);
   }
 }
@@ -154,18 +158,17 @@ abstract class _$$ImproveLuckImplCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {String bazi,
-      String birthday,
-      String duiyingjingshi,
-      String duiyingyanse,
-      int gender,
-      String name,
-      String pinghengfangshi,
-      String shiyongyuansu,
-      String tiyunjingshi,
-      String wuxingqianruo,
-      String yunshifenxi,
-      String zishenwuxing});
+      {@JsonKey(name: "bazi") String? bazi,
+      @JsonKey(name: "birthday") String? birthday,
+      @JsonKey(name: "duiyingjingshi") String? duiyingjingshi,
+      @JsonKey(name: "duiyingyanse") String? duiyingyanse,
+      @JsonKey(name: "gender") int? gender,
+      @JsonKey(name: "name") String? name,
+      @JsonKey(name: "pinghengfangshi") String? pinghengfangshi,
+      @JsonKey(name: "shiyongyuansu") String? shiyongyuansu,
+      @JsonKey(name: "wuxingqianruo") String? wuxingqianruo,
+      @JsonKey(name: "yunshifenxi") String? yunshifenxi,
+      @JsonKey(name: "zishenwuxing") String? zishenwuxing});
 }
 
 /// @nodoc
@@ -181,68 +184,63 @@ class __$$ImproveLuckImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? bazi = null,
-    Object? birthday = null,
-    Object? duiyingjingshi = null,
-    Object? duiyingyanse = null,
-    Object? gender = null,
-    Object? name = null,
-    Object? pinghengfangshi = null,
-    Object? shiyongyuansu = null,
-    Object? tiyunjingshi = null,
-    Object? wuxingqianruo = null,
-    Object? yunshifenxi = null,
-    Object? zishenwuxing = null,
+    Object? bazi = freezed,
+    Object? birthday = freezed,
+    Object? duiyingjingshi = freezed,
+    Object? duiyingyanse = freezed,
+    Object? gender = freezed,
+    Object? name = freezed,
+    Object? pinghengfangshi = freezed,
+    Object? shiyongyuansu = freezed,
+    Object? wuxingqianruo = freezed,
+    Object? yunshifenxi = freezed,
+    Object? zishenwuxing = freezed,
   }) {
     return _then(_$ImproveLuckImpl(
-      bazi: null == bazi
+      bazi: freezed == bazi
           ? _value.bazi
           : bazi // ignore: cast_nullable_to_non_nullable
-              as String,
-      birthday: null == birthday
+              as String?,
+      birthday: freezed == birthday
           ? _value.birthday
           : birthday // ignore: cast_nullable_to_non_nullable
-              as String,
-      duiyingjingshi: null == duiyingjingshi
+              as String?,
+      duiyingjingshi: freezed == duiyingjingshi
           ? _value.duiyingjingshi
           : duiyingjingshi // ignore: cast_nullable_to_non_nullable
-              as String,
-      duiyingyanse: null == duiyingyanse
+              as String?,
+      duiyingyanse: freezed == duiyingyanse
           ? _value.duiyingyanse
           : duiyingyanse // ignore: cast_nullable_to_non_nullable
-              as String,
-      gender: null == gender
+              as String?,
+      gender: freezed == gender
           ? _value.gender
           : gender // ignore: cast_nullable_to_non_nullable
-              as int,
-      name: null == name
+              as int?,
+      name: freezed == name
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
-              as String,
-      pinghengfangshi: null == pinghengfangshi
+              as String?,
+      pinghengfangshi: freezed == pinghengfangshi
           ? _value.pinghengfangshi
           : pinghengfangshi // ignore: cast_nullable_to_non_nullable
-              as String,
-      shiyongyuansu: null == shiyongyuansu
+              as String?,
+      shiyongyuansu: freezed == shiyongyuansu
           ? _value.shiyongyuansu
           : shiyongyuansu // ignore: cast_nullable_to_non_nullable
-              as String,
-      tiyunjingshi: null == tiyunjingshi
-          ? _value.tiyunjingshi
-          : tiyunjingshi // ignore: cast_nullable_to_non_nullable
-              as String,
-      wuxingqianruo: null == wuxingqianruo
+              as String?,
+      wuxingqianruo: freezed == wuxingqianruo
           ? _value.wuxingqianruo
           : wuxingqianruo // ignore: cast_nullable_to_non_nullable
-              as String,
-      yunshifenxi: null == yunshifenxi
+              as String?,
+      yunshifenxi: freezed == yunshifenxi
           ? _value.yunshifenxi
           : yunshifenxi // ignore: cast_nullable_to_non_nullable
-              as String,
-      zishenwuxing: null == zishenwuxing
+              as String?,
+      zishenwuxing: freezed == zishenwuxing
           ? _value.zishenwuxing
           : zishenwuxing // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
     ));
   }
 }
@@ -251,50 +249,58 @@ class __$$ImproveLuckImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$ImproveLuckImpl implements _ImproveLuck {
   const _$ImproveLuckImpl(
-      {required this.bazi,
-      required this.birthday,
-      required this.duiyingjingshi,
-      required this.duiyingyanse,
-      required this.gender,
-      required this.name,
-      required this.pinghengfangshi,
-      required this.shiyongyuansu,
-      required this.tiyunjingshi,
-      required this.wuxingqianruo,
-      required this.yunshifenxi,
-      required this.zishenwuxing});
+      {@JsonKey(name: "bazi") this.bazi,
+      @JsonKey(name: "birthday") this.birthday,
+      @JsonKey(name: "duiyingjingshi") this.duiyingjingshi,
+      @JsonKey(name: "duiyingyanse") this.duiyingyanse,
+      @JsonKey(name: "gender") this.gender,
+      @JsonKey(name: "name") this.name,
+      @JsonKey(name: "pinghengfangshi") this.pinghengfangshi,
+      @JsonKey(name: "shiyongyuansu") this.shiyongyuansu,
+      @JsonKey(name: "wuxingqianruo") this.wuxingqianruo,
+      @JsonKey(name: "yunshifenxi") this.yunshifenxi,
+      @JsonKey(name: "zishenwuxing") this.zishenwuxing});
 
   factory _$ImproveLuckImpl.fromJson(Map<String, dynamic> json) =>
       _$$ImproveLuckImplFromJson(json);
 
   @override
-  final String bazi;
+  @JsonKey(name: "bazi")
+  final String? bazi;
   @override
-  final String birthday;
+  @JsonKey(name: "birthday")
+  final String? birthday;
   @override
-  final String duiyingjingshi;
+  @JsonKey(name: "duiyingjingshi")
+  final String? duiyingjingshi;
   @override
-  final String duiyingyanse;
+  @JsonKey(name: "duiyingyanse")
+  final String? duiyingyanse;
   @override
-  final int gender;
+  @JsonKey(name: "gender")
+  final int? gender;
   @override
-  final String name;
+  @JsonKey(name: "name")
+  final String? name;
   @override
-  final String pinghengfangshi;
+  @JsonKey(name: "pinghengfangshi")
+  final String? pinghengfangshi;
   @override
-  final String shiyongyuansu;
+  @JsonKey(name: "shiyongyuansu")
+  final String? shiyongyuansu;
   @override
-  final String tiyunjingshi;
+  @JsonKey(name: "wuxingqianruo")
+  final String? wuxingqianruo;
   @override
-  final String wuxingqianruo;
+  @JsonKey(name: "yunshifenxi")
+  final String? yunshifenxi;
   @override
-  final String yunshifenxi;
-  @override
-  final String zishenwuxing;
+  @JsonKey(name: "zishenwuxing")
+  final String? zishenwuxing;
 
   @override
   String toString() {
-    return 'ImproveLuck(bazi: $bazi, birthday: $birthday, duiyingjingshi: $duiyingjingshi, duiyingyanse: $duiyingyanse, gender: $gender, name: $name, pinghengfangshi: $pinghengfangshi, shiyongyuansu: $shiyongyuansu, tiyunjingshi: $tiyunjingshi, wuxingqianruo: $wuxingqianruo, yunshifenxi: $yunshifenxi, zishenwuxing: $zishenwuxing)';
+    return 'ImproveLuck(bazi: $bazi, birthday: $birthday, duiyingjingshi: $duiyingjingshi, duiyingyanse: $duiyingyanse, gender: $gender, name: $name, pinghengfangshi: $pinghengfangshi, shiyongyuansu: $shiyongyuansu, wuxingqianruo: $wuxingqianruo, yunshifenxi: $yunshifenxi, zishenwuxing: $zishenwuxing)';
   }
 
   @override
@@ -315,8 +321,6 @@ class _$ImproveLuckImpl implements _ImproveLuck {
                 other.pinghengfangshi == pinghengfangshi) &&
             (identical(other.shiyongyuansu, shiyongyuansu) ||
                 other.shiyongyuansu == shiyongyuansu) &&
-            (identical(other.tiyunjingshi, tiyunjingshi) ||
-                other.tiyunjingshi == tiyunjingshi) &&
             (identical(other.wuxingqianruo, wuxingqianruo) ||
                 other.wuxingqianruo == wuxingqianruo) &&
             (identical(other.yunshifenxi, yunshifenxi) ||
@@ -337,7 +341,6 @@ class _$ImproveLuckImpl implements _ImproveLuck {
       name,
       pinghengfangshi,
       shiyongyuansu,
-      tiyunjingshi,
       wuxingqianruo,
       yunshifenxi,
       zishenwuxing);
@@ -360,46 +363,55 @@ class _$ImproveLuckImpl implements _ImproveLuck {
 
 abstract class _ImproveLuck implements ImproveLuck {
   const factory _ImproveLuck(
-      {required final String bazi,
-      required final String birthday,
-      required final String duiyingjingshi,
-      required final String duiyingyanse,
-      required final int gender,
-      required final String name,
-      required final String pinghengfangshi,
-      required final String shiyongyuansu,
-      required final String tiyunjingshi,
-      required final String wuxingqianruo,
-      required final String yunshifenxi,
-      required final String zishenwuxing}) = _$ImproveLuckImpl;
+          {@JsonKey(name: "bazi") final String? bazi,
+          @JsonKey(name: "birthday") final String? birthday,
+          @JsonKey(name: "duiyingjingshi") final String? duiyingjingshi,
+          @JsonKey(name: "duiyingyanse") final String? duiyingyanse,
+          @JsonKey(name: "gender") final int? gender,
+          @JsonKey(name: "name") final String? name,
+          @JsonKey(name: "pinghengfangshi") final String? pinghengfangshi,
+          @JsonKey(name: "shiyongyuansu") final String? shiyongyuansu,
+          @JsonKey(name: "wuxingqianruo") final String? wuxingqianruo,
+          @JsonKey(name: "yunshifenxi") final String? yunshifenxi,
+          @JsonKey(name: "zishenwuxing") final String? zishenwuxing}) =
+      _$ImproveLuckImpl;
 
   factory _ImproveLuck.fromJson(Map<String, dynamic> json) =
       _$ImproveLuckImpl.fromJson;
 
   @override
-  String get bazi;
+  @JsonKey(name: "bazi")
+  String? get bazi;
   @override
-  String get birthday;
+  @JsonKey(name: "birthday")
+  String? get birthday;
   @override
-  String get duiyingjingshi;
+  @JsonKey(name: "duiyingjingshi")
+  String? get duiyingjingshi;
   @override
-  String get duiyingyanse;
+  @JsonKey(name: "duiyingyanse")
+  String? get duiyingyanse;
   @override
-  int get gender;
+  @JsonKey(name: "gender")
+  int? get gender;
   @override
-  String get name;
+  @JsonKey(name: "name")
+  String? get name;
   @override
-  String get pinghengfangshi;
+  @JsonKey(name: "pinghengfangshi")
+  String? get pinghengfangshi;
   @override
-  String get shiyongyuansu;
+  @JsonKey(name: "shiyongyuansu")
+  String? get shiyongyuansu;
   @override
-  String get tiyunjingshi;
+  @JsonKey(name: "wuxingqianruo")
+  String? get wuxingqianruo;
   @override
-  String get wuxingqianruo;
+  @JsonKey(name: "yunshifenxi")
+  String? get yunshifenxi;
   @override
-  String get yunshifenxi;
-  @override
-  String get zishenwuxing;
+  @JsonKey(name: "zishenwuxing")
+  String? get zishenwuxing;
 
   /// Create a copy of ImproveLuck
   /// with the given fields replaced by the non-null parameter values.

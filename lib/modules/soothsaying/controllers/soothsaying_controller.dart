@@ -26,7 +26,7 @@ class SoothsayingController extends GetxController {
     );
     if (response != null) {
       Soothsaying soothsayingResult = Soothsaying.fromJson(response);
-      EasyLoading.showToast(soothsayingResult.birthday);
+      EasyLoading.showToast(soothsayingResult.birthday.toString());
     }
   }
 }

@@ -1,10 +1,10 @@
 import 'package:designer/dtos/page.dart';
-import 'package:designer/models/soothsaying_detail.dart';
+import 'package:designer/models/soothsaying.dart';
 import 'package:designer/util/http_util.dart';
 import 'package:get/get.dart';
 
 class DashboardController extends GetxController {
-  List<SoothsayingDetail> soothsayingDetails = <SoothsayingDetail>[].obs;
+  List<Soothsaying> soothsayingDetails = <Soothsaying>[].obs;
   int current = 1;
 
   @override
@@ -21,7 +21,7 @@ class DashboardController extends GetxController {
     if (response != null) {
       Page page = Page.fromJson(response);
       for (var item in page.records) {
-        soothsayingDetails.add(SoothsayingDetail.fromJson(item));
+        soothsayingDetails.add(Soothsaying.fromJson(item));
       }
     }
   }

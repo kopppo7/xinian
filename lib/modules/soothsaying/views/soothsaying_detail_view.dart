@@ -15,8 +15,7 @@ class SoothsayingDetailView extends GetView<SoothsayingDetailController> {
 
   @override
   Widget build(BuildContext context) {
-    var titleStyle =
-        TextStyle(color: ColorUtil.fromHex('#0F8B7D'), fontSize: 18.sp);
+    var titleStyle = TextStyle(color: ColorUtil.fromHex('#0F8B7D'), fontSize: 18.sp);
     return Scaffold(
       body: ListView(
         padding: EdgeInsets.all(20.w),
@@ -30,26 +29,10 @@ class SoothsayingDetailView extends GetView<SoothsayingDetailController> {
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                JhCollapseView(
-                    title: '五行力量',
-                    content: _wuxingView(),
-                    titleStyle: titleStyle,
-                    arrowColor: ColorUtil.fromHex('#0F8B7D')),
-                JhCollapseView(
-                    title: '日干人格',
-                    content: _riganView(),
-                    titleStyle: titleStyle,
-                    arrowColor: ColorUtil.fromHex('#0F8B7D')),
-                JhCollapseView(
-                    title: '日干论命',
-                    content: Container(),
-                    titleStyle: titleStyle,
-                    arrowColor: ColorUtil.fromHex('#0F8B7D')),
-                JhCollapseView(
-                    title: '综合命盘',
-                    content: Container(),
-                    titleStyle: titleStyle,
-                    arrowColor: ColorUtil.fromHex('#0F8B7D')),
+                JhCollapseView(title: '五行力量', content: _wuxingView(), titleStyle: titleStyle, arrowColor: ColorUtil.fromHex('#0F8B7D')),
+                JhCollapseView(title: '日干人格', content: _riganView(), titleStyle: titleStyle, arrowColor: ColorUtil.fromHex('#0F8B7D')),
+                JhCollapseView(title: '日干论命', content: Container(), titleStyle: titleStyle, arrowColor: ColorUtil.fromHex('#0F8B7D')),
+                JhCollapseView(title: '综合命盘', content: Container(), titleStyle: titleStyle, arrowColor: ColorUtil.fromHex('#0F8B7D')),
               ],
             ),
           ),
@@ -57,7 +40,7 @@ class SoothsayingDetailView extends GetView<SoothsayingDetailController> {
             width: 353.w,
             height: 81.h,
             text: "运势提升",
-            onPressed: () {  },
+            onPressed: () {},
           ),
         ],
       ),
@@ -107,30 +90,28 @@ _riganView() {
 _basicView() {
   var customTextLeft = TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w100);
   var customTextRight = TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w100);
+  final controller = Get.find<SoothsayingDetailController>();
   return Container(
     alignment: Alignment.topLeft,
     child: Column(
       children: [
-        Container(
+        Obx(() => Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(13.r),
               color: ColorUtil.fromHex("#F1E8D1"),
             ),
             padding: EdgeInsets.fromLTRB(18.w, 17.h, 21.w, 14.h),
             child: Column(children: [
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("姓名:", style: customTextLeft),
-                Text("张宇", style: customTextRight)
-              ]),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("性别:", style: customTextLeft),
-                Text("女", style: customTextRight)
-              ]),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("出生时间:", style: customTextLeft),
-                Text("农历1987年4月15日西时生", style: customTextRight)
-              ])
-            ]))
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [Text("姓名:", style: customTextLeft), Text(controller.soothsayingDetail.value.name ?? "", style: customTextRight)]),
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [Text("性别:", style: customTextLeft), Text("女", style: customTextRight)]),
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [Text("出生时间:", style: customTextLeft), Text(controller.soothsayingDetail.value.birthday ?? "", style: customTextRight)])
+            ])))
       ],
     ),
   );
@@ -150,38 +131,28 @@ _baziView() {
             ),
             padding: EdgeInsets.fromLTRB(18.w, 17.h, 21.w, 14.h),
             child: Column(children: [
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("共历:", style: customTextLeft),
-                Text("1992年8月5日1点", style: customTextRight)
-              ]),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("农历:", style: customTextLeft),
-                Text("农历1987年4月15日西时生", style: customTextRight)
-              ]),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("八字:", style: customTextLeft),
-                Text("丁卯甲辰甲申癸本", style: customTextRight)
-              ]),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("木:", style: customTextLeft),
-                Text("0", style: customTextRight)
-              ]),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("火:", style: customTextLeft),
-                Text("1", style: customTextRight)
-              ]),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("土:", style: customTextLeft),
-                Text("4", style: customTextRight)
-              ]),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("金:", style: customTextLeft),
-                Text("5", style: customTextRight)
-              ]),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("水:", style: customTextLeft),
-                Text("7", style: customTextRight)
-              ])
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [Text("公历:", style: customTextLeft), Text("1992年8月5日1点", style: customTextRight)]),
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [Text("农历:", style: customTextLeft), Text("农历1987年4月15日西时生", style: customTextRight)]),
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [Text("八字:", style: customTextLeft), Text("丁卯甲辰甲申癸本", style: customTextRight)]),
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [Text("木:", style: customTextLeft), Text("0", style: customTextRight)]),
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [Text("火:", style: customTextLeft), Text("1", style: customTextRight)]),
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [Text("土:", style: customTextLeft), Text("4", style: customTextRight)]),
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [Text("金:", style: customTextLeft), Text("5", style: customTextRight)]),
+              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [Text("水:", style: customTextLeft), Text("7", style: customTextRight)])
             ]))
       ],
     ),
