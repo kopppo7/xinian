@@ -7,7 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomerSelectionView extends GetView<CustomerSelectionController> {
   const CustomerSelectionView({super.key});
-  
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -28,7 +28,7 @@ class CustomerSelectionView extends GetView<CustomerSelectionController> {
             width: 353.w,
             height: 81.h,
             text: "开始测算",
-            onPressed: () {  },
+            onPressed: () {},
           )
         ],
       ),
