@@ -3,14 +3,9 @@
 //     final soothsaying = soothsayingFromJson(jsonString);
 
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'dart:convert';
 
 part 'soothsaying.freezed.dart';
 part 'soothsaying.g.dart';
-
-Soothsaying soothsayingFromJson(String str) => Soothsaying.fromJson(json.decode(str));
-
-String soothsayingToJson(Soothsaying data) => json.encode(data.toJson());
 
 ///预测记录
 @freezed

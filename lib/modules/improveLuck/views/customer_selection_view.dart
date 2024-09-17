@@ -1,4 +1,6 @@
 import 'package:designer/components/img_btn.dart';
+import 'package:designer/components/separator.dart';
+import 'package:designer/models/soothsaying.dart';
 import 'package:designer/modules/improveLuck/components/person_card.dart';
 import 'package:designer/modules/improveLuck/controllers/customer_selection_controller.dart';
 import 'package:flutter/material.dart';
@@ -16,11 +18,15 @@ class CustomerSelectionView extends GetView<CustomerSelectionController> {
           Expanded(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 22, 20, 0),
-              child: ListView.builder(
-                itemCount: controller.persons.length,
-                itemBuilder: (context, index) {
-                  return PersonCard(personData: controller.persons[index]);
-                },
+              child: Obx(
+                () => RefreshIndicator(
+                  onRefresh: controller.getList,
+                  child: list(
+                    controller.selectedSoothsaying.value,
+                    controller.soothsayings,
+                    controller.selectSoothsaying,
+                  ),
+                ),
               ),
             ),
           ),
@@ -28,10 +34,28 @@ class CustomerSelectionView extends GetView<CustomerSelectionController> {
             width: 353.w,
             height: 81.h,
             text: "开始测算",
-            onPressed: () {},
+            onPressed: () => Get.back<Soothsaying>(result: controller.selectedSoothsaying.value),
           )
         ],
       ),
+    );
+  }
+
+  ListView list(Soothsaying selectedSoothsaying, List<Soothsaying> soothsayings, PersonCardCallback onTap) {
+    return ListView.builder(
+      itemCount: soothsayings.length,
+      itemBuilder: (context, index) {
+        return Column(
+          children: [
+            PersonCard(
+              soothsayings[index],
+              onTap: onTap,
+              isChecked: selectedSoothsaying == soothsayings[index],
+            ),
+            Separator.sizedBox18,
+          ],
+        );
+      },
     );
   }
 }

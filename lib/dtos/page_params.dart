@@ -4,14 +4,9 @@
 
 import 'package:designer/dtos/page.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'dart:convert';
 
 part 'page_params.freezed.dart';
 part 'page_params.g.dart';
-
-PageParams pageParamsFromJson(String str) => PageParams.fromJson(json.decode(str));
-
-String pageParamsToJson(PageParams data) => json.encode(data.toJson());
 
 ///ApifoxModel
 @freezed
