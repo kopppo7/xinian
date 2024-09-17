@@ -48,12 +48,14 @@ class CheckBtn extends StatelessWidget {
           ),
           borderRadius: borderRadius ?? BorderRadius.all(Radius.circular(25.h)),
         ),
-        child: Text(
-          text,
-          style: TextStyle(
-            color: checked ? checkedTextColor ?? Colors.white : uncheckedTextColor ?? ColorUtil.fromHex('#FFD4AC6A'),
-            fontSize: fontSize ?? 14.sp,
-            fontWeight: fontWeight ?? FontWeight.normal,
+        child: Center(
+          child: Text(
+            text,
+            style: TextStyle(
+              color: checked ? checkedTextColor ?? Colors.white : uncheckedTextColor ?? ColorUtil.fromHex('#FFD4AC6A'),
+              fontSize: fontSize ?? 14.sp,
+              fontWeight: fontWeight ?? FontWeight.normal,
+            ),
           ),
         ),
       ),

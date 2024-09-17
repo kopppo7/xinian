@@ -8,7 +8,9 @@ abstract class Routes {
   static const mine = _Paths.home + _Paths.mine;
 
   static const soothsaying = _Paths.soothsaying;
+  static const soothsayingDetail = _Paths.soothsaying + _Paths.detail;
   static const improveLuck = _Paths.improveLuck;
+  static const improveLuckDetail = _Paths.improveLuck + _Paths.detail;
   static const customerSelection = _Paths.improveLuck + _Paths.customerSelection;
 
   Routes._();

@@ -11,6 +11,7 @@ class RootView extends GetView<RootController> {
   @override
   Widget build(BuildContext context) {
     EasyLoading.instance.displayDuration = const Duration(seconds: 1);
+
     return ScreenUtilInit(
       designSize: const Size(375, 812),
       minTextAdapt: true,
