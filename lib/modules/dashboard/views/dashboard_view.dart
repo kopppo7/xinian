@@ -55,6 +55,7 @@ class DashboardView extends GetView<DashboardController> {
               ],
             ),
             Separator.sizedBox18,
+            // 上滑刷新
             Expanded(
               child: Obx(
                 () => RefreshIndicator(
@@ -64,10 +65,15 @@ class DashboardView extends GetView<DashboardController> {
                     itemBuilder: (context, index) {
                       return Container(
                         width: 332.w,
-                        margin: index == 0 ? EdgeInsets.only(top: 0.h) : EdgeInsets.only(top: 15.h),
-                        decoration: BoxDecoration(color: ColorUtil.fromHex('#FFF5DD'), borderRadius: BorderRadius.circular(20.r)),
+                        margin: index == 0
+                            ? EdgeInsets.only(top: 0.h)
+                            : EdgeInsets.only(top: 15.h),
+                        decoration: BoxDecoration(
+                            color: ColorUtil.fromHex('#FFF5DD'),
+                            borderRadius: BorderRadius.circular(20.r)),
                         child: Padding(
-                          padding: EdgeInsets.only(top: 22.h, left: 16.w, right: 16.w, bottom: 8.h),
+                          padding: EdgeInsets.only(
+                              top: 22.h, left: 16.w, right: 16.w, bottom: 8.h),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -102,11 +108,32 @@ class DashboardView extends GetView<DashboardController> {
                               Separator.sizedBox12,
                               Center(
                                 child: DBtn(
+                                  width: 265.w,
+                                  height: 50.h,
+                                  fontSize: 12.sp,
                                   isSingle: false,
                                   fristText: '运势结果',
-                                  onFristTap: controller.goSoothsayingdetail,
+                                  onFristTap: () =>
+                                      controller.goImproveLuckdetail(
+                                          controller.soothsayings[index].id
+                                              as int,
+                                          controller.soothsayings[index].name
+                                              as String,
+                                          controller.soothsayings[index].gender
+                                              as String,
+                                          controller.soothsayings[index]
+                                              .birthday as String),
                                   secondText: '五行结果',
-                                  onSecondTap: controller.goImproveLuckdetail,
+                                  onSecondTap: () =>
+                                      controller.goSoothsayingdetail(
+                                          controller.soothsayings[index].id
+                                              as int,
+                                          controller.soothsayings[index].name
+                                              as String,
+                                          controller.soothsayings[index].gender
+                                              as String,
+                                          controller.soothsayings[index]
+                                              .birthday as String),
                                 ),
                               ),
                             ],

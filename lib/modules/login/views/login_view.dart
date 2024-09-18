@@ -1,5 +1,5 @@
 import 'package:designer/components/common_input.dart';
-import 'package:designer/components/img_btn.dart';
+import 'package:designer/components/d_btn.dart';
 import 'package:designer/components/logo.dart';
 import 'package:designer/components/separator.dart';
 import 'package:designer/components/item_info_title.dart';
@@ -47,14 +47,11 @@ class LoginView extends GetView<LoginController> {
         SizedBox(height: 130.h),
         Container(
           alignment: Alignment.center,
-          child: ImgBtn(
-            width: 353.w,
-            height: 81.h,
-            text: "登录",
-            onPressed: () {
-              print('点击');
-            },
-          ),
+          child: 
+            DBtn(
+                isSingle: true,
+                fristText: '登录',
+                onFristTap: () => {}),
         )
       ],
     );

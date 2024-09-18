@@ -1,11 +1,10 @@
-import 'package:designer/components/img_btn.dart';
+import 'package:designer/components/d_btn.dart';
 import 'package:designer/components/separator.dart';
 import 'package:designer/models/soothsaying.dart';
 import 'package:designer/modules/improveLuck/components/person_card.dart';
 import 'package:designer/modules/improveLuck/controllers/customer_selection_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomerSelectionView extends GetView<CustomerSelectionController> {
   const CustomerSelectionView({super.key});
@@ -13,6 +12,17 @@ class CustomerSelectionView extends GetView<CustomerSelectionController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        title: const Text(
+            "客户选择"), //, style: TextStyle(color: ColorUtil.fromHex("#fff"))
+        titleSpacing: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios, size: 15), 
+          onPressed: () {
+            Get.back(); 
+          },
+        ),
+      ),
       body: Column(
         children: [
           Expanded(
@@ -30,18 +40,20 @@ class CustomerSelectionView extends GetView<CustomerSelectionController> {
               ),
             ),
           ),
-          ImgBtn(
-            width: 353.w,
-            height: 81.h,
-            text: "开始测算",
-            onPressed: () => Get.back<Soothsaying>(result: controller.selectedSoothsaying.value),
-          )
+          DBtn(
+            isSingle: true,
+            fristText: "开始测算",
+            onFristTap: () => Get.back<Soothsaying>(
+                result: controller.selectedSoothsaying.value),
+          ),
+          Separator.sizedBox20
         ],
       ),
     );
   }
 
-  ListView list(Soothsaying selectedSoothsaying, List<Soothsaying> soothsayings, PersonCardCallback onTap) {
+  ListView list(Soothsaying selectedSoothsaying, List<Soothsaying> soothsayings,
+      PersonCardCallback onTap) {
     return ListView.builder(
       itemCount: soothsayings.length,
       itemBuilder: (context, index) {

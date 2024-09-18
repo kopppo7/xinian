@@ -1,5 +1,5 @@
+import 'package:designer/components/d_btn.dart';
 import 'package:designer/components/foldable_content.dart';
-import 'package:designer/components/img_btn.dart';
 import 'package:designer/components/item_info.dart';
 import 'package:designer/components/separator.dart';
 import 'package:designer/components/analyze_title.dart';
@@ -18,6 +18,17 @@ class SoothsayingDetailView extends GetView<SoothsayingDetailController> {
     var titleStyle =
         TextStyle(color: ColorUtil.fromHex('#0F8B7D'), fontSize: 18.sp);
     return Scaffold(
+      appBar: AppBar(
+        title: const Text(
+            "五行测算"), //, style: TextStyle(color: ColorUtil.fromHex("#fff"))
+        titleSpacing: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios, size: 15), 
+          onPressed: () {
+            Get.back(); 
+          },
+        ),
+      ),
       body: ListView(
         padding: EdgeInsets.all(20.w),
         children: [
@@ -53,12 +64,10 @@ class SoothsayingDetailView extends GetView<SoothsayingDetailController> {
               ],
             ),
           ),
-          ImgBtn(
-            width: 353.w,
-            height: 81.h,
-            text: "运势提升",
-            onPressed: controller.goImproveLuckdetail,
-          ),
+            DBtn(
+                isSingle: true,
+                fristText: '运势结果',
+                onFristTap: controller.goImproveLuckdetail),
         ],
       ),
     );
@@ -67,121 +76,109 @@ class SoothsayingDetailView extends GetView<SoothsayingDetailController> {
 
 _wuxingView() {
   final controller = Get.find<SoothsayingDetailController>();
-  String rzwxsxContent = '''八字日主天于为煲，月令为米
-炎为附水，万时下逆行，本处于长生十二名“赛”位''';
-  String sysckContent = '''水、金''';
-  String conclusionContent = '''本命属纹，创详金的。五行水死士所跟术日主天干 为：水，生于夏事。''';
-  return Container(
-    child: Obx(() => Column(
-          children: [
-            const AnalyzeTitle(title: "基础信息"),
-            _basicView(),
-            Separator.sizedBox8,
-            const AnalyzeTitle(title: "五行八字"),
-            _baziView(),
-            Info(
-                title: '日主五行属性',
-                content: controller
-                    .soothsayingDetail.value.wuxingliliang!.rizhuwuxing),
-            Info(
-                title: '善用神参考',
-                content: controller
-                    .soothsayingDetail.value.wuxingliliang!.shanyongshencankao),
-            Info(
-                title: '结论',
-                content:
-                    controller.soothsayingDetail.value.wuxingliliang!.jielun),
-          ],
-        )),
-  );
+  return Obx(() => Column(
+        children: [
+          const AnalyzeTitle(title: "基础信息"),
+          _basicView(),
+          Separator.sizedBox8,
+          const AnalyzeTitle(title: "五行八字"),
+          _baziView(),
+          Info(
+              title: '日主五行属性',
+              content: controller
+                  .soothsayingDetail.value.wuxingliliang!.rizhuwuxing),
+          Info(
+              title: '善用神参考',
+              content: controller
+                  .soothsayingDetail.value.wuxingliliang!.shanyongshencankao),
+          Info(
+              title: '结论',
+              content:
+                  controller.soothsayingDetail.value.wuxingliliang!.jielun),
+        ],
+      ));
 }
 
 _riganView() {
   final controller = Get.find<SoothsayingDetailController>();
-  return Container(
-    child: Obx(() => Column(
-          children: [
-            const AnalyzeTitle(title: "基础信息"),
-            _basicView(),
-            Info(
-                title: '日干分析',
-                content:
-                    controller.soothsayingDetail.value.riganrenge!.riganfenxi),
-            Info(
-                title: '日千人格',
-                content:
-                    controller.soothsayingDetail.value.riganrenge!.riganrenge),
-            Info(
-                title: controller.soothsayingDetail.value.riganrenge!.ming,
-                content:
-                    controller.soothsayingDetail.value.riganrenge!.mingjieguo),
-          ],
-        )),
-  );
+  return Obx(() => Column(
+        children: [
+          const AnalyzeTitle(title: "基础信息"),
+          _basicView(),
+          Info(
+              title: '日干分析',
+              content:
+                  controller.soothsayingDetail.value.riganrenge!.riganfenxi),
+          Info(
+              title: '日千人格',
+              content:
+                  controller.soothsayingDetail.value.riganrenge!.riganrenge),
+          Info(
+              title: controller.soothsayingDetail.value.riganrenge!.ming,
+              content:
+                  controller.soothsayingDetail.value.riganrenge!.mingjieguo),
+        ],
+      ));
 }
 
 _lunmingView() {
   final controller = Get.find<SoothsayingDetailController>();
-  return Container(
-    child: Obx(() => Column(
-          children: [
-            const AnalyzeTitle(title: "基础信息"),
-            _basicView(),
-            Info(
-                title: '性格解析',
-                content:
-                    controller.soothsayingDetail.value.riganlunming!.xinggejiexi),
-            Info(
-                title: '爱情解析',
-                content:
-                    controller.soothsayingDetail.value.riganlunming!.aiqingjiexi),
-            Info(
-                title: '事业解析',
-                content:
-                    controller.soothsayingDetail.value.riganlunming!.shiyejiexi),
-            Info(
-                title: '财运解析',
-                content:
-                    controller.soothsayingDetail.value.riganlunming!.caiyunjiexi),
-            Info(
-                title: '健康解析',
-                content:
-                    controller.soothsayingDetail.value.riganlunming!.jiankangjiexi),
-          ],
-        )),
-  );
+  return Obx(() => Column(
+        children: [
+          const AnalyzeTitle(title: "基础信息"),
+          _basicView(),
+          Info(
+              title: '性格解析',
+              content:
+                  controller.soothsayingDetail.value.riganlunming!.xinggejiexi),
+          Info(
+              title: '爱情解析',
+              content:
+                  controller.soothsayingDetail.value.riganlunming!.aiqingjiexi),
+          Info(
+              title: '事业解析',
+              content:
+                  controller.soothsayingDetail.value.riganlunming!.shiyejiexi),
+          Info(
+              title: '财运解析',
+              content:
+                  controller.soothsayingDetail.value.riganlunming!.caiyunjiexi),
+          Info(
+              title: '健康解析',
+              content:
+                  controller.soothsayingDetail.value.riganlunming!.jiankangjiexi),
+        ],
+      ));
 }
 
 _synthesisView() {
   final controller = Get.find<SoothsayingDetailController>();
-  return Container(
-    child: Obx(() => Column(
-          children: [
-            const AnalyzeTitle(title: "基础信息"),
-            _basicView(),
-            Info(
-                title: '五行之性',
-                content:
-                    controller.soothsayingDetail.value.zonghemingpan!.wuxingzhixing),
-            Info(
-                title: '宜从事行业',
-                content:
-                    controller.soothsayingDetail.value.zonghemingpan!.yicongshihangye),
-            Info(
-                title: '月日时命理',
-                content:
-                    controller.soothsayingDetail.value.zonghemingpan!.yuerishimingli.toString()),
-            Info(
-                title: '生肖个性',
-                content:
-                    controller.soothsayingDetail.value.zonghemingpan!.shengxiaogexing),
-            Info(
-                title: '${DateTime.now().year}年生肖运势',
-                content:
-                    controller.soothsayingDetail.value.zonghemingpan!.yunshi),
-          ],
-        )),
-  );
+  return Obx(() => Column(
+        children: [
+          const AnalyzeTitle(title: "基础信息"),
+          _basicView(),
+          Info(
+              title: '五行之性',
+              content:
+                  controller.soothsayingDetail.value.zonghemingpan!.wuxingzhixing),
+          Info(
+              title: '宜从事行业',
+              content:
+                  controller.soothsayingDetail.value.zonghemingpan!.yicongshihangye),
+          Info(
+              title: '月日时命理',
+              content:
+                  controller.soothsayingDetail.value.zonghemingpan!.yuerishimingli.toString()),
+          Info(
+              title: '生肖个性',
+              content:
+                  controller.soothsayingDetail.value.zonghemingpan!.shengxiaogexing),
+          Info(
+              title: '${DateTime.now().year}年生肖运势',
+              content:
+                  controller.soothsayingDetail.value.zonghemingpan!.yunshi),
+        ],
+      ));
 
 }
 

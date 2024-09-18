@@ -12,11 +12,18 @@ class ImproveLuckDetailView extends GetView<ImproveLuckDetailController> {
 
   @override
   Widget build(BuildContext context) {
-    String content = '''选择高品质黄水晶:黄水晶在五行中属士，对于你这个五行水旺土旺缺木的人来说，是一种非常适合的招财宝石。选择颜色鲜艳、透明度高、无瑕疵的黄水晶，其能量更加强大。
-佩戴方式:
-可以选择佩戴黄水晶手链、项链或戒指。手链佩戴在左手，据说左手进财，可以更好地接收黄水晶的财运能量。项链可以佩戴在靠近心脏的位置，增强心灵的感应。戒指则可以根据个人喜好选择佩戴在不同的手指上，每个手指都有不同的寓意和能量。''';
 
     return Scaffold(
+      appBar: AppBar(
+        title: const Text("运势提升"), //, style: TextStyle(color: ColorUtil.fromHex("#fff"))
+        titleSpacing: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios, size: 15), 
+          onPressed: () {
+            Get.back(); 
+          },
+        ),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
@@ -26,7 +33,7 @@ class ImproveLuckDetailView extends GetView<ImproveLuckDetailController> {
           SizedBox(height: 42.h),
           const AnalyzeTitle(title: "基本命盘"),
           basicView(),
-          Info(title: "运势分析", isShare: true, content: content),
+          Obx(() => Info(title: "运势分析", isShare: true, content: controller.detail.value.yunshifenxi ?? ""))
         ],
       ),
     );
@@ -36,9 +43,10 @@ class ImproveLuckDetailView extends GetView<ImproveLuckDetailController> {
 basicView() {
   var customTextLeft = TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w100);
   var customTextRight = TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w100);
+  final controller = Get.find<ImproveLuckDetailController>();
   return Container(
     alignment: Alignment.topLeft,
-    child: Column(
+    child: Obx(() =>Column(
       children: [
         Container(
             decoration: BoxDecoration(
@@ -49,46 +57,46 @@ basicView() {
             child: Column(children: [
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Text("姓名:", style: customTextLeft),
-                Text("张宇", style: customTextRight)
+                Text(controller.detail.value.name ?? "", style: customTextRight)
               ]),
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Text("性别:", style: customTextLeft),
-                Text("女", style: customTextRight)
+                Text(controller.detail.value.gender == 0 ? "女" : "男", style: customTextRight)
               ]),
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Text("出生时间:", style: customTextLeft),
-                Text("农历1987年4月15日西时生", style: customTextRight)
+                Text(controller.detail.value.birthday ?? "", style: customTextRight)
               ]),
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Text("八字:", style: customTextLeft),
-                Text("丁卯甲辰甲申癸本", style: customTextRight)
+                Text(controller.detail.value.bazi ?? "", style: customTextRight)
               ]),
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Text("自身五行:", style: customTextLeft),
-                Text("木", style: customTextRight)
-              ]),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("自身五行:", style: customTextLeft),
-                Text("木", style: customTextRight)
+                Text(controller.detail.value.zishenwuxing ?? "", style: customTextRight)
               ]),
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Text("五行强弱:", style: customTextLeft),
-                Text("木弱", style: customTextRight)
+                Text(controller.detail.value.wuxingqianruo ?? "", style: customTextRight)
               ]),
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Text("平衡方式:", style: customTextLeft),
-                Text("生:水补:木", style: customTextRight)
+                Text(controller.detail.value.pinghengfangshi ?? "", style: customTextRight)
+              ]),
+              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                Text("使用元素:", style: customTextLeft),
+                Text(controller.detail.value.shiyongyuansu ?? "", style: customTextRight)
               ]),
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Text("对应颜色:", style: customTextLeft),
-                Text("黑 色/蓝色 青色/绿色", style: customTextRight)
+                Text(controller.detail.value.duiyingyanse ?? "", style: customTextRight)
               ]),
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Text("对应晶石:", style: customTextLeft),
-                Text("黑骨干、碧玉", style: customTextRight)
+                Text(controller.detail.value.duiyingjingshi ?? "", style: customTextRight)
               ]),
             ]))
       ],
-    ),
+    ))
   );
 }

@@ -8,16 +8,14 @@ class ImproveLuckDetailController extends GetxController {
   @override
   void onReady() {
     super.onReady();
-    getDetail();
+    Map<String, dynamic> arguments = Get.arguments as Map<String, dynamic>;
+    getDetail(arguments);
   }
 
-  Future getDetail() async {
+  Future getDetail(data) async {
     var response = await HttpUtil.getInstance().post(
       '/customerSoothsaying/improveLuck',
-      data: {
-        'luck': '1',
-        'soothsaying_id': '1',
-      },
+      data: data,
     );
     if (response != null) {
       detail.value = ImproveLuck.fromJson(response);

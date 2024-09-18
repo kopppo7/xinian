@@ -56,7 +56,7 @@ leftView() {
       Image(
         width: 48.w,
         height: 48.h,
-        image: const AssetImage('asset/images/btn_separator_bg.png'),
+        image: const AssetImage('asset/images/choose_person_icon.png'),
       ),
       SizedBox(width: 27.w),
       Column(

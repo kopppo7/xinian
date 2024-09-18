@@ -16,7 +16,8 @@ class DashboardController extends GetxController {
   Future getList(int current) async {
     HttpUtil httpUtil = HttpUtil.getInstance();
 
-    var response = await httpUtil.post('/customerSoothsaying/list', data: {'current': current, 'size': 10});
+    var response = await httpUtil.post('/customerSoothsaying/list',
+        data: {'current': current, 'size': 10});
 
     if (response != null) {
       Page page = Page.fromJson(response);
@@ -32,11 +33,21 @@ class DashboardController extends GetxController {
     return getList(current);
   }
 
-  goImproveLuckdetail() {
-    Get.toNamed('/improveLuck/detail');
+  goImproveLuckdetail(int id, String name, String gender, String birthday) {
+    var data = {'id': id, "name": name, "gender": gender, "birthday": birthday};
+
+    Soothsaying soothsaying = Soothsaying.fromJson(data);
+
+    Get.toNamed("/improveLuck", arguments: soothsaying);
   }
 
-  goSoothsayingdetail() {
-    Get.toNamed('/soothsaying/detail');
+  goSoothsayingdetail(int id, String name, String gender, String birthday) {
+    var data = {
+      'customer_id': id,
+      "name": name,
+      "gender": gender,
+      "birthday": birthday
+    };
+    Get.toNamed('/soothsaying/detail', arguments: data);
   }
 }

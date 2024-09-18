@@ -6,6 +6,7 @@ class DBtn extends StatefulWidget {
     super.key,
     this.width,
     this.height,
+    this.fontSize,
     this.isSingle = true,
     required this.fristText,
     this.secondText,
@@ -20,22 +21,18 @@ class DBtn extends StatefulWidget {
   final String? secondText;
   final GestureTapCallback? onFristTap;
   final GestureTapCallback? onSecondTap;
+  final double? fontSize;
 
   @override
   State<DBtn> createState() => _DBtnState();
 }
 
 class _DBtnState extends State<DBtn> {
-  final TextStyle _textStyle = TextStyle(
-    color: Colors.white,
-    fontSize: 12.sp,
-  );
-
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: widget.height ?? 265.w,
-      height: widget.height ?? 50.h,
+      width: widget.width ?? 353.w, 
+      height: widget.height ?? 81.h,
       decoration: const BoxDecoration(
         image: DecorationImage(
           image: AssetImage('asset/images/btn_bg.png'),
@@ -54,7 +51,7 @@ class _DBtnState extends State<DBtn> {
           widget.fristText,
           style: TextStyle(
             color: Colors.white,
-            fontSize: 12.sp,
+            fontSize: 15.sp,
           ),
         ),
       ),
@@ -73,7 +70,10 @@ class _DBtnState extends State<DBtn> {
               child: Center(
                 child: Text(
                   widget.fristText,
-                  style: _textStyle,
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: widget.fontSize ?? 15.sp
+                  ),
                 ),
               ),
             ),
@@ -85,7 +85,10 @@ class _DBtnState extends State<DBtn> {
               child: Center(
                 child: Text(
                   widget.secondText ?? '',
-                  style: _textStyle,
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: widget.fontSize ?? 15.sp
+                  ),
                 ),
               ),
             ),
