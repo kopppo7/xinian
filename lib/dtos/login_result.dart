@@ -3,14 +3,9 @@
 //     final loginResult = loginResultFromJson(jsonString);
 
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'dart:convert';
 
 part 'login_result.freezed.dart';
 part 'login_result.g.dart';
-
-LoginResult loginResultFromJson(String str) => LoginResult.fromJson(json.decode(str));
-
-String loginResultToJson(LoginResult data) => json.encode(data.toJson());
 
 @freezed
 class LoginResult with _$LoginResult {

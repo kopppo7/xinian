@@ -60,7 +60,7 @@ class DashboardView extends GetView<DashboardController> {
                 () => RefreshIndicator(
                   onRefresh: controller.refreshList,
                   child: ListView.builder(
-                    itemCount: controller.soothsayingDetails.length,
+                    itemCount: controller.soothsayings.length,
                     itemBuilder: (context, index) {
                       return Container(
                         width: 332.w,
@@ -72,7 +72,7 @@ class DashboardView extends GetView<DashboardController> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                '姓名: ${controller.soothsayingDetails[index].name}',
+                                '姓名: ${controller.soothsayings[index].name}',
                                 style: TextStyle(
                                   fontSize: 15.sp,
                                   fontWeight: FontWeight.bold,
@@ -82,19 +82,19 @@ class DashboardView extends GetView<DashboardController> {
                                 color: ColorUtil.fromHex('#FFD8CEB4'),
                               ),
                               Text(
-                                '性别: ${controller.soothsayingDetails[index].gender == '1' ? '男' : '女'}',
+                                '性别: ${controller.soothsayings[index].gender == '1' ? '男' : '女'}',
                                 style: TextStyle(
                                   fontSize: 14.sp,
                                 ),
                               ),
                               Text(
-                                '生辰: ${controller.soothsayingDetails[index].birthday}',
+                                '生辰: ${controller.soothsayings[index].birthday}',
                                 style: TextStyle(
                                   fontSize: 14.sp,
                                 ),
                               ),
                               Text(
-                                '测算时间: ${controller.soothsayingDetails[index].createTime}',
+                                '测算时间: ${controller.soothsayings[index].createTime}',
                                 style: TextStyle(
                                   fontSize: 14.sp,
                                 ),

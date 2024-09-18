@@ -4,7 +4,7 @@ import 'package:designer/util/http_util.dart';
 import 'package:get/get.dart';
 
 class DashboardController extends GetxController {
-  List<Soothsaying> soothsayingDetails = <Soothsaying>[].obs;
+  List<Soothsaying> soothsayings = <Soothsaying>[].obs;
   int current = 1;
 
   @override
@@ -21,13 +21,13 @@ class DashboardController extends GetxController {
     if (response != null) {
       Page page = Page.fromJson(response);
       for (var item in page.records) {
-        soothsayingDetails.add(Soothsaying.fromJson(item));
+        soothsayings.add(Soothsaying.fromJson(item));
       }
     }
   }
 
   Future refreshList() {
-    soothsayingDetails.clear();
+    soothsayings.clear();
     current = 1;
     return getList(current);
   }

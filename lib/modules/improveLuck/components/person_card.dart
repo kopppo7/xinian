@@ -1,38 +1,51 @@
 import 'package:designer/components/separator.dart';
+import 'package:designer/models/soothsaying.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:designer/util/color_util.dart';
 
-class PersonCard extends StatelessWidget {
-  final Map<String, String> personData;
+typedef PersonCardCallback = void Function(Soothsaying soothsaying);
 
-  const PersonCard({super.key, required this.personData});
+class PersonCard extends StatelessWidget {
+  final Soothsaying soothsaying;
+  final PersonCardCallback? onTap;
+  final bool isChecked;
+
+  const PersonCard(this.soothsaying, {super.key, this.onTap, this.isChecked = false});
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      margin: EdgeInsets.fromLTRB(0, 0, 0, 16.h),
-      color: ColorUtil.fromHex("#F1E8D1"),
-      child: Padding(
-          padding: EdgeInsets.fromLTRB(18.w, 17.h, 21.w, 16.h),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              leftView(),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Text(personData['name'] ?? ''),
-                  Separator.sizedBox4,
-                  Text(personData['gender'] ?? ''),
-                  Separator.sizedBox4,
-                  Text(personData['birthday'] ?? ''),
-                  Separator.sizedBox4,
-                  Text(personData['creatTime'] ?? ''),
-                ],
-              ),
-            ],
-          )),
+    return GestureDetector(
+      onTap: () => onTap?.call(soothsaying),
+      child: Container(
+        decoration: BoxDecoration(
+          border: Border.all(
+            color: isChecked ? ColorUtil.fromHex("#FF43BAB9") : ColorUtil.fromHex("#FFF1E8D1"),
+            width: 2.h,
+          ),
+          borderRadius: BorderRadius.circular(13.r),
+          color: ColorUtil.fromHex("#FFF1E8D1"),
+        ),
+        padding: EdgeInsets.symmetric(vertical: 17.h, horizontal: 20.w),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            leftView(),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(soothsaying.name ?? ''),
+                Separator.sizedBox4,
+                Text(soothsaying.gender == '1' ? '男' : '女'),
+                Separator.sizedBox4,
+                Text(soothsaying.birthday ?? ''),
+                Separator.sizedBox4,
+                Text(soothsaying.createTime ?? ''),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:designer/models/improve_luck.dart';
 import 'package:designer/models/soothsaying.dart';
 import 'package:designer/routes/app_pages.dart';
@@ -10,6 +8,7 @@ import 'package:get/get.dart';
 
 class ImproveLuckController extends GetxController {
   final luck = RxInt(-1);
+  final soothsaying = const Soothsaying().obs;
 
   Future improveLuck() async {
     HttpUtil httpUtil = HttpUtil.getInstance();
@@ -33,8 +32,8 @@ class ImproveLuckController extends GetxController {
   }
 
   void customerSelection() async {
-    debugger();
-    Soothsaying? soothsaying = await Get.toNamed<Soothsaying>(Routes.customerSelection);
+    Soothsaying? soothsaying = await Get.toNamed(Routes.customerSelection) as Soothsaying;
+    this.soothsaying.value = soothsaying;
   }
 
   void checkLuck(int value) {
