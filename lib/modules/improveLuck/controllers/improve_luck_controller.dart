@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:designer/models/improve_luck.dart';
 import 'package:designer/models/soothsaying.dart';
 import 'package:designer/routes/app_pages.dart';

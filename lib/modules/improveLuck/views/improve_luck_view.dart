@@ -1,16 +1,12 @@
 import 'package:designer/components/check_btn.dart';
-import 'package:designer/components/common_input.dart';
 import 'package:designer/components/d_input.dart';
 import 'package:designer/components/img_btn.dart';
 import 'package:designer/components/separator.dart';
 import 'package:designer/components/item_info_title.dart';
-import 'package:designer/models/soothsaying.dart';
 import 'package:designer/modules/improveLuck/controllers/improve_luck_controller.dart';
-import 'package:designer/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:logger/logger.dart';
 
 class ImproveLuckView extends GetView<ImproveLuckController> {
   const ImproveLuckView({super.key});

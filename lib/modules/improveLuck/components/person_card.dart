@@ -3,8 +3,6 @@ import 'package:designer/models/soothsaying.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:designer/util/color_util.dart';
-import 'package:get/get.dart';
-import 'package:logger/logger.dart';
 
 typedef PersonCardCallback = void Function(Soothsaying soothsaying);
 
