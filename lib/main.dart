@@ -4,6 +4,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:logger/logger.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   runApp(
@@ -43,7 +44,9 @@ void main() {
 
 class InitialBinding implements Bindings {
   @override
-  void dependencies() {
+  Future<void> dependencies() async {
     Get.lazyPut<Logger>(() => Logger());
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    Get.put<SharedPreferences>(prefs);
   }
 }

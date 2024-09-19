@@ -1,3 +1,4 @@
+import 'package:designer/common/app_const.dart';
 import 'package:designer/modules/home/controllers/home_controller.dart';
 import 'package:designer/routes/app_pages.dart';
 import 'package:designer/util/color_util.dart';
@@ -13,7 +14,7 @@ class HomeView extends GetView<HomeController> {
     return GetRouterOutlet.builder(builder: (context, delegate, currentRoute) {
       return Scaffold(
         body: GetRouterOutlet(
-          initialRoute: Routes.dashboard,
+          initialRoute: Routes.home + AppConst.dashboard,
         ),
         bottomNavigationBar: navigationBar(delegate, currentRoute),
       );
@@ -22,8 +23,8 @@ class HomeView extends GetView<HomeController> {
 
   Widget navigationBar(GetDelegate delegate, GetNavConfig? currentRoute) {
     const routes = [
-      Routes.dashboard,
-      Routes.mine,
+      Routes.home + AppConst.dashboard,
+      Routes.home + AppConst.mine,
     ];
     int currentIndex = 0;
     if (routes.contains(currentRoute?.locationString)) {
