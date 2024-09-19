@@ -62,7 +62,7 @@ class AppPages {
           children: [
             GetPage(
               name: _Paths.customerSelection,
-              page: () => const CustomerSelectionView(),
+              page: () => const ImgBg(child: CustomerSelectionView()),
               bindings: [CustomerSelectionBinding()],
             ),
             GetPage(

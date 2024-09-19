@@ -17,9 +17,10 @@ class ImproveLuckController extends GetxController {
   }
 
   void customerSelection() async {
-    Soothsaying? soothsaying =
-        await Get.toNamed(Routes.customerSelection) as Soothsaying;
-    this.soothsaying.value = soothsaying;
+    var soothsaying = await Get.toNamed(Routes.customerSelection);
+    if (soothsaying != null) {
+      this.soothsaying.value = soothsaying as Soothsaying;
+    }
   }
 
   void checkLuck(int value) {
