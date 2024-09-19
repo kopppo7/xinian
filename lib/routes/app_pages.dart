@@ -1,3 +1,4 @@
+import 'package:designer/components/img_bg.dart';
 import 'package:designer/modules/dashboard/index.dart';
 import 'package:designer/modules/home/index.dart';
 import 'package:designer/modules/improveLuck/index.dart';
@@ -22,12 +23,12 @@ class AppPages {
       children: [
         GetPage(
           name: _Paths.login,
-          page: () => const LoginView(),
+          page: () => const ImgBg(child: LoginView()),
           bindings: [LoginBinding()],
         ),
         GetPage(
           name: _Paths.home,
-          page: () => const HomeView(),
+          page: () => const ImgBg(child: HomeView()),
           bindings: [HomeBinding()],
           children: [
             GetPage(
@@ -44,7 +45,7 @@ class AppPages {
         ),
         GetPage(
           name: _Paths.soothsaying,
-          page: () => const SoothsayingView(),
+          page: () => const ImgBg(child: SoothsayingView()),
           bindings: [SoothsayingBinding()],
           children: [
             GetPage(
@@ -56,7 +57,7 @@ class AppPages {
         ),
         GetPage(
           name: _Paths.improveLuck,
-          page: () => const ImproveLuckView(),
+          page: () => const ImgBg(child: ImproveLuckView()),
           bindings: [ImproveLuckBinding()],
           children: [
             GetPage(

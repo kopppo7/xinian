@@ -4,7 +4,6 @@ import 'package:designer/util/color_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:logger/logger.dart';
 
 class HomeView extends GetView<HomeController> {
   const HomeView({super.key});
@@ -22,8 +21,6 @@ class HomeView extends GetView<HomeController> {
   }
 
   Widget navigationBar(GetDelegate delegate, GetNavConfig? currentRoute) {
-    Logger logger = Get.find();
-    logger.d(currentRoute?.locationString);
     const routes = [
       Routes.dashboard,
       Routes.mine,
