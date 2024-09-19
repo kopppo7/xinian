@@ -19,13 +19,12 @@ class SoothsayingDetailView extends GetView<SoothsayingDetailController> {
         TextStyle(color: ColorUtil.fromHex('#0F8B7D'), fontSize: 18.sp);
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-            "五行测算"), //, style: TextStyle(color: ColorUtil.fromHex("#fff"))
+        title: const Text("五行测算"),
         titleSpacing: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios, size: 15), 
+          icon: const Icon(Icons.arrow_back_ios, size: 15),
           onPressed: () {
-            Get.back(); 
+            Get.back();
           },
         ),
       ),
@@ -64,10 +63,11 @@ class SoothsayingDetailView extends GetView<SoothsayingDetailController> {
               ],
             ),
           ),
-            DBtn(
-                isSingle: true,
-                fristText: '运势结果',
-                onFristTap: controller.goImproveLuckdetail),
+          Separator.sizedBox18,
+          DBtn(
+              isSingle: true,
+              fristText: '运势提升',
+              onFristTap: controller.goImproveLuckdetail),
         ],
       ),
     );
@@ -86,15 +86,18 @@ _wuxingView() {
           Info(
               title: '日主五行属性',
               content: controller
-                  .soothsayingDetail.value.wuxingliliang!.rizhuwuxing),
+                      .soothsayingDetail.value.wuxingliliang?.rizhuwuxing ??
+                  ""),
           Info(
               title: '善用神参考',
-              content: controller
-                  .soothsayingDetail.value.wuxingliliang!.shanyongshencankao),
+              content: controller.soothsayingDetail.value.wuxingliliang
+                      ?.shanyongshencankao ??
+                  ""),
           Info(
               title: '结论',
               content:
-                  controller.soothsayingDetail.value.wuxingliliang!.jielun),
+                  controller.soothsayingDetail.value.wuxingliliang?.jielun ??
+                      ""),
         ],
       ));
 }
@@ -108,15 +111,18 @@ _riganView() {
           Info(
               title: '日干分析',
               content:
-                  controller.soothsayingDetail.value.riganrenge!.riganfenxi),
+                  controller.soothsayingDetail.value.riganrenge?.riganfenxi ??
+                      ""),
           Info(
               title: '日千人格',
               content:
-                  controller.soothsayingDetail.value.riganrenge!.riganrenge),
+                  controller.soothsayingDetail.value.riganrenge?.riganrenge ??
+                      ""),
           Info(
-              title: controller.soothsayingDetail.value.riganrenge!.ming,
+              title: controller.soothsayingDetail.value.riganrenge?.ming ?? "",
               content:
-                  controller.soothsayingDetail.value.riganrenge!.mingjieguo),
+                  controller.soothsayingDetail.value.riganrenge?.mingjieguo ??
+                      ""),
         ],
       ));
 }
@@ -129,24 +135,29 @@ _lunmingView() {
           _basicView(),
           Info(
               title: '性格解析',
-              content:
-                  controller.soothsayingDetail.value.riganlunming!.xinggejiexi),
+              content: controller
+                      .soothsayingDetail.value.riganlunming?.xinggejiexi ??
+                  ""),
           Info(
               title: '爱情解析',
-              content:
-                  controller.soothsayingDetail.value.riganlunming!.aiqingjiexi),
+              content: controller
+                      .soothsayingDetail.value.riganlunming?.aiqingjiexi ??
+                  ""),
           Info(
               title: '事业解析',
               content:
-                  controller.soothsayingDetail.value.riganlunming!.shiyejiexi),
+                  controller.soothsayingDetail.value.riganlunming?.shiyejiexi ??
+                      ""),
           Info(
               title: '财运解析',
-              content:
-                  controller.soothsayingDetail.value.riganlunming!.caiyunjiexi),
+              content: controller
+                      .soothsayingDetail.value.riganlunming?.caiyunjiexi ??
+                  ""),
           Info(
               title: '健康解析',
-              content:
-                  controller.soothsayingDetail.value.riganlunming!.jiankangjiexi),
+              content: controller
+                      .soothsayingDetail.value.riganlunming?.jiankangjiexi ??
+                  ""),
         ],
       ));
 }
@@ -159,27 +170,32 @@ _synthesisView() {
           _basicView(),
           Info(
               title: '五行之性',
-              content:
-                  controller.soothsayingDetail.value.zonghemingpan!.wuxingzhixing),
+              content: controller
+                      .soothsayingDetail.value.zonghemingpan?.wuxingzhixing ??
+                  ""),
           Info(
               title: '宜从事行业',
-              content:
-                  controller.soothsayingDetail.value.zonghemingpan!.yicongshihangye),
+              content: controller
+                      .soothsayingDetail.value.zonghemingpan?.yicongshihangye ??
+                  ""),
           Info(
               title: '月日时命理',
-              content:
-                  controller.soothsayingDetail.value.zonghemingpan!.yuerishimingli.toString()),
+              content: controller
+                      .soothsayingDetail.value.zonghemingpan?.yuerishimingli
+                      .toString() ??
+                  ""),
           Info(
               title: '生肖个性',
-              content:
-                  controller.soothsayingDetail.value.zonghemingpan!.shengxiaogexing),
+              content: controller
+                      .soothsayingDetail.value.zonghemingpan?.shengxiaogexing ??
+                  ""),
           Info(
               title: '${DateTime.now().year}年生肖运势',
               content:
-                  controller.soothsayingDetail.value.zonghemingpan!.yunshi),
+                  controller.soothsayingDetail.value.zonghemingpan?.yunshi ??
+                      ""),
         ],
       ));
-
 }
 
 _basicView() {

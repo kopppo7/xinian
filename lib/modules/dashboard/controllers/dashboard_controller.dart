@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 class DashboardController extends GetxController {
   List<Soothsaying> soothsayings = <Soothsaying>[].obs;
   int current = 1;
+  bool hasMore = true; // 是否有更多数据
 
   @override
   void onReady() {
@@ -13,16 +14,24 @@ class DashboardController extends GetxController {
     getList(current);
   }
 
-  Future getList(int current) async {
+  Future getList(int current, {String? name = ""}) async {
+    if (!hasMore) return;
+
     HttpUtil httpUtil = HttpUtil.getInstance();
 
     var response = await httpUtil.post('/customerSoothsaying/list',
-        data: {'current': current, 'size': 10});
+        data: {'name': name, 'current': current, 'size': 10});
 
     if (response != null) {
       Page page = Page.fromJson(response);
-      for (var item in page.records) {
-        soothsayings.add(Soothsaying.fromJson(item));
+
+      if (page.records.isEmpty) {
+        hasMore = false; // 没有更多数据
+      } else {
+        for (var item in page.records) {
+          soothsayings.add(Soothsaying.fromJson(item));
+        }
+        this.current++;
       }
     }
   }
@@ -30,23 +39,24 @@ class DashboardController extends GetxController {
   Future refreshList() {
     soothsayings.clear();
     current = 1;
+    hasMore = true;
     return getList(current);
   }
 
-  goImproveLuckdetail(int id, String name, String gender, String birthday) {
-    var data = {'id': id, "name": name, "gender": gender, "birthday": birthday};
+  submitSearchName(String name) {
+    getList(current, name: name);
+  }
 
-    Soothsaying soothsaying = Soothsaying.fromJson(data);
-
+  goImproveLuckdetail(Soothsaying soothsaying) {
     Get.toNamed("/improveLuck", arguments: soothsaying);
   }
 
-  goSoothsayingdetail(int id, String name, String gender, String birthday) {
+  goSoothsayingdetail(Soothsaying soothsaying) {
     var data = {
-      'customer_id': id,
-      "name": name,
-      "gender": gender,
-      "birthday": birthday
+      'customer_id': soothsaying.id,
+      "name": soothsaying.name,
+      "gender": soothsaying.gender,
+      "birthday": soothsaying.birthday
     };
     Get.toNamed('/soothsaying/detail', arguments: data);
   }

@@ -15,8 +15,10 @@ class DInput extends StatelessWidget {
     this.placeholderColor,
     this.bgColor,
     this.enabled,
+    this.onSubmit,
     this.controller,
   });
+
   final bool showIcon;
   final Icon? icon;
   final String? text;
@@ -26,6 +28,7 @@ class DInput extends StatelessWidget {
   final Color? placeholderColor;
   final Color? bgColor;
   final bool? enabled;
+  final Function(String)? onSubmit;
   final TextEditingController? controller;
 
   @override
@@ -52,7 +55,7 @@ class DInput extends StatelessWidget {
         hintStyle: TextStyle(
           color: placeholderColor ?? ColorUtil.fromHex('#FF7D8592'),
           fontSize: fontSize ?? 14.sp,
-          height: 2,
+          height: 2.5,
         ),
         hintText: placeholder ?? AppConst.placeholder,
         labelText: text,
@@ -61,7 +64,9 @@ class DInput extends StatelessWidget {
           fontSize: fontSize ?? 14.sp,
           height: 2,
         ),
+        contentPadding: EdgeInsets.symmetric(horizontal: 14.w),
       ),
+      onSubmitted: onSubmit, // 点击回车时
     );
   }
 }

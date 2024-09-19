@@ -14,7 +14,7 @@ class SoothsayingView extends GetView<SoothsayingController> {
     return Scaffold(
         appBar: AppBar(
           title: const Text(
-              "五行测算"), //, style: TextStyle(color: ColorUtil.fromHex("#fff"))
+              "五行测算"),
           titleSpacing: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios, size: 15), 

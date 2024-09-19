@@ -50,7 +50,7 @@ class AppPages {
           children: [
             GetPage(
               name: _Paths.detail,
-              page: () => const SoothsayingDetailView(),
+              page: () => const ImgBg(child: SoothsayingDetailView()),
               bindings: [SoothsayingDetailBinding()],
             ),
           ],
@@ -67,7 +67,7 @@ class AppPages {
             ),
             GetPage(
               name: _Paths.detail,
-              page: () => const ImproveLuckDetailView(),
+              page: () => const ImgBg(child: ImproveLuckDetailView()),
               bindings: [ImproveLuckDetailBinding()],
             ),
           ],

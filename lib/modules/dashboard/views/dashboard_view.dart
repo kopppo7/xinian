@@ -13,6 +13,18 @@ class DashboardView extends GetView<DashboardController> {
 
   @override
   Widget build(BuildContext context) {
+    // 监听 ListView 的滚动事件
+    ScrollController scrollController = ScrollController();
+
+    // 监听滚动事件
+    scrollController.addListener(() {
+      if (scrollController.position.pixels ==
+          scrollController.position.maxScrollExtent) {
+        // 当滑动到最底部时加载更多数据
+        controller.getList(controller.current);
+      }
+    });
+
     return Scaffold(
       body: Padding(
         padding: EdgeInsets.all(18.w),
@@ -48,21 +60,40 @@ class DashboardView extends GetView<DashboardController> {
                 SizedBox(height: 17.h), // 间距
                 SizedBox(
                   height: 45.h,
-                  child: const DInput(
+                  child: DInput(
                     showIcon: true,
+                    onSubmit: (inputValue) {
+                      controller.submitSearchName(inputValue);
+                    },
                   ),
                 ),
               ],
             ),
             Separator.sizedBox18,
-            // 上滑刷新
+            // 上滑刷新，加载更多
             Expanded(
               child: Obx(
                 () => RefreshIndicator(
                   onRefresh: controller.refreshList,
                   child: ListView.builder(
-                    itemCount: controller.soothsayings.length,
+                    controller: scrollController,
+                    itemCount: controller.soothsayings.length + 1,
                     itemBuilder: (context, index) {
+                      // 如果是最后一项，显示提示语
+                      if (index == controller.soothsayings.length) {
+                        return Center(
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(vertical: 20.h),
+                            child: Text(
+                              controller.hasMore ? "" : "没有更多数据了",
+                              style: TextStyle(
+                                fontSize: 14.sp,
+                                color: Colors.grey,
+                              ),
+                            ),
+                          ),
+                        );
+                      }
                       return Container(
                         width: 332.w,
                         margin: index == 0
@@ -115,25 +146,11 @@ class DashboardView extends GetView<DashboardController> {
                                   fristText: '运势结果',
                                   onFristTap: () =>
                                       controller.goImproveLuckdetail(
-                                          controller.soothsayings[index].id
-                                              as int,
-                                          controller.soothsayings[index].name
-                                              as String,
-                                          controller.soothsayings[index].gender
-                                              as String,
-                                          controller.soothsayings[index]
-                                              .birthday as String),
+                                          controller.soothsayings[index]),
                                   secondText: '五行结果',
                                   onSecondTap: () =>
                                       controller.goSoothsayingdetail(
-                                          controller.soothsayings[index].id
-                                              as int,
-                                          controller.soothsayings[index].name
-                                              as String,
-                                          controller.soothsayings[index].gender
-                                              as String,
-                                          controller.soothsayings[index]
-                                              .birthday as String),
+                                          controller.soothsayings[index]),
                                 ),
                               ),
                             ],

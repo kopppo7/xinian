@@ -8,8 +8,8 @@ class ImproveLuckDetailController extends GetxController {
   @override
   void onReady() {
     super.onReady();
-    Map<String, dynamic> arguments = Get.arguments as Map<String, dynamic>;
-    getDetail(arguments);
+    
+    getDetail(Get.arguments.value);
   }
 
   Future getDetail(data) async {

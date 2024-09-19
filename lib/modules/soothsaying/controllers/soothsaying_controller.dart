@@ -1,3 +1,4 @@
+import 'package:designer/common/app_const.dart';
 import 'package:designer/util/http_util.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -28,6 +29,7 @@ class SoothsayingController extends GetxController {
       fontSize: 14.sp,
     ),
     contentPadding: EdgeInsets.symmetric(horizontal: 16.sp),
+    hintText: AppConst.placeholder,
   );
 
   Future add(data) async {

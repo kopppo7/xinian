@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'package:designer/models/soothsaying.dart';
 import 'package:designer/routes/app_pages.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -29,9 +28,9 @@ class ImproveLuckController extends GetxController {
 
   void submitForm() {
     if (luck.value != -1 && soothsaying.value.name != null) {
-      Map<String, dynamic> userMap = jsonDecode(jsonEncode(soothsaying));
-      var data = {"soothsaying_id": userMap['id'], "luck": luck.value};
-      Get.toNamed("/improveLuck/detail", arguments: data);
+
+      Get.toNamed("/improveLuck/detail", arguments: { "soothsaying_id": soothsaying.value.id, "luck": luck.value });
+
     } else {
       EasyLoading.showToast("请选择提运内容");
     }

@@ -16,7 +16,7 @@ class ImproveLuckView extends GetView<ImproveLuckController> {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-            "运势提升"), //, style: TextStyle(color: ColorUtil.fromHex("#fff"))
+            "运势提升"),
         titleSpacing: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios, size: 15), 
