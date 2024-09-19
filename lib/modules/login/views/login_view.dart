@@ -1,5 +1,5 @@
-import 'package:designer/components/common_input.dart';
 import 'package:designer/components/d_btn.dart';
+import 'package:designer/components/d_input.dart';
 import 'package:designer/components/logo.dart';
 import 'package:designer/components/separator.dart';
 import 'package:designer/components/item_info_title.dart';
@@ -32,27 +32,20 @@ class LoginView extends GetView<LoginController> {
               padding: EdgeInsets.fromLTRB(40.w, 67.h, 40.w, 0),
               child: Column(
                 children: [
-                  const TitleView(title: "姓名"),
+                  const TitleView(title: "用户名"),
                   Separator.sizedBox12,
-                  const CommonInput(hintText: "请输入姓名"),
+                  DInput(placeholder: '请输入姓名', controller: controller.usernameController),
                   Separator.sizedBox27,
-                  const TitleView(title: "性别"),
+                  const TitleView(title: "密码"),
                   Separator.sizedBox12,
-                  const CommonInput(hintText: "请输入性别"),
+                  DInput(placeholder: '请输入密码', controller: controller.passwordController),
                 ],
               ),
             )
           ],
         ),
         SizedBox(height: 130.h),
-        Container(
-          alignment: Alignment.center,
-          child: 
-            DBtn(
-                isSingle: true,
-                fristText: '登录',
-                onFristTap: () => {}),
-        )
+        DBtn(fristText: '登录', onFristTap: controller.login),
       ],
     );
   }

@@ -1,3 +1,4 @@
+import 'package:designer/common/app_const.dart';
 import 'package:designer/components/img_bg.dart';
 import 'package:designer/modules/dashboard/index.dart';
 import 'package:designer/modules/home/index.dart';
