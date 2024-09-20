@@ -3,22 +3,27 @@
 //     final page = pageFromJson(jsonString);
 
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'dart:convert';
 
 part 'page.freezed.dart';
 part 'page.g.dart';
 
-///ApifoxModel
+Page pageFromJson(String str) => Page.fromJson(json.decode(str));
+
+String pageToJson(Page data) => json.encode(data.toJson());
+
+///Page
 @freezed
 class Page with _$Page {
   const factory Page({
     @JsonKey(name: "current") required int current,
     @JsonKey(name: "optimizeCountSql") bool? optimizeCountSql,
     @JsonKey(name: "orders") List<Order>? orders,
-    @JsonKey(name: "pages") required int pages,
-    @JsonKey(name: "records") required List<dynamic> records,
+    @JsonKey(name: "pages") int? pages,
+    @JsonKey(name: "records") List<Map<String, dynamic>>? records,
     @JsonKey(name: "searchCount") bool? searchCount,
     @JsonKey(name: "size") required int size,
-    @JsonKey(name: "total") required int total,
+    @JsonKey(name: "total") int? total,
   }) = _Page;
 
   factory Page.fromJson(Map<String, dynamic> json) => _$PageFromJson(json);

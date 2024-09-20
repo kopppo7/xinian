@@ -22,7 +22,7 @@ class CustomerSelectionController extends GetxController {
     );
     if (response != null) {
       Page page = Page.fromJson(response);
-      for (var item in page.records) {
+      for (var item in page.records!) {
         soothsayings.add(Soothsaying.fromJson(item));
       }
     }
