@@ -10,13 +10,13 @@ _$SoothsayingImpl _$$SoothsayingImplFromJson(Map<String, dynamic> json) =>
     _$SoothsayingImpl(
       birthday: json['birthday'] as String?,
       createTime: json['create_time'] as String?,
-      createUserId: (json['create_user_id'] as num?)?.toInt(),
+      createUserId: json['create_user_id'] as String?,
       createUserName: json['create_user_name'] as String?,
       gender: json['gender'] as String?,
-      id: (json['id'] as num?)?.toInt(),
+      id: json['id'] as String?,
       name: json['name'] as String?,
       updateTime: json['update_time'] as String?,
-      updateUserId: (json['update_user_id'] as num?)?.toInt(),
+      updateUserId: json['update_user_id'] as String?,
       updateUserName: json['update_user_name'] as String?,
     );
 
