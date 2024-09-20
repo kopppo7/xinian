@@ -1,4 +1,5 @@
 import 'package:designer/dtos/page.dart';
+import 'package:designer/dtos/page_param.dart';
 import 'package:designer/models/soothsaying.dart';
 import 'package:designer/util/http_util.dart';
 import 'package:get/get.dart';
@@ -18,16 +19,16 @@ class DashboardController extends GetxController {
     if (!hasMore) return;
 
     HttpUtil httpUtil = HttpUtil.getInstance();
-
-    var response = await httpUtil.post('/customerSoothsaying/listPage', data: {'current': current, 'size': 10});
+    PageParam pageParam = PageParam.normal();
+    var response = await httpUtil.post('/customerSoothsaying/listPage', data: pageParam);
 
     if (response != null) {
       Page page = Page.fromJson(response);
 
-      if (page.records.isEmpty) {
+      if (page.records == null) {
         hasMore = false; // 没有更多数据
       } else {
-        for (var item in page.records) {
+        for (var item in page.records!) {
           soothsayings.add(Soothsaying.fromJson(item));
         }
         this.current++;
@@ -51,12 +52,7 @@ class DashboardController extends GetxController {
   }
 
   goSoothsayingdetail(Soothsaying soothsaying) {
-    var data = {
-      'customer_id': soothsaying.id,
-      "name": soothsaying.name,
-      "gender": soothsaying.gender,
-      "birthday": soothsaying.birthday
-    };
+    var data = {'customer_id': soothsaying.id, "name": soothsaying.name, "gender": soothsaying.gender, "birthday": soothsaying.birthday};
     Get.toNamed('/soothsaying/detail', arguments: data);
   }
 }
