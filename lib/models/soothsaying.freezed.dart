@@ -25,19 +25,19 @@ mixin _$Soothsaying {
   @JsonKey(name: "create_time")
   String? get createTime => throw _privateConstructorUsedError;
   @JsonKey(name: "create_user_id")
-  int? get createUserId => throw _privateConstructorUsedError;
+  String? get createUserId => throw _privateConstructorUsedError;
   @JsonKey(name: "create_user_name")
   String? get createUserName => throw _privateConstructorUsedError;
   @JsonKey(name: "gender")
   String? get gender => throw _privateConstructorUsedError;
   @JsonKey(name: "id")
-  int? get id => throw _privateConstructorUsedError;
+  String? get id => throw _privateConstructorUsedError;
   @JsonKey(name: "name")
   String? get name => throw _privateConstructorUsedError;
   @JsonKey(name: "update_time")
   String? get updateTime => throw _privateConstructorUsedError;
   @JsonKey(name: "update_user_id")
-  int? get updateUserId => throw _privateConstructorUsedError;
+  String? get updateUserId => throw _privateConstructorUsedError;
   @JsonKey(name: "update_user_name")
   String? get updateUserName => throw _privateConstructorUsedError;
 
@@ -60,13 +60,13 @@ abstract class $SoothsayingCopyWith<$Res> {
   $Res call(
       {@JsonKey(name: "birthday") String? birthday,
       @JsonKey(name: "create_time") String? createTime,
-      @JsonKey(name: "create_user_id") int? createUserId,
+      @JsonKey(name: "create_user_id") String? createUserId,
       @JsonKey(name: "create_user_name") String? createUserName,
       @JsonKey(name: "gender") String? gender,
-      @JsonKey(name: "id") int? id,
+      @JsonKey(name: "id") String? id,
       @JsonKey(name: "name") String? name,
       @JsonKey(name: "update_time") String? updateTime,
-      @JsonKey(name: "update_user_id") int? updateUserId,
+      @JsonKey(name: "update_user_id") String? updateUserId,
       @JsonKey(name: "update_user_name") String? updateUserName});
 }
 
@@ -108,7 +108,7 @@ class _$SoothsayingCopyWithImpl<$Res, $Val extends Soothsaying>
       createUserId: freezed == createUserId
           ? _value.createUserId
           : createUserId // ignore: cast_nullable_to_non_nullable
-              as int?,
+              as String?,
       createUserName: freezed == createUserName
           ? _value.createUserName
           : createUserName // ignore: cast_nullable_to_non_nullable
@@ -120,7 +120,7 @@ class _$SoothsayingCopyWithImpl<$Res, $Val extends Soothsaying>
       id: freezed == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
-              as int?,
+              as String?,
       name: freezed == name
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
@@ -132,7 +132,7 @@ class _$SoothsayingCopyWithImpl<$Res, $Val extends Soothsaying>
       updateUserId: freezed == updateUserId
           ? _value.updateUserId
           : updateUserId // ignore: cast_nullable_to_non_nullable
-              as int?,
+              as String?,
       updateUserName: freezed == updateUserName
           ? _value.updateUserName
           : updateUserName // ignore: cast_nullable_to_non_nullable
@@ -152,13 +152,13 @@ abstract class _$$SoothsayingImplCopyWith<$Res>
   $Res call(
       {@JsonKey(name: "birthday") String? birthday,
       @JsonKey(name: "create_time") String? createTime,
-      @JsonKey(name: "create_user_id") int? createUserId,
+      @JsonKey(name: "create_user_id") String? createUserId,
       @JsonKey(name: "create_user_name") String? createUserName,
       @JsonKey(name: "gender") String? gender,
-      @JsonKey(name: "id") int? id,
+      @JsonKey(name: "id") String? id,
       @JsonKey(name: "name") String? name,
       @JsonKey(name: "update_time") String? updateTime,
-      @JsonKey(name: "update_user_id") int? updateUserId,
+      @JsonKey(name: "update_user_id") String? updateUserId,
       @JsonKey(name: "update_user_name") String? updateUserName});
 }
 
@@ -198,7 +198,7 @@ class __$$SoothsayingImplCopyWithImpl<$Res>
       createUserId: freezed == createUserId
           ? _value.createUserId
           : createUserId // ignore: cast_nullable_to_non_nullable
-              as int?,
+              as String?,
       createUserName: freezed == createUserName
           ? _value.createUserName
           : createUserName // ignore: cast_nullable_to_non_nullable
@@ -210,7 +210,7 @@ class __$$SoothsayingImplCopyWithImpl<$Res>
       id: freezed == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
-              as int?,
+              as String?,
       name: freezed == name
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
@@ -222,7 +222,7 @@ class __$$SoothsayingImplCopyWithImpl<$Res>
       updateUserId: freezed == updateUserId
           ? _value.updateUserId
           : updateUserId // ignore: cast_nullable_to_non_nullable
-              as int?,
+              as String?,
       updateUserName: freezed == updateUserName
           ? _value.updateUserName
           : updateUserName // ignore: cast_nullable_to_non_nullable
@@ -257,7 +257,7 @@ class _$SoothsayingImpl implements _Soothsaying {
   final String? createTime;
   @override
   @JsonKey(name: "create_user_id")
-  final int? createUserId;
+  final String? createUserId;
   @override
   @JsonKey(name: "create_user_name")
   final String? createUserName;
@@ -266,7 +266,7 @@ class _$SoothsayingImpl implements _Soothsaying {
   final String? gender;
   @override
   @JsonKey(name: "id")
-  final int? id;
+  final String? id;
   @override
   @JsonKey(name: "name")
   final String? name;
@@ -275,7 +275,7 @@ class _$SoothsayingImpl implements _Soothsaying {
   final String? updateTime;
   @override
   @JsonKey(name: "update_user_id")
-  final int? updateUserId;
+  final String? updateUserId;
   @override
   @JsonKey(name: "update_user_name")
   final String? updateUserName;
@@ -344,13 +344,13 @@ abstract class _Soothsaying implements Soothsaying {
   const factory _Soothsaying(
           {@JsonKey(name: "birthday") final String? birthday,
           @JsonKey(name: "create_time") final String? createTime,
-          @JsonKey(name: "create_user_id") final int? createUserId,
+          @JsonKey(name: "create_user_id") final String? createUserId,
           @JsonKey(name: "create_user_name") final String? createUserName,
           @JsonKey(name: "gender") final String? gender,
-          @JsonKey(name: "id") final int? id,
+          @JsonKey(name: "id") final String? id,
           @JsonKey(name: "name") final String? name,
           @JsonKey(name: "update_time") final String? updateTime,
-          @JsonKey(name: "update_user_id") final int? updateUserId,
+          @JsonKey(name: "update_user_id") final String? updateUserId,
           @JsonKey(name: "update_user_name") final String? updateUserName}) =
       _$SoothsayingImpl;
 
@@ -365,7 +365,7 @@ abstract class _Soothsaying implements Soothsaying {
   String? get createTime;
   @override
   @JsonKey(name: "create_user_id")
-  int? get createUserId;
+  String? get createUserId;
   @override
   @JsonKey(name: "create_user_name")
   String? get createUserName;
@@ -374,7 +374,7 @@ abstract class _Soothsaying implements Soothsaying {
   String? get gender;
   @override
   @JsonKey(name: "id")
-  int? get id;
+  String? get id;
   @override
   @JsonKey(name: "name")
   String? get name;
@@ -383,7 +383,7 @@ abstract class _Soothsaying implements Soothsaying {
   String? get updateTime;
   @override
   @JsonKey(name: "update_user_id")
-  int? get updateUserId;
+  String? get updateUserId;
   @override
   @JsonKey(name: "update_user_name")
   String? get updateUserName;
