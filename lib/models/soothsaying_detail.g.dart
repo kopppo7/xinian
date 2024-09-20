@@ -12,7 +12,7 @@ _$SoothsayingDetailImpl _$$SoothsayingDetailImplFromJson(
       birthday: json['birthday'] as String?,
       eightCharacters: json['eight_characters'] as String?,
       fiveElements: json['five_elements'] as String?,
-      gender: (json['gender'] as num?)?.toInt(),
+      gender: json['gender'] as String?,
       lunarCalendar: json['lunar_calendar'] as String?,
       name: json['name'] as String?,
       riganlunming: json['riganlunming'] == null

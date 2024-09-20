@@ -27,7 +27,7 @@ mixin _$SoothsayingDetail {
   @JsonKey(name: "five_elements")
   String? get fiveElements => throw _privateConstructorUsedError;
   @JsonKey(name: "gender")
-  int? get gender => throw _privateConstructorUsedError;
+  String? get gender => throw _privateConstructorUsedError;
   @JsonKey(name: "lunar_calendar")
   String? get lunarCalendar => throw _privateConstructorUsedError;
   @JsonKey(name: "name")
@@ -61,7 +61,7 @@ abstract class $SoothsayingDetailCopyWith<$Res> {
       {@JsonKey(name: "birthday") String? birthday,
       @JsonKey(name: "eight_characters") String? eightCharacters,
       @JsonKey(name: "five_elements") String? fiveElements,
-      @JsonKey(name: "gender") int? gender,
+      @JsonKey(name: "gender") String? gender,
       @JsonKey(name: "lunar_calendar") String? lunarCalendar,
       @JsonKey(name: "name") String? name,
       @JsonKey(name: "riganlunming") Riganlunming? riganlunming,
@@ -117,7 +117,7 @@ class _$SoothsayingDetailCopyWithImpl<$Res, $Val extends SoothsayingDetail>
       gender: freezed == gender
           ? _value.gender
           : gender // ignore: cast_nullable_to_non_nullable
-              as int?,
+              as String?,
       lunarCalendar: freezed == lunarCalendar
           ? _value.lunarCalendar
           : lunarCalendar // ignore: cast_nullable_to_non_nullable
@@ -214,7 +214,7 @@ abstract class _$$SoothsayingDetailImplCopyWith<$Res>
       {@JsonKey(name: "birthday") String? birthday,
       @JsonKey(name: "eight_characters") String? eightCharacters,
       @JsonKey(name: "five_elements") String? fiveElements,
-      @JsonKey(name: "gender") int? gender,
+      @JsonKey(name: "gender") String? gender,
       @JsonKey(name: "lunar_calendar") String? lunarCalendar,
       @JsonKey(name: "name") String? name,
       @JsonKey(name: "riganlunming") Riganlunming? riganlunming,
@@ -272,7 +272,7 @@ class __$$SoothsayingDetailImplCopyWithImpl<$Res>
       gender: freezed == gender
           ? _value.gender
           : gender // ignore: cast_nullable_to_non_nullable
-              as int?,
+              as String?,
       lunarCalendar: freezed == lunarCalendar
           ? _value.lunarCalendar
           : lunarCalendar // ignore: cast_nullable_to_non_nullable
@@ -330,7 +330,7 @@ class _$SoothsayingDetailImpl implements _SoothsayingDetail {
   final String? fiveElements;
   @override
   @JsonKey(name: "gender")
-  final int? gender;
+  final String? gender;
   @override
   @JsonKey(name: "lunar_calendar")
   final String? lunarCalendar;
@@ -417,7 +417,7 @@ abstract class _SoothsayingDetail implements SoothsayingDetail {
           {@JsonKey(name: "birthday") final String? birthday,
           @JsonKey(name: "eight_characters") final String? eightCharacters,
           @JsonKey(name: "five_elements") final String? fiveElements,
-          @JsonKey(name: "gender") final int? gender,
+          @JsonKey(name: "gender") final String? gender,
           @JsonKey(name: "lunar_calendar") final String? lunarCalendar,
           @JsonKey(name: "name") final String? name,
           @JsonKey(name: "riganlunming") final Riganlunming? riganlunming,
@@ -440,7 +440,7 @@ abstract class _SoothsayingDetail implements SoothsayingDetail {
   String? get fiveElements;
   @override
   @JsonKey(name: "gender")
-  int? get gender;
+  String? get gender;
   @override
   @JsonKey(name: "lunar_calendar")
   String? get lunarCalendar;
