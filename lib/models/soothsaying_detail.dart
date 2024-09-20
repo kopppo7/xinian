@@ -3,9 +3,14 @@
 //     final soothsayingDetail = soothsayingDetailFromJson(jsonString);
 
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'dart:convert';
 
 part 'soothsaying_detail.freezed.dart';
 part 'soothsaying_detail.g.dart';
+
+SoothsayingDetail soothsayingDetailFromJson(String str) => SoothsayingDetail.fromJson(json.decode(str));
+
+String soothsayingDetailToJson(SoothsayingDetail data) => json.encode(data.toJson());
 
 ///预测结果
 @freezed
@@ -14,7 +19,7 @@ class SoothsayingDetail with _$SoothsayingDetail {
     @JsonKey(name: "birthday") String? birthday,
     @JsonKey(name: "eight_characters") String? eightCharacters,
     @JsonKey(name: "five_elements") String? fiveElements,
-    @JsonKey(name: "gender") int? gender,
+    @JsonKey(name: "gender") String? gender,
     @JsonKey(name: "lunar_calendar") String? lunarCalendar,
     @JsonKey(name: "name") String? name,
     @JsonKey(name: "riganlunming") Riganlunming? riganlunming,
