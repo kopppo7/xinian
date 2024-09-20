@@ -1,6 +1,5 @@
 import 'package:designer/components/d_btn.dart';
 import 'package:designer/components/d_input.dart';
-import 'package:designer/components/logo.dart';
 import 'package:designer/components/separator.dart';
 import 'package:designer/components/item_info_title.dart';
 import 'package:designer/modules/login/controllers/login_controller.dart';
@@ -13,40 +12,41 @@ class LoginView extends GetView<LoginController> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Column(
-          children: [
-            Separator.sizedBox20,
-            Center(
-                child: Image(
-              width: 100.w,
-              height: 33.h,
-              image: const AssetImage('asset/images/welcome_login.png'),
-            )),
-            Separator.sizedBox20,
-            const Center(
-              child: LogoImg(),
-            ),
-            Container(
-              padding: EdgeInsets.fromLTRB(40.w, 67.h, 40.w, 0),
-              child: Column(
-                children: [
-                  const TitleView(title: "用户名"),
-                  Separator.sizedBox12,
-                  DInput(placeholder: '请输入姓名', controller: controller.usernameController),
-                  Separator.sizedBox27,
-                  const TitleView(title: "密码"),
-                  Separator.sizedBox12,
-                  DInput(placeholder: '请输入密码', controller: controller.passwordController),
-                ],
+    return Container(
+      padding: EdgeInsets.fromLTRB(40.w, 20.h, 40.w, 100.h),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Column(
+            children: [
+              Image(
+                width: 100.w,
+                height: 33.h,
+                image: const AssetImage('asset/images/welcome_login.png'),
               ),
-            )
-          ],
-        ),
-        SizedBox(height: 130.h),
-        DBtn(fristText: '登录', onFristTap: controller.login),
-      ],
+              Separator.sizedBox20,
+              Image(
+                width: 127.w,
+                height: 125.h,
+                image: const AssetImage('asset/images/logo.png'),
+              ),
+              SizedBox(height: 60.h),
+              const TitleView(title: "用户名"),
+              Separator.sizedBox12,
+              DInput(placeholder: '请输入姓名', controller: controller.usernameController),
+              Separator.sizedBox27,
+              const TitleView(title: "密码"),
+              Separator.sizedBox12,
+              DInput(
+                placeholder: '请输入密码',
+                controller: controller.passwordController,
+                obscureText: true,
+              )
+            ],
+          ),
+          DBtn(fristText: '登录', onFristTap: controller.login),
+        ],
+      ),
     );
   }
 }

@@ -1,5 +1,6 @@
 import 'package:designer/common/app_const.dart';
 import 'package:designer/components/img_bg.dart';
+import 'package:designer/middleware/auth_middleware.dart';
 import 'package:designer/modules/dashboard/index.dart';
 import 'package:designer/modules/home/index.dart';
 import 'package:designer/modules/improveLuck/index.dart';
@@ -21,6 +22,7 @@ class AppPages {
       binding: RootBinding(),
       participatesInRootNavigator: true,
       preventDuplicates: true,
+      middlewares: [AuthMiddleware()],
       children: [
         GetPage(
           name: _Paths.login,

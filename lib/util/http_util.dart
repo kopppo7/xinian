@@ -1,7 +1,9 @@
 import 'package:designer/common/app_const.dart';
 import 'package:designer/dtos/response_wrapper.dart';
+import 'package:designer/routes/app_pages.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:get/route_manager.dart';
 import 'package:logger/logger.dart';
 
 class HttpUtil {
@@ -31,8 +33,8 @@ class HttpUtil {
   void _init() {
     // 添加拦截器
     dio.interceptors.add(LoadingInterceptor());
-    dio.interceptors.add(LogInterceptor());
     dio.interceptors.add(VerificationResultInterceptor());
+    dio.interceptors.add(LogInterceptor());
   }
 
   /// request
@@ -155,7 +157,7 @@ class VerificationResultInterceptor extends Interceptor {
           requestOptions: response.requestOptions,
           response: response,
           type: DioExceptionType.unknown,
-          message: responseWrapper.message,
+          message: responseWrapper.title,
         );
         handler.reject(error);
       } else {
@@ -166,8 +168,11 @@ class VerificationResultInterceptor extends Interceptor {
 
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) {
-    // TODO 特殊返回结果处理
-    if (err.response?.statusCode == 426) {
+    if (err.response?.statusCode == 424) {
+      // 登录失败处理
+      Get.offAllNamed(Routes.login);
+      handler.resolve(err.response!);
+    } else if (err.response?.statusCode == 426) {
       super.onError(BusinessLogicDioException.formDioException(error: err), handler);
     } else {
       super.onError(err, handler);

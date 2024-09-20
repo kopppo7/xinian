@@ -9,7 +9,7 @@ class RootView extends GetView<RootController> {
   @override
   Widget build(BuildContext context) {
     return GetRouterOutlet(
-      initialRoute: Routes.login,
+      initialRoute: Routes.home,
     );
   }
 }

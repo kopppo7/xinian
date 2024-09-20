@@ -7,6 +7,7 @@ class DInput extends StatelessWidget {
   const DInput({
     super.key,
     this.showIcon = false,
+    this.height,
     this.icon,
     this.text,
     this.textColor,
@@ -17,9 +18,10 @@ class DInput extends StatelessWidget {
     this.enabled,
     this.onSubmit,
     this.controller,
+    this.obscureText = false,
   });
-
   final bool showIcon;
+  final double? height;
   final Icon? icon;
   final String? text;
   final Color? textColor;
@@ -30,6 +32,7 @@ class DInput extends StatelessWidget {
   final bool? enabled;
   final Function(String)? onSubmit;
   final TextEditingController? controller;
+  final bool obscureText;
 
   @override
   Widget build(BuildContext context) {
@@ -42,31 +45,34 @@ class DInput extends StatelessWidget {
           );
     }
 
-    return TextField(
-      enabled: enabled,
-      controller: controller,
-      decoration: InputDecoration(
-        border: UnderlineInputBorder(
-          borderRadius: BorderRadius.circular(24.r),
+    return SizedBox(
+      height: height ?? 48.h,
+      child: TextField(
+        enabled: enabled,
+        controller: controller,
+        obscureText: obscureText,
+        decoration: InputDecoration(
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(height ?? 48.h / 2),
+            borderSide: BorderSide.none,
+          ),
+          contentPadding: EdgeInsets.symmetric(horizontal: 18.w),
+          filled: true,
+          fillColor: bgColor ?? ColorUtil.fromHex('#FFF5DD'),
+          prefixIcon: prefixIcon,
+          hintStyle: TextStyle(
+            color: placeholderColor ?? ColorUtil.fromHex('#FF7D8592'),
+            fontSize: fontSize ?? 14.sp,
+          ),
+          hintText: placeholder ?? AppConst.placeholder,
+          labelText: text,
+          labelStyle: TextStyle(
+            color: textColor ?? ColorUtil.fromHex('#FF0A1629'),
+            fontSize: fontSize ?? 14.sp,
+          ),
         ),
-        filled: true,
-        fillColor: bgColor ?? ColorUtil.fromHex('#FFF5DD'),
-        prefixIcon: prefixIcon,
-        hintStyle: TextStyle(
-          color: placeholderColor ?? ColorUtil.fromHex('#FF7D8592'),
-          fontSize: fontSize ?? 14.sp,
-          height: 2.5,
-        ),
-        hintText: placeholder ?? AppConst.placeholder,
-        labelText: text,
-        labelStyle: TextStyle(
-          color: textColor ?? ColorUtil.fromHex('#FF0A1629'),
-          fontSize: fontSize ?? 14.sp,
-          height: 2,
-        ),
-        contentPadding: EdgeInsets.symmetric(horizontal: 14.w),
+        onSubmitted: onSubmit,
       ),
-      onSubmitted: onSubmit, // 点击回车时
     );
   }
 }

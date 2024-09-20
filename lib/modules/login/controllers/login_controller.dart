@@ -1,11 +1,10 @@
 import 'package:designer/common/app_const.dart';
 import 'package:designer/dtos/login_result.dart';
-import 'package:designer/routes/app_pages.dart';
 import 'package:designer/util/http_util.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:get_storage/get_storage.dart';
 
 class LoginController extends GetxController {
   TextEditingController usernameController = TextEditingController();
@@ -24,9 +23,9 @@ class LoginController extends GetxController {
     if (response != null) {
       LoginResult loginResult = LoginResult.fromJson(response);
       httpUtil.setAuthToken('Bearer ${loginResult.accessToken}');
-      SharedPreferences pref = Get.find();
-      pref.setString(AppConst.token, loginResult.accessToken);
-      Get.toNamed(Routes.home);
+      final box = GetStorage();
+      box.write(AppConst.token, loginResult.accessToken);
+      Get.toNamed('/');
     }
   }
 }

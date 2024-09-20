@@ -1,6 +1,7 @@
 part of 'app_pages.dart';
 
 abstract class Routes {
+  static const root = _Paths.root;
   static const login = _Paths.login;
   static const home = _Paths.home;
 
@@ -14,6 +15,7 @@ abstract class Routes {
 }
 
 abstract class _Paths {
+  static const root = '/';
   static const login = '/login';
   static const home = '/home';
   static const dashboard = AppConst.dashboard;

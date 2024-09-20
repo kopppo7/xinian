@@ -30,10 +30,11 @@ class MineView extends GetView<MineController> {
                   children: [
                     Row(
                       children: [
-                        Text(
-                          '卡卡',
-                          style: TextStyle(fontSize: 19.sp, fontWeight: FontWeight.bold,)
-                        ),
+                        Text('卡卡',
+                            style: TextStyle(
+                              fontSize: 19.sp,
+                              fontWeight: FontWeight.bold,
+                            )),
                         SizedBox(width: 11.w),
                         Text(
                           '代理工号',
@@ -56,35 +57,42 @@ class MineView extends GetView<MineController> {
                 const Spacer(),
                 Text(
                   '>',
-                  style: TextStyle(
-                      fontSize: 20.sp, color: ColorUtil.fromHex('#F1E8D1')),
+                  style: TextStyle(fontSize: 20.sp, color: ColorUtil.fromHex('#F1E8D1')),
                 ),
               ],
             ),
             Container(
               height: 1.h,
               color: const Color(0xFF405358),
-              margin: EdgeInsets.only(top: 10.h, bottom: 20.h),
+              margin: EdgeInsets.symmetric(vertical: 20.h),
             ),
-            Row(
-              children: [
-                Text(
-                  '联系客服',
-                  style: TextStyle(
-                      fontSize: 14.sp, color: ColorUtil.fromHex('#F1E8D1')),
-                ),
-                const Spacer(),
-                Text(
-                  '>',
-                  style: TextStyle(
-                      fontSize: 20.sp, color: ColorUtil.fromHex('#F1E8D1')),
-                ),
-              ],
+            row('联系客服', () {}),
+            row('推出登录', controller.logout),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget row(String title, GestureTapCallback onTap) {
+    return InkWell(
+      onTap: onTap,
+      child: SizedBox(
+        height: 60.h,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              title,
+              style: TextStyle(fontSize: 14.sp, color: ColorUtil.fromHex('#F1E8D1')),
+            ),
+            Text(
+              '>',
+              style: TextStyle(fontSize: 20.sp, color: ColorUtil.fromHex('#F1E8D1')),
             ),
           ],
         ),
       ),
     );
-    // return const Text('MinePage');
   }
 }
