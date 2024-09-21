@@ -1,36 +1,19 @@
-import 'package:designer/common/app_const.dart';
 import 'package:designer/util/http_util.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
-import 'package:designer/util/color_util.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SoothsayingController extends GetxController {
   final formKey = GlobalKey<FormState>();
-  late String name;
-  late String gender;
-  late String birthday;
-  // late DateTime birthday;
+  
+  TextEditingController nameController = TextEditingController();
 
-  static final customBorder = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(24),
-      borderSide: const BorderSide(style: BorderStyle.none));
+  var gender = "".obs;
+  var birthday= "".obs;
 
-  var inputStyle = InputDecoration(
-    border: customBorder,
-    enabledBorder: customBorder,
-    focusedBorder: customBorder,
-    focusedErrorBorder: customBorder,
-    errorBorder: customBorder,
-    filled: true,
-    fillColor: ColorUtil.fromHex('#FFF5DD'),
-    hintStyle: TextStyle(
-      color: ColorUtil.fromHex('#7D8592'),
-      fontSize: 14.sp,
-    ),
-    contentPadding: EdgeInsets.symmetric(horizontal: 16.sp),
-    hintText: AppConst.placeholder,
-  );
+  
+  List<String> genderList = ['男', '女'];
+
 
   Future add(data) async {
     var response = await HttpUtil.getInstance().post(
@@ -38,20 +21,20 @@ class SoothsayingController extends GetxController {
       data: data,
     );
     if (response != null) {
-      Get.toNamed("/soothsaying/detail", arguments: data);
+      Get.toNamed("/soothsaying/detail", arguments: {"soothsaying_id": int.parse(response['id'])});
     }
   }
 
   submitForm() {
-    if (formKey.currentState!.validate()) {
-      formKey.currentState?.save();
-      var data = {
-        'customer_id': 1,
-        "name": name,
-        "gender": gender,
-        "birthday": birthday
+    if(nameController.text.isEmpty || gender.value.isEmpty || birthday.value.isEmpty) {
+      EasyLoading.showToast("请填写内容");
+      return false;
+    }
+    var data = {
+        "name": nameController.text,
+        "gender": gender == "男" ? "0" : "1",
+        "birthday": birthday.toString()
       };
       add(data);
-    }
   }
 }

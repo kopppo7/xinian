@@ -1,8 +1,12 @@
+import 'package:designer/components/d_input.dart';
+import 'package:designer/components/item_info_title.dart';
+import 'package:designer/components/separator.dart';
 import 'package:designer/modules/mine/controllers/mine_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:designer/util/color_util.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:tdesign_flutter/tdesign_flutter.dart';
 
 class MineView extends GetView<MineController> {
   const MineView({super.key});
@@ -57,7 +61,8 @@ class MineView extends GetView<MineController> {
                 const Spacer(),
                 Text(
                   '>',
-                  style: TextStyle(fontSize: 20.sp, color: ColorUtil.fromHex('#F1E8D1')),
+                  style: TextStyle(
+                      fontSize: 20.sp, color: ColorUtil.fromHex('#F1E8D1')),
                 ),
               ],
             ),
@@ -67,7 +72,22 @@ class MineView extends GetView<MineController> {
               margin: EdgeInsets.symmetric(vertical: 20.h),
             ),
             row('联系客服', () {}),
-            row('推出登录', controller.logout),
+            // row('修改密码', controller.updatePassword),
+            row(
+              '修改密码',
+              () {
+                showGeneralDialog(
+                  context: context,
+                  pageBuilder: (BuildContext buildContext,
+                      Animation<double> animation,
+                      Animation<double> secondaryAnimation) {
+                    return TDConfirmDialog(
+                        title: "修改密码", showCloseButton: true, buttonText: "确认修改", contentWidget: updatePasswordContent(), action: controller.confirmUpdate);
+                  },
+                );
+              },
+            ),
+            row('退出登录', controller.logout),
           ],
         ),
       ),
@@ -84,15 +104,35 @@ class MineView extends GetView<MineController> {
           children: [
             Text(
               title,
-              style: TextStyle(fontSize: 14.sp, color: ColorUtil.fromHex('#F1E8D1')),
+              style: TextStyle(
+                  fontSize: 14.sp, color: ColorUtil.fromHex('#F1E8D1')),
             ),
             Text(
               '>',
-              style: TextStyle(fontSize: 20.sp, color: ColorUtil.fromHex('#F1E8D1')),
+              style: TextStyle(
+                  fontSize: 20.sp, color: ColorUtil.fromHex('#F1E8D1')),
             ),
           ],
         ),
       ),
+    );
+  }
+
+  Widget updatePasswordContent() {
+    return Column(
+      children: [
+        const TitleView(title: "旧密码"),
+        Separator.sizedBox12,
+        DInput(placeholder: '请输入旧密码', controller: controller.oldPassword, obscureText: true),
+        Separator.sizedBox27,
+        const TitleView(title: "新密码"),
+        Separator.sizedBox12,
+        DInput(
+          placeholder: '请输入新密码',
+          controller: controller.newPassword,
+          obscureText: true,
+        )
+      ],
     );
   }
 }

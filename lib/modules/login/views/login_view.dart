@@ -33,7 +33,7 @@ class LoginView extends GetView<LoginController> {
               SizedBox(height: 60.h),
               const TitleView(title: "用户名"),
               Separator.sizedBox12,
-              DInput(placeholder: '请输入姓名', controller: controller.usernameController),
+              DInput(placeholder: '请输入用户名', controller: controller.usernameController),
               Separator.sizedBox27,
               const TitleView(title: "密码"),
               Separator.sizedBox12,

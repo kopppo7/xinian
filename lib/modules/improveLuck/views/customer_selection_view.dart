@@ -13,13 +13,12 @@ class CustomerSelectionView extends GetView<CustomerSelectionController> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-            "客户选择"), //, style: TextStyle(color: ColorUtil.fromHex("#fff"))
+        title: const Text("客户选择"),
         titleSpacing: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios, size: 15), 
+          icon: const Icon(Icons.arrow_back_ios, size: 15),
           onPressed: () {
-            Get.back(); 
+            Get.back();
           },
         ),
       ),
@@ -30,11 +29,45 @@ class CustomerSelectionView extends GetView<CustomerSelectionController> {
               padding: const EdgeInsets.fromLTRB(20, 22, 20, 0),
               child: Obx(
                 () => RefreshIndicator(
-                  onRefresh: controller.getList,
-                  child: list(
-                    controller.selectedSoothsaying.value,
-                    controller.soothsayings,
-                    controller.selectSoothsaying,
+                  onRefresh: controller.refreshList,
+                  child: NotificationListener<ScrollNotification>(
+                    onNotification: (ScrollNotification scrollInfo) {
+                      if (scrollInfo.metrics.pixels ==
+                          scrollInfo.metrics.maxScrollExtent) {
+                        controller.loadMore();
+                      }
+                      return true;
+                    },
+                    child: ListView.builder(
+                      itemCount: controller.soothsayings.length + 1, // +1用于底部显示“没有更多数据了”
+                      itemBuilder: (context, index) {
+                        if (index == controller.soothsayings.length) {
+                          return Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: Center(
+                              child: Text(
+                                controller.hasMore.value
+                                    ? "加载中..."
+                                    : "没有更多数据了",
+                                style: const TextStyle(color: Colors.grey),
+                              ),
+                            ),
+                          );
+                        } else {
+                          return Column(
+                            children: [
+                              Obx(() =>PersonCard(
+                                controller.soothsayings[index],
+                                onTap: controller.selectSoothsaying,
+                                isChecked: controller.selectedSoothsaying.value ==
+                                    controller.soothsayings[index],
+                              )),
+                              Separator.sizedBox18,
+                            ],
+                          );
+                        }
+                      },
+                    ),
                   ),
                 ),
               ),
@@ -46,28 +79,9 @@ class CustomerSelectionView extends GetView<CustomerSelectionController> {
             onFristTap: () => Get.back<Soothsaying>(
                 result: controller.selectedSoothsaying.value),
           ),
-          Separator.sizedBox20
+          Separator.sizedBox20,
         ],
       ),
-    );
-  }
-
-  ListView list(Soothsaying selectedSoothsaying, List<Soothsaying> soothsayings,
-      PersonCardCallback onTap) {
-    return ListView.builder(
-      itemCount: soothsayings.length,
-      itemBuilder: (context, index) {
-        return Column(
-          children: [
-            PersonCard(
-              soothsayings[index],
-              onTap: onTap,
-              isChecked: selectedSoothsaying == soothsayings[index],
-            ),
-            Separator.sizedBox18,
-          ],
-        );
-      },
     );
   }
 }

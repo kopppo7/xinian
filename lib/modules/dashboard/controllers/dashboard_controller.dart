@@ -19,7 +19,7 @@ class DashboardController extends GetxController {
     if (!hasMore) return;
 
     HttpUtil httpUtil = HttpUtil.getInstance();
-    PageParam pageParam = PageParam.normal();
+    PageParam pageParam = PageParam.normal(current: current);
     var response = await httpUtil.post('/customerSoothsaying/listPage', data: pageParam);
 
     if (response != null) {
@@ -33,6 +33,7 @@ class DashboardController extends GetxController {
         }
         this.current++;
       }
+      update();
     }
   }
 
@@ -52,7 +53,6 @@ class DashboardController extends GetxController {
   }
 
   goSoothsayingdetail(Soothsaying soothsaying) {
-    var data = {'customer_id': soothsaying.id, "name": soothsaying.name, "gender": soothsaying.gender, "birthday": soothsaying.birthday};
-    Get.toNamed('/soothsaying/detail', arguments: data);
+    Get.toNamed('/soothsaying/detail', arguments: {"soothsaying_id": soothsaying.id});
   }
 }

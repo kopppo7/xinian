@@ -6,8 +6,9 @@ class Info extends StatelessWidget {
   final String? title;
   final bool? isShare;
   final String content;
+  final VoidCallback? clickIsShare;
   const Info(
-      {this.title, this.isShare = false, super.key, required this.content});
+      {this.title, this.isShare = false, super.key, required this.content, this.clickIsShare});
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +32,9 @@ class Info extends StatelessWidget {
                   ),
                   Visibility(
                       visible: isShare ?? false,
-                      child: Container(
+                      child: GestureDetector(
+                        onTap: clickIsShare,
+                        child: Container(
                         width: 69.w,
                         height: 28.h,
                         decoration: BoxDecoration(
@@ -59,7 +62,9 @@ class Info extends StatelessWidget {
                             )
                           ],
                         ),
-                      )),
+                      ),
+                      )
+                      ),
                 ],
               )),
           Container(
