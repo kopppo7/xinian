@@ -9,27 +9,27 @@ part of 'soothsaying.dart';
 _$SoothsayingImpl _$$SoothsayingImplFromJson(Map<String, dynamic> json) =>
     _$SoothsayingImpl(
       birthday: json['birthday'] as String?,
-      createTime: json['create_time'] as String?,
-      createUserId: json['create_user_id'] as String?,
-      createUserName: json['create_user_name'] as String?,
+      createTime: json['createTime'] as String?,
+      createUserId: json['createUserId'] as String?,
+      customerId: json['customerId'] as String?,
+      deleted: (json['deleted'] as num?)?.toInt(),
       gender: json['gender'] as String?,
       id: json['id'] as String?,
       name: json['name'] as String?,
-      updateTime: json['update_time'] as String?,
-      updateUserId: json['update_user_id'] as String?,
-      updateUserName: json['update_user_name'] as String?,
+      updateTime: json['updateTime'] as String?,
+      updateUserId: json['updateUserId'] as String?,
     );
 
 Map<String, dynamic> _$$SoothsayingImplToJson(_$SoothsayingImpl instance) =>
     <String, dynamic>{
       'birthday': instance.birthday,
-      'create_time': instance.createTime,
-      'create_user_id': instance.createUserId,
-      'create_user_name': instance.createUserName,
+      'createTime': instance.createTime,
+      'createUserId': instance.createUserId,
+      'customerId': instance.customerId,
+      'deleted': instance.deleted,
       'gender': instance.gender,
       'id': instance.id,
       'name': instance.name,
-      'update_time': instance.updateTime,
-      'update_user_id': instance.updateUserId,
-      'update_user_name': instance.updateUserName,
+      'updateTime': instance.updateTime,
+      'updateUserId': instance.updateUserId,
     };

@@ -17,15 +17,15 @@ String soothsayingToJson(Soothsaying data) => json.encode(data.toJson());
 class Soothsaying with _$Soothsaying {
   const factory Soothsaying({
     @JsonKey(name: "birthday") String? birthday,
-    @JsonKey(name: "create_time") String? createTime,
-    @JsonKey(name: "create_user_id") String? createUserId,
-    @JsonKey(name: "create_user_name") String? createUserName,
+    @JsonKey(name: "createTime") String? createTime,
+    @JsonKey(name: "createUserId") String? createUserId,
+    @JsonKey(name: "customerId") String? customerId,
+    @JsonKey(name: "deleted") int? deleted,
     @JsonKey(name: "gender") String? gender,
     @JsonKey(name: "id") String? id,
     @JsonKey(name: "name") String? name,
-    @JsonKey(name: "update_time") String? updateTime,
-    @JsonKey(name: "update_user_id") String? updateUserId,
-    @JsonKey(name: "update_user_name") String? updateUserName,
+    @JsonKey(name: "updateTime") String? updateTime,
+    @JsonKey(name: "updateUserId") String? updateUserId,
   }) = _Soothsaying;
 
   factory Soothsaying.fromJson(Map<String, dynamic> json) => _$SoothsayingFromJson(json);

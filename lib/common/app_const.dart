@@ -1,5 +1,5 @@
 abstract class AppConst {
-  static const baseUrl = 'http://192.168.3.58:8800';
+  static const baseUrl = 'http://vpn.feitu.biz:8800';
   // 连接超时时间
   static const connectTimeout = 60000;
   // 接收超时时间
