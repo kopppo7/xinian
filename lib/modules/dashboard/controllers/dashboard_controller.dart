@@ -7,7 +7,7 @@ import 'package:get/get.dart';
 class DashboardController extends GetxController {
   List<Soothsaying> soothsayings = <Soothsaying>[].obs;
   int current = 1;
-  bool hasMore = true; // 是否有更多数据
+  var hasMore = true.obs; // 是否有更多数据
 
   @override
   void onReady() {
@@ -16,32 +16,31 @@ class DashboardController extends GetxController {
   }
 
   Future getList(int current, {String? name = ""}) async {
-    if (!hasMore) return;
+    if (!hasMore.value) return;
 
     HttpUtil httpUtil = HttpUtil.getInstance();
     PageParam pageParam = name != ""
-    ? PageParam.normal(current: current, data: {"name": name})
-    : PageParam.normal(current: current);
-    var response = await httpUtil.post('/customerSoothsaying/listPage', data: pageParam);
+        ? PageParam.normal(current: current, data: {"name": name})
+        : PageParam.normal(current: current);
+    var response =
+        await httpUtil.post('/customerSoothsaying/listPage', data: pageParam);
     if (response != null) {
       Page page = Page.fromJson(response);
 
-      if (page.records == null) {
-        hasMore = false; // 没有更多数据
+      if (page.records!.isEmpty) {
+        hasMore.value = false; // 没有更多数据
       } else {
-        for (var item in page.records!) {
-          soothsayings.add(Soothsaying.fromJson(item));
-        }
+        soothsayings.addAll(page.records!.map((item) => Soothsaying.fromJson(item)).toList());
         this.current++;
       }
-      update();
+      update(['listView']);
     }
   }
 
   Future refreshList() {
     soothsayings.clear();
     current = 1;
-    hasMore = true;
+    hasMore.value = true;
     return getList(current);
   }
 
@@ -54,6 +53,7 @@ class DashboardController extends GetxController {
   }
 
   goSoothsayingdetail(Soothsaying soothsaying) {
-    Get.toNamed('/soothsaying/detail', arguments: {"soothsaying_id": soothsaying.id});
+    Get.toNamed('/soothsaying/detail',
+        arguments: {"soothsaying_id": soothsaying.id});
   }
 }

@@ -5,8 +5,8 @@ import 'package:get/get.dart';
 import 'package:designer/dtos/page_param.dart';
 
 class CustomerSelectionController extends GetxController {
-  final soothsayings = <Soothsaying>[].obs;
-  final selectedSoothsaying = const Soothsaying().obs;
+  var soothsayings = <Soothsaying>[].obs;
+  var selectedSoothsaying = const Soothsaying().obs;
   var current = 1.obs;
   var hasMore = true.obs;
   var isLoadingMore = false.obs;
@@ -32,14 +32,14 @@ class CustomerSelectionController extends GetxController {
 
       if (page.records == null || page.records!.isEmpty) {
         hasMore.value = false; // 没有更多数据
-        update();
       } else {
         for (var item in page.records!) {
           soothsayings.add(Soothsaying.fromJson(item));
         }
         this.current.value++;
       }
-      update();
+      // 列表数据加载后更新 UI
+      update(['customerList']);
     }
     isLoadingMore.value = false;
   }
@@ -48,14 +48,13 @@ class CustomerSelectionController extends GetxController {
     selectedSoothsaying(soothsaying);
   }
 
-  Future refreshList() {
+  Future refreshList() async {
     soothsayings.clear();
     current.value = 1;
     hasMore.value = true;
-    return getList(current.value);
+    await getList(current.value);
   }
 
-  // 上拉加载更多
   Future loadMore() async {
     if (hasMore.value) {
       await getList(current.value);

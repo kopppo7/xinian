@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:designer/util/color_util.dart';
-import 'package:qr_flutter/qr_flutter.dart';
 import 'package:tdesign_flutter/tdesign_flutter.dart';
 
 class ImproveLuckDetailView extends GetView<ImproveLuckDetailController> {

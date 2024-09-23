@@ -40,7 +40,8 @@ class SoothsayingDetailController extends GetxController {
 
       if (soothsayingDetail.value.fiveElements != null) {
         // 计算五行出现的次数
-        var count = calculateFiveElementsCount(soothsayingDetail.value.fiveElements!);
+        var count =
+            calculateFiveElementsCount(soothsayingDetail.value.fiveElements!);
         fiveElementsCount.value = count; // 将计数结果保存到变量
       }
     }
@@ -52,11 +53,27 @@ class SoothsayingDetailController extends GetxController {
     Soothsaying soothsaying = Soothsaying.fromJson({
       'id': soothsayingId,
       "name": soothsayingDetail.value.name,
-      "gender": soothsayingDetail.value.gender.toString(),
-      "birthday": soothsayingDetail.value.birthday
+      "gender": soothsayingDetail.value.gender.toString() == "男" ? "1" : "0",
+      "birthday": formatGoli(soothsayingDetail.value.goli!)
     });
 
     Get.toNamed("/improveLuck", arguments: soothsaying);
+  }
+
+  // 格式化生辰
+  formatGoli(String dateString) {
+    // 使用正则表达式提取年、月、日和时
+    RegExp regExp = RegExp(r'(\d+)年(\d+)月(\d+)日(\d+)时');
+    Match? match = regExp.firstMatch(dateString);
+
+    if (match != null) {
+      int year = int.parse(match.group(1)!);
+      int month = int.parse(match.group(2)!);
+      int day = int.parse(match.group(3)!);
+      int hour = int.parse(match.group(4)!);
+      
+      return "$year-$month-$day $hour";
+    }
   }
 
   // 统计五行次数的方法

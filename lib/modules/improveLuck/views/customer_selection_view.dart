@@ -27,8 +27,9 @@ class CustomerSelectionView extends GetView<CustomerSelectionController> {
           Expanded(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 22, 20, 0),
-              child: Obx(
-                () => RefreshIndicator(
+              child: GetBuilder<CustomerSelectionController>(
+                id: 'customerList',
+                builder: (controller) => RefreshIndicator(
                   onRefresh: controller.refreshList,
                   child: NotificationListener<ScrollNotification>(
                     onNotification: (ScrollNotification scrollInfo) {
