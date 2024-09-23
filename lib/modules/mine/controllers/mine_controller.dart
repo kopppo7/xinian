@@ -6,7 +6,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
-import 'package:dio/dio.dart' as dio;
 import 'package:get_storage/get_storage.dart';
 
 class MineController extends GetxController {
@@ -22,7 +21,7 @@ class MineController extends GetxController {
     );
     if (response != null) {
       ResponseWrapper responseWrapper = ResponseWrapper.fromJson(response);
-      if(responseWrapper.flag){
+      if (responseWrapper.flag) {
         EasyLoading.showToast('密码修改成功');
         Get.offAllNamed(Routes.login);
       }
@@ -37,14 +36,10 @@ class MineController extends GetxController {
 
   void confirmUpdate() {
     if (oldPassword.text.isNotEmpty && newPassword.text.isNotEmpty) {
-      var data = {
-        'old_password': oldPassword.text,
-        'new_password': newPassword.text
-      };
+      var data = {'old_password': oldPassword.text, 'new_password': newPassword.text};
       updatePassword(data);
     } else {
-      EasyLoading.showToast(
-          "请输入${oldPassword.text.isNotEmpty ? "旧" : oldPassword.text.isNotEmpty ? "新" : ""}密码");
+      EasyLoading.showToast("请输入${oldPassword.text.isNotEmpty ? "旧" : oldPassword.text.isNotEmpty ? "新" : ""}密码");
     }
   }
 }

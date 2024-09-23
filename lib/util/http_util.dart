@@ -157,7 +157,7 @@ class VerificationResultInterceptor extends Interceptor {
           requestOptions: response.requestOptions,
           response: response,
           type: DioExceptionType.unknown,
-          message: responseWrapper.message,
+          message: response.statusCode == 426 ? responseWrapper.title : responseWrapper.message,
         );
         handler.reject(error);
       } else {
