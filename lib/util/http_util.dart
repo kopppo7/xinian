@@ -157,7 +157,7 @@ class VerificationResultInterceptor extends Interceptor {
           requestOptions: response.requestOptions,
           response: response,
           type: DioExceptionType.unknown,
-          message: response.statusCode == 426 ? responseWrapper.title : responseWrapper.message,
+          message: responseWrapper.message,
         );
         handler.reject(error);
       } else {
@@ -173,7 +173,13 @@ class VerificationResultInterceptor extends Interceptor {
       Get.offAllNamed(Routes.login);
       handler.resolve(err.response!);
     } else if (err.response?.statusCode == 426) {
-      super.onError(BusinessLogicDioException.formDioException(error: err), handler);
+      BusinessLogicDioException error = BusinessLogicDioException(
+        requestOptions: err.requestOptions,
+        response: err.response,
+        type: DioExceptionType.unknown,
+        message: err.response?.data['title'],
+      );
+      super.onError(BusinessLogicDioException.formDioException(error: error), handler);
     } else {
       super.onError(err, handler);
     }
