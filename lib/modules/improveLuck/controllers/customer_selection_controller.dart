@@ -22,23 +22,26 @@ class CustomerSelectionController extends GetxController {
 
     isLoadingMore.value = true;
     HttpUtil httpUtil = HttpUtil.getInstance();
-    PageParam pageParam = PageParam.normal(current: current, data: { "name": "" });
-    var response = await httpUtil.post('/customerSoothsaying/listPage', data: pageParam);
+    PageParam pageParam =
+        PageParam.normal(current: current, data: {"name": ""});
+    var response =
+        await httpUtil.post('/customerSoothsaying/listPage', data: pageParam);
 
     if (response != null) {
       Page page = Page.fromJson(response);
 
       if (page.records == null || page.records!.isEmpty) {
         hasMore.value = false; // 没有更多数据
+        update();
       } else {
         for (var item in page.records!) {
           soothsayings.add(Soothsaying.fromJson(item));
         }
         this.current.value++;
       }
+      update();
     }
     isLoadingMore.value = false;
-    update();
   }
 
   void selectSoothsaying(Soothsaying soothsaying) {

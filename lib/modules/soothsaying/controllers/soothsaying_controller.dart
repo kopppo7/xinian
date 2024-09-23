@@ -30,7 +30,7 @@ class SoothsayingController extends GetxController {
       EasyLoading.showToast("请填写内容");
       return false;
     }
-    var data = {"name": nameController.text, "gender": gender.value == "男" ? "0" : "1", "birthday": birthday.toString()};
+    var data = {"name": nameController.text, "gender": gender.value == "女" ? "0" : "1", "birthday": birthday.toString()};
     add(data);
   }
 }
