@@ -28,6 +28,8 @@ mixin _$SoothsayingDetail {
   String? get fiveElements => throw _privateConstructorUsedError;
   @JsonKey(name: "gender")
   String? get gender => throw _privateConstructorUsedError;
+  @JsonKey(name: "goli")
+  String? get goli => throw _privateConstructorUsedError;
   @JsonKey(name: "lunar_calendar")
   String? get lunarCalendar => throw _privateConstructorUsedError;
   @JsonKey(name: "name")
@@ -62,6 +64,7 @@ abstract class $SoothsayingDetailCopyWith<$Res> {
       @JsonKey(name: "eight_characters") String? eightCharacters,
       @JsonKey(name: "five_elements") String? fiveElements,
       @JsonKey(name: "gender") String? gender,
+      @JsonKey(name: "goli") String? goli,
       @JsonKey(name: "lunar_calendar") String? lunarCalendar,
       @JsonKey(name: "name") String? name,
       @JsonKey(name: "riganlunming") Riganlunming? riganlunming,
@@ -94,6 +97,7 @@ class _$SoothsayingDetailCopyWithImpl<$Res, $Val extends SoothsayingDetail>
     Object? eightCharacters = freezed,
     Object? fiveElements = freezed,
     Object? gender = freezed,
+    Object? goli = freezed,
     Object? lunarCalendar = freezed,
     Object? name = freezed,
     Object? riganlunming = freezed,
@@ -117,6 +121,10 @@ class _$SoothsayingDetailCopyWithImpl<$Res, $Val extends SoothsayingDetail>
       gender: freezed == gender
           ? _value.gender
           : gender // ignore: cast_nullable_to_non_nullable
+              as String?,
+      goli: freezed == goli
+          ? _value.goli
+          : goli // ignore: cast_nullable_to_non_nullable
               as String?,
       lunarCalendar: freezed == lunarCalendar
           ? _value.lunarCalendar
@@ -215,6 +223,7 @@ abstract class _$$SoothsayingDetailImplCopyWith<$Res>
       @JsonKey(name: "eight_characters") String? eightCharacters,
       @JsonKey(name: "five_elements") String? fiveElements,
       @JsonKey(name: "gender") String? gender,
+      @JsonKey(name: "goli") String? goli,
       @JsonKey(name: "lunar_calendar") String? lunarCalendar,
       @JsonKey(name: "name") String? name,
       @JsonKey(name: "riganlunming") Riganlunming? riganlunming,
@@ -249,6 +258,7 @@ class __$$SoothsayingDetailImplCopyWithImpl<$Res>
     Object? eightCharacters = freezed,
     Object? fiveElements = freezed,
     Object? gender = freezed,
+    Object? goli = freezed,
     Object? lunarCalendar = freezed,
     Object? name = freezed,
     Object? riganlunming = freezed,
@@ -272,6 +282,10 @@ class __$$SoothsayingDetailImplCopyWithImpl<$Res>
       gender: freezed == gender
           ? _value.gender
           : gender // ignore: cast_nullable_to_non_nullable
+              as String?,
+      goli: freezed == goli
+          ? _value.goli
+          : goli // ignore: cast_nullable_to_non_nullable
               as String?,
       lunarCalendar: freezed == lunarCalendar
           ? _value.lunarCalendar
@@ -309,6 +323,7 @@ class _$SoothsayingDetailImpl implements _SoothsayingDetail {
       @JsonKey(name: "eight_characters") this.eightCharacters,
       @JsonKey(name: "five_elements") this.fiveElements,
       @JsonKey(name: "gender") this.gender,
+      @JsonKey(name: "goli") this.goli,
       @JsonKey(name: "lunar_calendar") this.lunarCalendar,
       @JsonKey(name: "name") this.name,
       @JsonKey(name: "riganlunming") this.riganlunming,
@@ -332,6 +347,9 @@ class _$SoothsayingDetailImpl implements _SoothsayingDetail {
   @JsonKey(name: "gender")
   final String? gender;
   @override
+  @JsonKey(name: "goli")
+  final String? goli;
+  @override
   @JsonKey(name: "lunar_calendar")
   final String? lunarCalendar;
   @override
@@ -352,7 +370,7 @@ class _$SoothsayingDetailImpl implements _SoothsayingDetail {
 
   @override
   String toString() {
-    return 'SoothsayingDetail(birthday: $birthday, eightCharacters: $eightCharacters, fiveElements: $fiveElements, gender: $gender, lunarCalendar: $lunarCalendar, name: $name, riganlunming: $riganlunming, riganrenge: $riganrenge, wuxingliliang: $wuxingliliang, zonghemingpan: $zonghemingpan)';
+    return 'SoothsayingDetail(birthday: $birthday, eightCharacters: $eightCharacters, fiveElements: $fiveElements, gender: $gender, goli: $goli, lunarCalendar: $lunarCalendar, name: $name, riganlunming: $riganlunming, riganrenge: $riganrenge, wuxingliliang: $wuxingliliang, zonghemingpan: $zonghemingpan)';
   }
 
   @override
@@ -367,6 +385,7 @@ class _$SoothsayingDetailImpl implements _SoothsayingDetail {
             (identical(other.fiveElements, fiveElements) ||
                 other.fiveElements == fiveElements) &&
             (identical(other.gender, gender) || other.gender == gender) &&
+            (identical(other.goli, goli) || other.goli == goli) &&
             (identical(other.lunarCalendar, lunarCalendar) ||
                 other.lunarCalendar == lunarCalendar) &&
             (identical(other.name, name) || other.name == name) &&
@@ -388,6 +407,7 @@ class _$SoothsayingDetailImpl implements _SoothsayingDetail {
       eightCharacters,
       fiveElements,
       gender,
+      goli,
       lunarCalendar,
       name,
       riganlunming,
@@ -418,6 +438,7 @@ abstract class _SoothsayingDetail implements SoothsayingDetail {
           @JsonKey(name: "eight_characters") final String? eightCharacters,
           @JsonKey(name: "five_elements") final String? fiveElements,
           @JsonKey(name: "gender") final String? gender,
+          @JsonKey(name: "goli") final String? goli,
           @JsonKey(name: "lunar_calendar") final String? lunarCalendar,
           @JsonKey(name: "name") final String? name,
           @JsonKey(name: "riganlunming") final Riganlunming? riganlunming,
@@ -441,6 +462,9 @@ abstract class _SoothsayingDetail implements SoothsayingDetail {
   @override
   @JsonKey(name: "gender")
   String? get gender;
+  @override
+  @JsonKey(name: "goli")
+  String? get goli;
   @override
   @JsonKey(name: "lunar_calendar")
   String? get lunarCalendar;

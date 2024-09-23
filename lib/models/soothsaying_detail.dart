@@ -20,6 +20,7 @@ class SoothsayingDetail with _$SoothsayingDetail {
     @JsonKey(name: "eight_characters") String? eightCharacters,
     @JsonKey(name: "five_elements") String? fiveElements,
     @JsonKey(name: "gender") String? gender,
+    @JsonKey(name: "goli") String? goli,
     @JsonKey(name: "lunar_calendar") String? lunarCalendar,
     @JsonKey(name: "name") String? name,
     @JsonKey(name: "riganlunming") Riganlunming? riganlunming,

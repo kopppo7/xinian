@@ -13,6 +13,7 @@ _$SoothsayingDetailImpl _$$SoothsayingDetailImplFromJson(
       eightCharacters: json['eight_characters'] as String?,
       fiveElements: json['five_elements'] as String?,
       gender: json['gender'] as String?,
+      goli: json['goli'] as String?,
       lunarCalendar: json['lunar_calendar'] as String?,
       name: json['name'] as String?,
       riganlunming: json['riganlunming'] == null
@@ -38,6 +39,7 @@ Map<String, dynamic> _$$SoothsayingDetailImplToJson(
       'eight_characters': instance.eightCharacters,
       'five_elements': instance.fiveElements,
       'gender': instance.gender,
+      'goli': instance.goli,
       'lunar_calendar': instance.lunarCalendar,
       'name': instance.name,
       'riganlunming': instance.riganlunming,
