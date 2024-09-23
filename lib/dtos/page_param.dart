@@ -17,11 +17,11 @@ String pageParamToJson(PageParam data) => json.encode(data.toJson());
 @freezed
 class PageParam with _$PageParam {
   const factory PageParam({
-    @JsonKey(name: "data") Map<String, dynamic>? data,
+    @JsonKey(name: "data") required Map<String, dynamic> data,
     @JsonKey(name: "page") required Page page,
   }) = _PageParam;
 
   factory PageParam.fromJson(Map<String, dynamic> json) => _$PageParamFromJson(json);
 
-  factory PageParam.normal({int current = 1, int size = 10}) => PageParam(page: Page(current: current, size: size));
+  factory PageParam.normal({int current = 1, int size = 10}) => PageParam(page: Page(current: current, size: size), data: <String, dynamic>{});
 }

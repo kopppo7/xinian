@@ -21,7 +21,7 @@ PageParam _$PageParamFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$PageParam {
   @JsonKey(name: "data")
-  Map<String, dynamic>? get data => throw _privateConstructorUsedError;
+  Map<String, dynamic> get data => throw _privateConstructorUsedError;
   @JsonKey(name: "page")
   Page get page => throw _privateConstructorUsedError;
 
@@ -41,7 +41,7 @@ abstract class $PageParamCopyWith<$Res> {
       _$PageParamCopyWithImpl<$Res, PageParam>;
   @useResult
   $Res call(
-      {@JsonKey(name: "data") Map<String, dynamic>? data,
+      {@JsonKey(name: "data") Map<String, dynamic> data,
       @JsonKey(name: "page") Page page});
 
   $PageCopyWith<$Res> get page;
@@ -62,14 +62,14 @@ class _$PageParamCopyWithImpl<$Res, $Val extends PageParam>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? data = freezed,
+    Object? data = null,
     Object? page = null,
   }) {
     return _then(_value.copyWith(
-      data: freezed == data
+      data: null == data
           ? _value.data
           : data // ignore: cast_nullable_to_non_nullable
-              as Map<String, dynamic>?,
+              as Map<String, dynamic>,
       page: null == page
           ? _value.page
           : page // ignore: cast_nullable_to_non_nullable
@@ -97,7 +97,7 @@ abstract class _$$PageParamImplCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {@JsonKey(name: "data") Map<String, dynamic>? data,
+      {@JsonKey(name: "data") Map<String, dynamic> data,
       @JsonKey(name: "page") Page page});
 
   @override
@@ -117,14 +117,14 @@ class __$$PageParamImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? data = freezed,
+    Object? data = null,
     Object? page = null,
   }) {
     return _then(_$PageParamImpl(
-      data: freezed == data
+      data: null == data
           ? _value._data
           : data // ignore: cast_nullable_to_non_nullable
-              as Map<String, dynamic>?,
+              as Map<String, dynamic>,
       page: null == page
           ? _value.page
           : page // ignore: cast_nullable_to_non_nullable
@@ -137,22 +137,20 @@ class __$$PageParamImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$PageParamImpl implements _PageParam {
   const _$PageParamImpl(
-      {@JsonKey(name: "data") final Map<String, dynamic>? data,
+      {@JsonKey(name: "data") required final Map<String, dynamic> data,
       @JsonKey(name: "page") required this.page})
       : _data = data;
 
   factory _$PageParamImpl.fromJson(Map<String, dynamic> json) =>
       _$$PageParamImplFromJson(json);
 
-  final Map<String, dynamic>? _data;
+  final Map<String, dynamic> _data;
   @override
   @JsonKey(name: "data")
-  Map<String, dynamic>? get data {
-    final value = _data;
-    if (value == null) return null;
+  Map<String, dynamic> get data {
     if (_data is EqualUnmodifiableMapView) return _data;
     // ignore: implicit_dynamic_type
-    return EqualUnmodifiableMapView(value);
+    return EqualUnmodifiableMapView(_data);
   }
 
   @override
@@ -196,7 +194,7 @@ class _$PageParamImpl implements _PageParam {
 
 abstract class _PageParam implements PageParam {
   const factory _PageParam(
-      {@JsonKey(name: "data") final Map<String, dynamic>? data,
+      {@JsonKey(name: "data") required final Map<String, dynamic> data,
       @JsonKey(name: "page") required final Page page}) = _$PageParamImpl;
 
   factory _PageParam.fromJson(Map<String, dynamic> json) =
@@ -204,7 +202,7 @@ abstract class _PageParam implements PageParam {
 
   @override
   @JsonKey(name: "data")
-  Map<String, dynamic>? get data;
+  Map<String, dynamic> get data;
   @override
   @JsonKey(name: "page")
   Page get page;

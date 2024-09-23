@@ -8,7 +8,7 @@ part of 'page_param.dart';
 
 _$PageParamImpl _$$PageParamImplFromJson(Map<String, dynamic> json) =>
     _$PageParamImpl(
-      data: json['data'] as Map<String, dynamic>?,
+      data: json['data'] as Map<String, dynamic>,
       page: Page.fromJson(json['page'] as Map<String, dynamic>),
     );
 
