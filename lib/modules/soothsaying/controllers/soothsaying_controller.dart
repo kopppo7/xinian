@@ -5,15 +5,13 @@ import 'package:get/get.dart';
 
 class SoothsayingController extends GetxController {
   final formKey = GlobalKey<FormState>();
-  
+
   TextEditingController nameController = TextEditingController();
 
   var gender = "".obs;
-  var birthday= "".obs;
+  var birthday = "".obs;
 
-  
   List<String> genderList = ['男', '女'];
-
 
   Future add(data) async {
     var response = await HttpUtil.getInstance().post(
@@ -26,15 +24,11 @@ class SoothsayingController extends GetxController {
   }
 
   submitForm() {
-    if(nameController.text.isEmpty || gender.value.isEmpty || birthday.value.isEmpty) {
+    if (nameController.text.isEmpty || gender.value.isEmpty || birthday.value.isEmpty) {
       EasyLoading.showToast("请填写内容");
       return false;
     }
-    var data = {
-        "name": nameController.text,
-        "gender": gender == "男" ? "0" : "1",
-        "birthday": birthday.toString()
-      };
-      add(data);
+    var data = {"name": nameController.text, "gender": gender.value == "男" ? "0" : "1", "birthday": birthday.toString()};
+    add(data);
   }
 }

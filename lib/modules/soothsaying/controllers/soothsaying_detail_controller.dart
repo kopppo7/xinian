@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 class SoothsayingDetailController extends GetxController {
   final soothsayingDetail = const SoothsayingDetail().obs;
   // late final int id;
-  late final String soothsaying_id;
+  late final String soothsayingId;
 
   // 新增的变量用于存储五行计数结果
   var fiveElementsCount = <String, int>{
@@ -20,7 +20,7 @@ class SoothsayingDetailController extends GetxController {
   @override
   void onReady() {
     super.onReady();
-    soothsaying_id = Get.arguments['soothsaying_id'].toString();
+    soothsayingId = Get.arguments['soothsaying_id'].toString();
     var data = {
       ...Get.arguments,
       // "soothsaying_id": 1,
@@ -40,8 +40,7 @@ class SoothsayingDetailController extends GetxController {
 
       if (soothsayingDetail.value.fiveElements != null) {
         // 计算五行出现的次数
-        var count =
-            calculateFiveElementsCount(soothsayingDetail.value.fiveElements!);
+        var count = calculateFiveElementsCount(soothsayingDetail.value.fiveElements!);
         fiveElementsCount.value = count; // 将计数结果保存到变量
       }
     }
@@ -51,7 +50,7 @@ class SoothsayingDetailController extends GetxController {
   // 提升运势
   goImproveLuckdetail() {
     Soothsaying soothsaying = Soothsaying.fromJson({
-      'id': soothsaying_id,
+      'id': soothsayingId,
       "name": soothsayingDetail.value.name,
       "gender": soothsayingDetail.value.gender.toString(),
       "birthday": soothsayingDetail.value.birthday

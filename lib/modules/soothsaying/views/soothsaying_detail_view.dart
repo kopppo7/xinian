@@ -15,8 +15,7 @@ class SoothsayingDetailView extends GetView<SoothsayingDetailController> {
 
   @override
   Widget build(BuildContext context) {
-    var titleStyle =
-        TextStyle(color: ColorUtil.fromHex('#0F8B7D'), fontSize: 18.sp);
+    var titleStyle = TextStyle(color: ColorUtil.fromHex('#0F8B7D'), fontSize: 18.sp);
     return Scaffold(
       appBar: AppBar(
         title: const Text("五行测算"),
@@ -40,34 +39,15 @@ class SoothsayingDetailView extends GetView<SoothsayingDetailController> {
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                JhCollapseView(
-                    title: '五行力量',
-                    content: _wuxingView(),
-                    titleStyle: titleStyle,
-                    arrowColor: ColorUtil.fromHex('#0F8B7D')),
-                JhCollapseView(
-                    title: '日干人格',
-                    content: _riganView(),
-                    titleStyle: titleStyle,
-                    arrowColor: ColorUtil.fromHex('#0F8B7D')),
-                JhCollapseView(
-                    title: '日干论命',
-                    content: _lunmingView(),
-                    titleStyle: titleStyle,
-                    arrowColor: ColorUtil.fromHex('#0F8B7D')),
-                JhCollapseView(
-                    title: '综合命盘',
-                    content: _synthesisView(),
-                    titleStyle: titleStyle,
-                    arrowColor: ColorUtil.fromHex('#0F8B7D')),
+                JhCollapseView(title: '五行力量', content: _wuxingView(), titleStyle: titleStyle, arrowColor: ColorUtil.fromHex('#0F8B7D')),
+                JhCollapseView(title: '日干人格', content: _riganView(), titleStyle: titleStyle, arrowColor: ColorUtil.fromHex('#0F8B7D')),
+                JhCollapseView(title: '日干论命', content: _lunmingView(), titleStyle: titleStyle, arrowColor: ColorUtil.fromHex('#0F8B7D')),
+                JhCollapseView(title: '综合命盘', content: _synthesisView(), titleStyle: titleStyle, arrowColor: ColorUtil.fromHex('#0F8B7D')),
               ],
             ),
           ),
           Separator.sizedBox18,
-          DBtn(
-              isSingle: true,
-              fristText: '运势提升',
-              onFristTap: controller.goImproveLuckdetail),
+          DBtn(isSingle: true, fristText: '运势提升', onFristTap: controller.goImproveLuckdetail),
         ],
       ),
     );
@@ -83,21 +63,9 @@ _wuxingView() {
           Separator.sizedBox8,
           const AnalyzeTitle(title: "五行八字"),
           _baziView(),
-          Info(
-              title: '日主五行属性',
-              content: controller
-                      .soothsayingDetail.value.wuxingliliang?.rizhuwuxing ??
-                  ""),
-          Info(
-              title: '善用神参考',
-              content: controller.soothsayingDetail.value.wuxingliliang
-                      ?.shanyongshencankao ??
-                  ""),
-          Info(
-              title: '结论',
-              content:
-                  controller.soothsayingDetail.value.wuxingliliang?.jielun ??
-                      ""),
+          Info(title: '日主五行属性', content: controller.soothsayingDetail.value.wuxingliliang?.rizhuwuxing ?? ""),
+          Info(title: '善用神参考', content: controller.soothsayingDetail.value.wuxingliliang?.shanyongshencankao ?? ""),
+          Info(title: '结论', content: controller.soothsayingDetail.value.wuxingliliang?.jielun ?? ""),
         ],
       ));
 }
@@ -108,21 +76,11 @@ _riganView() {
         children: [
           const AnalyzeTitle(title: "基础信息"),
           _basicView(),
-          Info(
-              title: '日干分析',
-              content:
-                  controller.soothsayingDetail.value.riganrenge?.riganfenxi ??
-                      ""),
-          Info(
-              title: '日千人格',
-              content:
-                  controller.soothsayingDetail.value.riganrenge?.riganrenge ??
-                      ""),
+          Info(title: '日干分析', content: controller.soothsayingDetail.value.riganrenge?.riganfenxi ?? ""),
+          Info(title: '日千人格', content: controller.soothsayingDetail.value.riganrenge?.riganrenge ?? ""),
           Info(
               title: controller.soothsayingDetail.value.riganrenge?.ming ?? "",
-              content:
-                  controller.soothsayingDetail.value.riganrenge?.mingjieguo ??
-                      ""),
+              content: controller.soothsayingDetail.value.riganrenge?.mingjieguo ?? ""),
         ],
       ));
 }
@@ -133,31 +91,11 @@ _lunmingView() {
         children: [
           const AnalyzeTitle(title: "基础信息"),
           _basicView(),
-          Info(
-              title: '性格解析',
-              content: controller
-                      .soothsayingDetail.value.riganlunming?.xinggejiexi ??
-                  ""),
-          Info(
-              title: '爱情解析',
-              content: controller
-                      .soothsayingDetail.value.riganlunming?.aiqingjiexi ??
-                  ""),
-          Info(
-              title: '事业解析',
-              content:
-                  controller.soothsayingDetail.value.riganlunming?.shiyejiexi ??
-                      ""),
-          Info(
-              title: '财运解析',
-              content: controller
-                      .soothsayingDetail.value.riganlunming?.caiyunjiexi ??
-                  ""),
-          Info(
-              title: '健康解析',
-              content: controller
-                      .soothsayingDetail.value.riganlunming?.jiankangjiexi ??
-                  ""),
+          Info(title: '性格解析', content: controller.soothsayingDetail.value.riganlunming?.xinggejiexi ?? ""),
+          Info(title: '爱情解析', content: controller.soothsayingDetail.value.riganlunming?.aiqingjiexi ?? ""),
+          Info(title: '事业解析', content: controller.soothsayingDetail.value.riganlunming?.shiyejiexi ?? ""),
+          Info(title: '财运解析', content: controller.soothsayingDetail.value.riganlunming?.caiyunjiexi ?? ""),
+          Info(title: '健康解析', content: controller.soothsayingDetail.value.riganlunming?.jiankangjiexi ?? ""),
         ],
       ));
 }
@@ -168,32 +106,11 @@ _synthesisView() {
         children: [
           const AnalyzeTitle(title: "基础信息"),
           _basicView(),
-          Info(
-              title: '五行之性',
-              content: controller
-                      .soothsayingDetail.value.zonghemingpan?.wuxingzhixing ??
-                  ""),
-          Info(
-              title: '宜从事行业',
-              content: controller
-                      .soothsayingDetail.value.zonghemingpan?.yicongshihangye ??
-                  ""),
-          Info(
-              title: '月日时命理',
-              content: controller
-                      .soothsayingDetail.value.zonghemingpan?.yuerishimingli
-                      .toString() ??
-                  ""),
-          Info(
-              title: '生肖个性',
-              content: controller
-                      .soothsayingDetail.value.zonghemingpan?.shengxiaogexing ??
-                  ""),
-          Info(
-              title: '${DateTime.now().year}年生肖运势',
-              content:
-                  controller.soothsayingDetail.value.zonghemingpan?.yunshi ??
-                      ""),
+          Info(title: '五行之性', content: controller.soothsayingDetail.value.zonghemingpan?.wuxingzhixing ?? ""),
+          Info(title: '宜从事行业', content: controller.soothsayingDetail.value.zonghemingpan?.yicongshihangye ?? ""),
+          Info(title: '月日时命理', content: controller.soothsayingDetail.value.zonghemingpan?.yuerishimingli.toString() ?? ""),
+          Info(title: '生肖个性', content: controller.soothsayingDetail.value.zonghemingpan?.shengxiaogexing ?? ""),
+          Info(title: '${DateTime.now().year}年生肖运势', content: controller.soothsayingDetail.value.zonghemingpan?.yunshi ?? ""),
         ],
       ));
 }
@@ -213,21 +130,16 @@ _basicView() {
             ),
             padding: EdgeInsets.fromLTRB(18.w, 17.h, 21.w, 14.h),
             child: Column(children: [
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("姓名:", style: customTextLeft),
-                Text(controller.soothsayingDetail.value.name ?? "",
-                    style: customTextRight)
-              ]),
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [Text("姓名:", style: customTextLeft), Text(controller.soothsayingDetail.value.name ?? "", style: customTextRight)]),
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Text("性别:", style: customTextLeft),
-                Text(controller.soothsayingDetail.value.gender == 0 ? "女" : "男",
-                    style: customTextRight)
+                Text(controller.soothsayingDetail.value.gender == '0' ? "女" : "男", style: customTextRight)
               ]),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("出生时间:", style: customTextLeft),
-                Text(controller.soothsayingDetail.value.birthday ?? "",
-                    style: customTextRight)
-              ])
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [Text("出生时间:", style: customTextLeft), Text(controller.soothsayingDetail.value.birthday ?? "", style: customTextRight)])
             ])))
       ],
     ),
@@ -249,45 +161,32 @@ _baziView() {
             ),
             padding: EdgeInsets.fromLTRB(18.w, 17.h, 21.w, 14.h),
             child: Column(children: [
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("公历:", style: customTextLeft),
-                Text("1992年8月5日1点", style: customTextRight)
-              ]),
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [Text("公历:", style: customTextLeft), Text("1992年8月5日1点", style: customTextRight)]),
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Text("农历:", style: customTextLeft),
-                Text(controller.soothsayingDetail.value.lunarCalendar ?? "",
-                    style: customTextRight)
+                Text(controller.soothsayingDetail.value.lunarCalendar ?? "", style: customTextRight)
               ]),
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Text("八字:", style: customTextLeft),
-                Text(controller.soothsayingDetail.value.eightCharacters ?? "",
-                    style: customTextRight)
+                Text(controller.soothsayingDetail.value.eightCharacters ?? "", style: customTextRight)
               ]),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("木:", style: customTextLeft),
-                Text("${controller.fiveElementsCount['木'] ?? 0}",
-                    style: customTextRight)
-              ]),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("火:", style: customTextLeft),
-                Text("${controller.fiveElementsCount['火'] ?? 0}",
-                    style: customTextRight)
-              ]),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("土:", style: customTextLeft),
-                Text("${controller.fiveElementsCount['土'] ?? 0}",
-                    style: customTextRight)
-              ]),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("金:", style: customTextLeft),
-                Text("${controller.fiveElementsCount['金'] ?? 0}",
-                    style: customTextRight)
-              ]),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("水:", style: customTextLeft),
-                Text("${controller.fiveElementsCount['水'] ?? 0}",
-                    style: customTextRight)
-              ]),
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [Text("木:", style: customTextLeft), Text("${controller.fiveElementsCount['木'] ?? 0}", style: customTextRight)]),
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [Text("火:", style: customTextLeft), Text("${controller.fiveElementsCount['火'] ?? 0}", style: customTextRight)]),
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [Text("土:", style: customTextLeft), Text("${controller.fiveElementsCount['土'] ?? 0}", style: customTextRight)]),
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [Text("金:", style: customTextLeft), Text("${controller.fiveElementsCount['金'] ?? 0}", style: customTextRight)]),
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [Text("水:", style: customTextLeft), Text("${controller.fiveElementsCount['水'] ?? 0}", style: customTextRight)]),
             ])))
       ],
     ),
