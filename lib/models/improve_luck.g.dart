@@ -12,7 +12,7 @@ _$ImproveLuckImpl _$$ImproveLuckImplFromJson(Map<String, dynamic> json) =>
       birthday: json['birthday'] as String?,
       duiyingjingshi: json['duiyingjingshi'] as String?,
       duiyingyanse: json['duiyingyanse'] as String?,
-      gender: (json['gender'] as num?)?.toInt(),
+      gender: json['gender'] as String?,
       name: json['name'] as String?,
       pinghengfangshi: json['pinghengfangshi'] as String?,
       shiyongyuansu: json['shiyongyuansu'] as String?,

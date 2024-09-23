@@ -29,7 +29,7 @@ mixin _$ImproveLuck {
   @JsonKey(name: "duiyingyanse")
   String? get duiyingyanse => throw _privateConstructorUsedError;
   @JsonKey(name: "gender")
-  int? get gender => throw _privateConstructorUsedError;
+  String? get gender => throw _privateConstructorUsedError;
   @JsonKey(name: "name")
   String? get name => throw _privateConstructorUsedError;
   @JsonKey(name: "pinghengfangshi")
@@ -64,7 +64,7 @@ abstract class $ImproveLuckCopyWith<$Res> {
       @JsonKey(name: "birthday") String? birthday,
       @JsonKey(name: "duiyingjingshi") String? duiyingjingshi,
       @JsonKey(name: "duiyingyanse") String? duiyingyanse,
-      @JsonKey(name: "gender") int? gender,
+      @JsonKey(name: "gender") String? gender,
       @JsonKey(name: "name") String? name,
       @JsonKey(name: "pinghengfangshi") String? pinghengfangshi,
       @JsonKey(name: "shiyongyuansu") String? shiyongyuansu,
@@ -120,7 +120,7 @@ class _$ImproveLuckCopyWithImpl<$Res, $Val extends ImproveLuck>
       gender: freezed == gender
           ? _value.gender
           : gender // ignore: cast_nullable_to_non_nullable
-              as int?,
+              as String?,
       name: freezed == name
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
@@ -162,7 +162,7 @@ abstract class _$$ImproveLuckImplCopyWith<$Res>
       @JsonKey(name: "birthday") String? birthday,
       @JsonKey(name: "duiyingjingshi") String? duiyingjingshi,
       @JsonKey(name: "duiyingyanse") String? duiyingyanse,
-      @JsonKey(name: "gender") int? gender,
+      @JsonKey(name: "gender") String? gender,
       @JsonKey(name: "name") String? name,
       @JsonKey(name: "pinghengfangshi") String? pinghengfangshi,
       @JsonKey(name: "shiyongyuansu") String? shiyongyuansu,
@@ -216,7 +216,7 @@ class __$$ImproveLuckImplCopyWithImpl<$Res>
       gender: freezed == gender
           ? _value.gender
           : gender // ignore: cast_nullable_to_non_nullable
-              as int?,
+              as String?,
       name: freezed == name
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
@@ -278,7 +278,7 @@ class _$ImproveLuckImpl implements _ImproveLuck {
   final String? duiyingyanse;
   @override
   @JsonKey(name: "gender")
-  final int? gender;
+  final String? gender;
   @override
   @JsonKey(name: "name")
   final String? name;
@@ -367,7 +367,7 @@ abstract class _ImproveLuck implements ImproveLuck {
           @JsonKey(name: "birthday") final String? birthday,
           @JsonKey(name: "duiyingjingshi") final String? duiyingjingshi,
           @JsonKey(name: "duiyingyanse") final String? duiyingyanse,
-          @JsonKey(name: "gender") final int? gender,
+          @JsonKey(name: "gender") final String? gender,
           @JsonKey(name: "name") final String? name,
           @JsonKey(name: "pinghengfangshi") final String? pinghengfangshi,
           @JsonKey(name: "shiyongyuansu") final String? shiyongyuansu,
@@ -393,7 +393,7 @@ abstract class _ImproveLuck implements ImproveLuck {
   String? get duiyingyanse;
   @override
   @JsonKey(name: "gender")
-  int? get gender;
+  String? get gender;
   @override
   @JsonKey(name: "name")
   String? get name;

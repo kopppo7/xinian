@@ -15,7 +15,7 @@ class ImproveLuck with _$ImproveLuck {
     @JsonKey(name: "birthday") String? birthday,
     @JsonKey(name: "duiyingjingshi") String? duiyingjingshi,
     @JsonKey(name: "duiyingyanse") String? duiyingyanse,
-    @JsonKey(name: "gender") int? gender,
+    @JsonKey(name: "gender") String? gender,
     @JsonKey(name: "name") String? name,
     @JsonKey(name: "pinghengfangshi") String? pinghengfangshi,
     @JsonKey(name: "shiyongyuansu") String? shiyongyuansu,
