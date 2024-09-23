@@ -14,18 +14,8 @@ class MineController extends GetxController {
 
   Future updatePassword(data) async {
     HttpUtil httpUtil = HttpUtil.getInstance();
-    httpUtil.setAuthToken('Basic YnVlcnl1bl9wYzpidWVyeXVuX3Bj');
-
-  // final formData = dio.FormData.fromMap(data);
-
-    var response = await httpUtil.request('/customer-user/updatePassword',
-        options: dio.Options(contentType: dio.Headers.formUrlEncodedContentType, method: 'post'),
-        data: data,
-        queryParameters: {'grant_type': 'password'});
-    if (response != null) {
-      // LoginResult loginResult = LoginResult.fromJson(response);
-      // EasyLoading.showToast(loginResult.accessToken);
-    }
+    var response = await httpUtil.post('/customer-user/updatePassword', data: data);
+    if(response != null) {}
   }
 
   void logout() {

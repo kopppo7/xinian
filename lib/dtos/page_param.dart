@@ -23,5 +23,5 @@ class PageParam with _$PageParam {
 
   factory PageParam.fromJson(Map<String, dynamic> json) => _$PageParamFromJson(json);
 
-  factory PageParam.normal({int current = 1, int size = 10}) => PageParam(page: Page(current: current, size: size), data: <String, dynamic>{});
+  factory PageParam.normal({int current = 1, int size = 10, Map<String, dynamic>? data}) => PageParam(page: Page(current: current, size: size),  data: data ?? {});
 }

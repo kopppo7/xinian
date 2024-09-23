@@ -19,7 +19,7 @@ class DashboardController extends GetxController {
     if (!hasMore) return;
 
     HttpUtil httpUtil = HttpUtil.getInstance();
-    PageParam pageParam = PageParam.normal(current: current);
+    PageParam pageParam = PageParam.normal(current: current, data: {"name": name});
     var response = await httpUtil.post('/customerSoothsaying/listPage', data: pageParam);
     if (response != null) {
       Page page = Page.fromJson(response);

@@ -157,7 +157,7 @@ class VerificationResultInterceptor extends Interceptor {
           requestOptions: response.requestOptions,
           response: response,
           type: DioExceptionType.unknown,
-          message: responseWrapper.title,
+          message: responseWrapper.message,
         );
         handler.reject(error);
       } else {

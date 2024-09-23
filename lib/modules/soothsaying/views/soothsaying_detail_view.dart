@@ -163,7 +163,7 @@ _baziView() {
             child: Column(children: [
               Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [Text("公历:", style: customTextLeft), Text("1992年8月5日1点", style: customTextRight)]),
+                  children: [Text("公历:", style: customTextLeft), Text(controller.soothsayingDetail.value.goli ?? "", style: customTextRight)]),
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Text("农历:", style: customTextLeft),
                 Text(controller.soothsayingDetail.value.lunarCalendar ?? "", style: customTextRight)
