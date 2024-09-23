@@ -22,7 +22,7 @@ class CustomerSelectionController extends GetxController {
 
     isLoadingMore.value = true;
     HttpUtil httpUtil = HttpUtil.getInstance();
-    PageParam pageParam = PageParam.normal(current: current);
+    PageParam pageParam = PageParam.normal(current: current, data: { "name": "" });
     var response = await httpUtil.post('/customerSoothsaying/listPage', data: pageParam);
 
     if (response != null) {
@@ -38,6 +38,7 @@ class CustomerSelectionController extends GetxController {
       }
     }
     isLoadingMore.value = false;
+    update();
   }
 
   void selectSoothsaying(Soothsaying soothsaying) {

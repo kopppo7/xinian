@@ -66,7 +66,7 @@ class ImproveLuckView extends GetView<ImproveLuckController> {
                     Obx(
                       () => Wrap(
                         direction: Axis.horizontal,
-                        spacing: 10.w, // 设置子组件之间的间距为10
+                        spacing: 10.w,
                         runSpacing: 16.h,
                         children: [
                           CheckBtn(

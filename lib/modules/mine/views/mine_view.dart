@@ -72,7 +72,6 @@ class MineView extends GetView<MineController> {
               margin: EdgeInsets.symmetric(vertical: 20.h),
             ),
             row('联系客服', () {}),
-            // row('修改密码', controller.updatePassword),
             row(
               '修改密码',
               () {

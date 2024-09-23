@@ -47,10 +47,11 @@ class ImproveLuckDetailView extends GetView<ImproveLuckDetailController> {
                       return Container(
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
-                        child: QrImageView(
-                          data: controller.qrcode,
-                          version: QrVersions.auto,
-                          size: 200.0,
+                        child: Image.network(
+                          controller.qrcodeImgUrl,
+                          width: 200,
+                          height: 200,
+                          fit: BoxFit.cover,
                         ),
                       );
                     },

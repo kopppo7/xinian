@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 class ImproveLuckDetailController extends GetxController {
   final detail = const ImproveLuck().obs;
 
-  final String qrcode =
+日期组件去掉分秒，删除无用注释  final String qrcodeImgUrl =
       "https://img.xinian727.cn/picture/591ade6c369c42f299a608292dd2200f-temp1ec44175-fb87-4867-8bc5-8d0bb6ecf922.png";
 
   @override
@@ -13,7 +13,6 @@ class ImproveLuckDetailController extends GetxController {
     super.onReady();
 
     getDetail(Get.arguments);
-    // getShareQRcode(Get.arguments);
   }
 
   Future getDetail(data) async {
@@ -27,5 +26,4 @@ class ImproveLuckDetailController extends GetxController {
     update();
   }
 
-  Future getShareQRcode(params) async {}
 }

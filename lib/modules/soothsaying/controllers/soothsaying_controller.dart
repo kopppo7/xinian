@@ -10,6 +10,8 @@ class SoothsayingController extends GetxController {
 
   var gender = "".obs;
   var birthday = "".obs;
+  final DateTime currentDate = DateTime.now();
+
 
   List<String> genderList = ['男', '女'];
 

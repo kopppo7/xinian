@@ -63,17 +63,13 @@ class SoothsayingView extends GetView<SoothsayingController> {
                             '${selected['year'].toString().padLeft(4, '0')}-'
                             '${selected['month'].toString().padLeft(2, '0')}-'
                             '${selected['day'].toString().padLeft(2, '0')} '
-                            '${selected['hour'].toString().padLeft(2, '0')}:'
-                            '${selected['minute'].toString().padLeft(2, '0')}:'
-                            '${selected['second'].toString().padLeft(2, '0')}';
+                            '${selected['hour'].toString().padLeft(2, '0')}';
                         Navigator.of(context).pop();
                       },
                           useHour: true,
-                          useMinute: true,
-                          useSecond: true,
-                          dateStart: [1999, 01, 01],
-                          dateEnd: [2023, 12, 31],
-                          initialDate: [2012, 1, 1]);
+                          dateStart: [1905, 01, 01],
+                          dateEnd: [controller.currentDate.year, controller.currentDate.month, controller.currentDate.day],
+                          initialDate: [2000, 1, 1]);
                     },
                     child: Obx(() => DInput(
                         placeholder: "请选择出生时间",
