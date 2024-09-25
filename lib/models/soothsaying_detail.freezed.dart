@@ -1196,7 +1196,7 @@ mixin _$Zonghemingpan {
   @JsonKey(name: "yicongshihangye")
   String get yicongshihangye => throw _privateConstructorUsedError;
   @JsonKey(name: "yuerishimingli")
-  Yuerishimingli get yuerishimingli => throw _privateConstructorUsedError;
+  String get yuerishimingli => throw _privateConstructorUsedError;
   @JsonKey(name: "yunshi")
   String get yunshi => throw _privateConstructorUsedError;
 
@@ -1220,10 +1220,8 @@ abstract class $ZonghemingpanCopyWith<$Res> {
       {@JsonKey(name: "shengxiaogexing") String shengxiaogexing,
       @JsonKey(name: "wuxingzhixing") String wuxingzhixing,
       @JsonKey(name: "yicongshihangye") String yicongshihangye,
-      @JsonKey(name: "yuerishimingli") Yuerishimingli yuerishimingli,
+      @JsonKey(name: "yuerishimingli") String yuerishimingli,
       @JsonKey(name: "yunshi") String yunshi});
-
-  $YuerishimingliCopyWith<$Res> get yuerishimingli;
 }
 
 /// @nodoc
@@ -1263,22 +1261,12 @@ class _$ZonghemingpanCopyWithImpl<$Res, $Val extends Zonghemingpan>
       yuerishimingli: null == yuerishimingli
           ? _value.yuerishimingli
           : yuerishimingli // ignore: cast_nullable_to_non_nullable
-              as Yuerishimingli,
+              as String,
       yunshi: null == yunshi
           ? _value.yunshi
           : yunshi // ignore: cast_nullable_to_non_nullable
               as String,
     ) as $Val);
-  }
-
-  /// Create a copy of Zonghemingpan
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $YuerishimingliCopyWith<$Res> get yuerishimingli {
-    return $YuerishimingliCopyWith<$Res>(_value.yuerishimingli, (value) {
-      return _then(_value.copyWith(yuerishimingli: value) as $Val);
-    });
   }
 }
 
@@ -1294,11 +1282,8 @@ abstract class _$$ZonghemingpanImplCopyWith<$Res>
       {@JsonKey(name: "shengxiaogexing") String shengxiaogexing,
       @JsonKey(name: "wuxingzhixing") String wuxingzhixing,
       @JsonKey(name: "yicongshihangye") String yicongshihangye,
-      @JsonKey(name: "yuerishimingli") Yuerishimingli yuerishimingli,
+      @JsonKey(name: "yuerishimingli") String yuerishimingli,
       @JsonKey(name: "yunshi") String yunshi});
-
-  @override
-  $YuerishimingliCopyWith<$Res> get yuerishimingli;
 }
 
 /// @nodoc
@@ -1336,7 +1321,7 @@ class __$$ZonghemingpanImplCopyWithImpl<$Res>
       yuerishimingli: null == yuerishimingli
           ? _value.yuerishimingli
           : yuerishimingli // ignore: cast_nullable_to_non_nullable
-              as Yuerishimingli,
+              as String,
       yunshi: null == yunshi
           ? _value.yunshi
           : yunshi // ignore: cast_nullable_to_non_nullable
@@ -1369,7 +1354,7 @@ class _$ZonghemingpanImpl implements _Zonghemingpan {
   final String yicongshihangye;
   @override
   @JsonKey(name: "yuerishimingli")
-  final Yuerishimingli yuerishimingli;
+  final String yuerishimingli;
   @override
   @JsonKey(name: "yunshi")
   final String yunshi;
@@ -1421,8 +1406,7 @@ abstract class _Zonghemingpan implements Zonghemingpan {
       {@JsonKey(name: "shengxiaogexing") required final String shengxiaogexing,
       @JsonKey(name: "wuxingzhixing") required final String wuxingzhixing,
       @JsonKey(name: "yicongshihangye") required final String yicongshihangye,
-      @JsonKey(name: "yuerishimingli")
-      required final Yuerishimingli yuerishimingli,
+      @JsonKey(name: "yuerishimingli") required final String yuerishimingli,
       @JsonKey(name: "yunshi")
       required final String yunshi}) = _$ZonghemingpanImpl;
 
@@ -1440,7 +1424,7 @@ abstract class _Zonghemingpan implements Zonghemingpan {
   String get yicongshihangye;
   @override
   @JsonKey(name: "yuerishimingli")
-  Yuerishimingli get yuerishimingli;
+  String get yuerishimingli;
   @override
   @JsonKey(name: "yunshi")
   String get yunshi;
@@ -1450,208 +1434,5 @@ abstract class _Zonghemingpan implements Zonghemingpan {
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$ZonghemingpanImplCopyWith<_$ZonghemingpanImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-Yuerishimingli _$YuerishimingliFromJson(Map<String, dynamic> json) {
-  return _Yuerishimingli.fromJson(json);
-}
-
-/// @nodoc
-mixin _$Yuerishimingli {
-  @JsonKey(name: "ri")
-  String get ri => throw _privateConstructorUsedError;
-  @JsonKey(name: "shi")
-  String get shi => throw _privateConstructorUsedError;
-  @JsonKey(name: "yue")
-  String get yue => throw _privateConstructorUsedError;
-
-  /// Serializes this Yuerishimingli to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of Yuerishimingli
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $YuerishimingliCopyWith<Yuerishimingli> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $YuerishimingliCopyWith<$Res> {
-  factory $YuerishimingliCopyWith(
-          Yuerishimingli value, $Res Function(Yuerishimingli) then) =
-      _$YuerishimingliCopyWithImpl<$Res, Yuerishimingli>;
-  @useResult
-  $Res call(
-      {@JsonKey(name: "ri") String ri,
-      @JsonKey(name: "shi") String shi,
-      @JsonKey(name: "yue") String yue});
-}
-
-/// @nodoc
-class _$YuerishimingliCopyWithImpl<$Res, $Val extends Yuerishimingli>
-    implements $YuerishimingliCopyWith<$Res> {
-  _$YuerishimingliCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of Yuerishimingli
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? ri = null,
-    Object? shi = null,
-    Object? yue = null,
-  }) {
-    return _then(_value.copyWith(
-      ri: null == ri
-          ? _value.ri
-          : ri // ignore: cast_nullable_to_non_nullable
-              as String,
-      shi: null == shi
-          ? _value.shi
-          : shi // ignore: cast_nullable_to_non_nullable
-              as String,
-      yue: null == yue
-          ? _value.yue
-          : yue // ignore: cast_nullable_to_non_nullable
-              as String,
-    ) as $Val);
-  }
-}
-
-/// @nodoc
-abstract class _$$YuerishimingliImplCopyWith<$Res>
-    implements $YuerishimingliCopyWith<$Res> {
-  factory _$$YuerishimingliImplCopyWith(_$YuerishimingliImpl value,
-          $Res Function(_$YuerishimingliImpl) then) =
-      __$$YuerishimingliImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call(
-      {@JsonKey(name: "ri") String ri,
-      @JsonKey(name: "shi") String shi,
-      @JsonKey(name: "yue") String yue});
-}
-
-/// @nodoc
-class __$$YuerishimingliImplCopyWithImpl<$Res>
-    extends _$YuerishimingliCopyWithImpl<$Res, _$YuerishimingliImpl>
-    implements _$$YuerishimingliImplCopyWith<$Res> {
-  __$$YuerishimingliImplCopyWithImpl(
-      _$YuerishimingliImpl _value, $Res Function(_$YuerishimingliImpl) _then)
-      : super(_value, _then);
-
-  /// Create a copy of Yuerishimingli
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? ri = null,
-    Object? shi = null,
-    Object? yue = null,
-  }) {
-    return _then(_$YuerishimingliImpl(
-      ri: null == ri
-          ? _value.ri
-          : ri // ignore: cast_nullable_to_non_nullable
-              as String,
-      shi: null == shi
-          ? _value.shi
-          : shi // ignore: cast_nullable_to_non_nullable
-              as String,
-      yue: null == yue
-          ? _value.yue
-          : yue // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$YuerishimingliImpl implements _Yuerishimingli {
-  const _$YuerishimingliImpl(
-      {@JsonKey(name: "ri") required this.ri,
-      @JsonKey(name: "shi") required this.shi,
-      @JsonKey(name: "yue") required this.yue});
-
-  factory _$YuerishimingliImpl.fromJson(Map<String, dynamic> json) =>
-      _$$YuerishimingliImplFromJson(json);
-
-  @override
-  @JsonKey(name: "ri")
-  final String ri;
-  @override
-  @JsonKey(name: "shi")
-  final String shi;
-  @override
-  @JsonKey(name: "yue")
-  final String yue;
-
-  @override
-  String toString() {
-    return 'Yuerishimingli(ri: $ri, shi: $shi, yue: $yue)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$YuerishimingliImpl &&
-            (identical(other.ri, ri) || other.ri == ri) &&
-            (identical(other.shi, shi) || other.shi == shi) &&
-            (identical(other.yue, yue) || other.yue == yue));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, ri, shi, yue);
-
-  /// Create a copy of Yuerishimingli
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$YuerishimingliImplCopyWith<_$YuerishimingliImpl> get copyWith =>
-      __$$YuerishimingliImplCopyWithImpl<_$YuerishimingliImpl>(
-          this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$YuerishimingliImplToJson(
-      this,
-    );
-  }
-}
-
-abstract class _Yuerishimingli implements Yuerishimingli {
-  const factory _Yuerishimingli(
-      {@JsonKey(name: "ri") required final String ri,
-      @JsonKey(name: "shi") required final String shi,
-      @JsonKey(name: "yue") required final String yue}) = _$YuerishimingliImpl;
-
-  factory _Yuerishimingli.fromJson(Map<String, dynamic> json) =
-      _$YuerishimingliImpl.fromJson;
-
-  @override
-  @JsonKey(name: "ri")
-  String get ri;
-  @override
-  @JsonKey(name: "shi")
-  String get shi;
-  @override
-  @JsonKey(name: "yue")
-  String get yue;
-
-  /// Create a copy of Yuerishimingli
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$YuerishimingliImplCopyWith<_$YuerishimingliImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

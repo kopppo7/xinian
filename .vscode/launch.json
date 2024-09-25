@@ -11,9 +11,28 @@
       "program": "bin/main.dart"
     },
     {
-      "name": "designer",
+      "name": "designer(local)",
       "request": "launch",
-      "type": "dart"
+      "type": "dart",
+      "toolArgs": [
+        "--dart-define=DART_DEFINE_APP_ENV=local"
+      ],
+    },
+    {
+      "name": "designer(intranet)",
+      "request": "launch",
+      "type": "dart",
+      "toolArgs": [
+        "--dart-define=DART_DEFINE_APP_ENV=intranet"
+      ]
+    },
+    {
+      "name": "designer(uat)",
+      "request": "launch",
+      "type": "dart",
+      "toolArgs": [
+        "--dart-define=DART_DEFINE_APP_ENV=uat"
+      ]
     },
     {
       "name": "designer (profile mode)",

@@ -78,21 +78,9 @@ class Zonghemingpan with _$Zonghemingpan {
     @JsonKey(name: "shengxiaogexing") required String shengxiaogexing,
     @JsonKey(name: "wuxingzhixing") required String wuxingzhixing,
     @JsonKey(name: "yicongshihangye") required String yicongshihangye,
-    @JsonKey(name: "yuerishimingli") required Yuerishimingli yuerishimingli,
+    @JsonKey(name: "yuerishimingli") required String yuerishimingli,
     @JsonKey(name: "yunshi") required String yunshi,
   }) = _Zonghemingpan;
 
   factory Zonghemingpan.fromJson(Map<String, dynamic> json) => _$ZonghemingpanFromJson(json);
-}
-
-///月日时命理
-@freezed
-class Yuerishimingli with _$Yuerishimingli {
-  const factory Yuerishimingli({
-    @JsonKey(name: "ri") required String ri,
-    @JsonKey(name: "shi") required String shi,
-    @JsonKey(name: "yue") required String yue,
-  }) = _Yuerishimingli;
-
-  factory Yuerishimingli.fromJson(Map<String, dynamic> json) => _$YuerishimingliFromJson(json);
 }

@@ -1,5 +1,6 @@
 import 'package:designer/common/app_const.dart';
 import 'package:designer/dtos/response_wrapper.dart';
+import 'package:designer/env/env.dart';
 import 'package:designer/routes/app_pages.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -12,7 +13,7 @@ class HttpUtil {
   /// 通用全局单例，第一次使用时初始化。
   HttpUtil._internal() {
     _dio = Dio(BaseOptions(
-      baseUrl: AppConst.baseUrl,
+      baseUrl: Env.envConfig.baseUrl,
       // contentType: ,
       // responseType: ,
       headers: {'Content-Type': 'application/json'},
@@ -238,7 +239,7 @@ class LogInterceptor extends Interceptor {
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     StringBuffer buffer = StringBuffer();
-    buffer.writeln("请求url：${options.path}");
+    buffer.writeln("请求url：${options.baseUrl}${options.path}");
     buffer.writeln("请求url：${options.path}");
     buffer.writeln("请求QueryParameters：${options.queryParameters}");
     buffer.writeln("请求头：${options.headers}");

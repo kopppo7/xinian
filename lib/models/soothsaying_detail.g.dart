@@ -101,8 +101,7 @@ _$ZonghemingpanImpl _$$ZonghemingpanImplFromJson(Map<String, dynamic> json) =>
       shengxiaogexing: json['shengxiaogexing'] as String,
       wuxingzhixing: json['wuxingzhixing'] as String,
       yicongshihangye: json['yicongshihangye'] as String,
-      yuerishimingli: Yuerishimingli.fromJson(
-          json['yuerishimingli'] as Map<String, dynamic>),
+      yuerishimingli: json['yuerishimingli'] as String,
       yunshi: json['yunshi'] as String,
     );
 
@@ -113,19 +112,4 @@ Map<String, dynamic> _$$ZonghemingpanImplToJson(_$ZonghemingpanImpl instance) =>
       'yicongshihangye': instance.yicongshihangye,
       'yuerishimingli': instance.yuerishimingli,
       'yunshi': instance.yunshi,
-    };
-
-_$YuerishimingliImpl _$$YuerishimingliImplFromJson(Map<String, dynamic> json) =>
-    _$YuerishimingliImpl(
-      ri: json['ri'] as String,
-      shi: json['shi'] as String,
-      yue: json['yue'] as String,
-    );
-
-Map<String, dynamic> _$$YuerishimingliImplToJson(
-        _$YuerishimingliImpl instance) =>
-    <String, dynamic>{
-      'ri': instance.ri,
-      'shi': instance.shi,
-      'yue': instance.yue,
     };
