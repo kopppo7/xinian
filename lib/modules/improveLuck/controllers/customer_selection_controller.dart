@@ -33,8 +33,12 @@ class CustomerSelectionController extends GetxController {
       if (page.records == null || page.records!.isEmpty) {
         hasMore.value = false; // 没有更多数据
       } else {
-        for (var item in page.records!) {
-          soothsayings.add(Soothsaying.fromJson(item));
+        soothsayings.addAll(
+            page.records!.map((item) => Soothsaying.fromJson(item)).toList());
+
+        // 检查数据长度决定是否还有更多数据
+        if (page.records!.length < page.size) {
+          hasMore.value = false;
         }
         this.current.value++;
       }

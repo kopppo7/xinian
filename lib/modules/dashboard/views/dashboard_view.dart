@@ -26,6 +26,7 @@ class DashboardView extends GetView<DashboardController> {
     });
 
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       body: Padding(
         padding: EdgeInsets.all(18.w),
         child: Column(
@@ -74,7 +75,7 @@ class DashboardView extends GetView<DashboardController> {
             // 上滑刷新，加载更多
             Expanded(
               child: GetBuilder<DashboardController>(
-                id: 'listView',  // 绑定id为listView的GetBuilder
+                id: 'listView', // 绑定id为listView的GetBuilder
                 builder: (controller) {
                   return RefreshIndicator(
                     onRefresh: controller.refreshList,
@@ -83,12 +84,12 @@ class DashboardView extends GetView<DashboardController> {
                       itemCount: controller.soothsayings.length + 1,
                       itemBuilder: (context, index) {
                         // 如果是最后一项，显示提示语
-                        if (index == controller.soothsayings.length) {
+                        if (index >= controller.soothsayings.length) {
                           return Center(
                             child: Padding(
                               padding: EdgeInsets.symmetric(vertical: 20.h),
                               child: Text(
-                                controller.hasMore.value ? "加载中" : "没有更多数据了",
+                                controller.hasMore.value ? "加载中..." : "没有更多数据了",
                                 style: TextStyle(
                                   fontSize: 14.sp,
                                   color: Colors.grey,
@@ -97,75 +98,85 @@ class DashboardView extends GetView<DashboardController> {
                             ),
                           );
                         }
-                        return Container(
-                          width: 332.w,
-                          margin: index == 0
-                              ? EdgeInsets.only(top: 0.h)
-                              : EdgeInsets.only(top: 15.h),
-                          decoration: BoxDecoration(
+
+                        // 安全地访问索引
+                        if (index < controller.soothsayings.length) {
+                          var soothsaying = controller.soothsayings[index];
+
+                          return Container(
+                            width: 332.w,
+                            margin: index == 0
+                                ? EdgeInsets.only(top: 0.h)
+                                : EdgeInsets.only(top: 15.h),
+                            decoration: BoxDecoration(
                               color: ColorUtil.fromHex('#FFF5DD'),
-                              borderRadius: BorderRadius.circular(20.r)),
-                          child: Padding(
-                            padding: EdgeInsets.only(
-                                top: 22.h, left: 16.w, right: 16.w, bottom: 8.h),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  '姓名: ${controller.soothsayings[index].name}',
-                                  style: TextStyle(
-                                    fontSize: 15.sp,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                Divider(
-                                  color: ColorUtil.fromHex('#FFD8CEB4'),
-                                ),
-                                Text(
-                                  '性别: ${controller.soothsayings[index].gender == '1' ? '男' : '女'}',
-                                  style: TextStyle(
-                                    fontSize: 14.sp,
-                                  ),
-                                ),
-                                Text(
-                                  '生辰: ${controller.soothsayings[index].birthday}',
-                                  style: TextStyle(
-                                    fontSize: 14.sp,
-                                  ),
-                                ),
-                                Text(
-                                  '测算时间: ${controller.soothsayings[index].createTime}',
-                                  style: TextStyle(
-                                    fontSize: 14.sp,
-                                  ),
-                                ),
-                                Separator.sizedBox12,
-                                Center(
-                                  child: DBtn(
-                                    width: 265.w,
-                                    height: 50.h,
-                                    fontSize: 12.sp,
-                                    isSingle: false,
-                                    fristText: '运势结果',
-                                    onFristTap: () =>
-                                        controller.goImproveLuckdetail(
-                                            controller.soothsayings[index]),
-                                    secondText: '五行结果',
-                                    onSecondTap: () =>
-                                        controller.goSoothsayingdetail(
-                                            controller.soothsayings[index]),
-                                  ),
-                                ),
-                              ],
+                              borderRadius: BorderRadius.circular(20.r),
                             ),
-                          ),
-                        );
+                            child: Padding(
+                              padding: EdgeInsets.only(
+                                  top: 22.h,
+                                  left: 16.w,
+                                  right: 16.w,
+                                  bottom: 8.h),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    '姓名: ${soothsaying.name}',
+                                    style: TextStyle(
+                                      fontSize: 15.sp,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  Divider(
+                                    color: ColorUtil.fromHex('#FFD8CEB4'),
+                                  ),
+                                  Text(
+                                    '性别: ${soothsaying.gender == '1' ? '男' : '女'}',
+                                    style: TextStyle(
+                                      fontSize: 14.sp,
+                                    ),
+                                  ),
+                                  Text(
+                                    '生辰: ${soothsaying.birthday}',
+                                    style: TextStyle(
+                                      fontSize: 14.sp,
+                                    ),
+                                  ),
+                                  Text(
+                                    '测算时间: ${soothsaying.createTime}',
+                                    style: TextStyle(
+                                      fontSize: 14.sp,
+                                    ),
+                                  ),
+                                  Separator.sizedBox12,
+                                  Center(
+                                    child: DBtn(
+                                      width: 265.w,
+                                      height: 50.h,
+                                      fontSize: 12.sp,
+                                      isSingle: false,
+                                      fristText: '运势结果',
+                                      onFristTap: () => controller
+                                          .goImproveLuckdetail(soothsaying),
+                                      secondText: '五行结果',
+                                      onSecondTap: () => controller
+                                          .goSoothsayingdetail(soothsaying),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        }
+
+                        return const SizedBox.shrink();
                       },
                     ),
                   );
                 },
               ),
-            ),
+            )
           ],
         ),
       ),
