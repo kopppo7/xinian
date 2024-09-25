@@ -13,9 +13,9 @@ enum JhCollapseType {
   seeMore, // --- 标题▼▲ ---查看更多 底部查看更多按钮，上方折叠展开
 }
 
-const _flatMargin = EdgeInsets.symmetric(horizontal: 3, vertical: 8);
+const _flatMargin = EdgeInsets.symmetric(horizontal: 0, vertical: 0);
 const _cardMargin = EdgeInsets.all(10);
-const _headerPadding = EdgeInsets.all(10);
+const _headerPadding = EdgeInsets.all(3);
 const _lineColor = Color(0xFFE6E6E6); // (230, 230, 230)
 
 class JhCollapseView extends StatefulWidget {
@@ -95,7 +95,7 @@ class _JhCollapseViewState extends State<JhCollapseView> {
 
     return Container(
       margin: widget.margin ?? (widget.collapseStyle == JhCollapseStyle.card ? _cardMargin : _flatMargin),
-      padding: widget.padding ?? (widget.collapseStyle == JhCollapseStyle.card ? const EdgeInsets.all(10) : const EdgeInsets.all(0)),
+      padding: widget.padding ?? (widget.collapseStyle == JhCollapseStyle.card ? const EdgeInsets.all(0) : const EdgeInsets.all(0)),
       decoration: widget.decoration ?? (widget.collapseStyle == JhCollapseStyle.card ? cardBorderStyle : null),
       child: Column(
         mainAxisSize: MainAxisSize.min,
