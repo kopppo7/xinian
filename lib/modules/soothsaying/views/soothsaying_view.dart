@@ -34,7 +34,9 @@ class SoothsayingView extends GetView<SoothsayingController> {
                 children: [
                   const TitleView(title: "姓名"),
                   Separator.sizedBox12,
-                  DInput(placeholder: '请输入姓名', controller: controller.nameController),
+                  DInput(
+                      placeholder: '请输入姓名',
+                      controller: controller.nameController),
                   Separator.sizedBox27,
                   const TitleView(title: "性别"),
                   Separator.sizedBox12,
@@ -49,7 +51,9 @@ class SoothsayingView extends GetView<SoothsayingController> {
                     },
                     child: Obx(() => DInput(
                         placeholder: "请选择性别",
-                        text: controller.gender.value.isEmpty ? null : controller.gender.value,
+                        text: controller.gender.value.isEmpty
+                            ? null
+                            : controller.gender.value,
                         enabled: false)),
                   ),
                   Separator.sizedBox27,
@@ -59,21 +63,39 @@ class SoothsayingView extends GetView<SoothsayingController> {
                     onTap: () {
                       TDPicker.showDatePicker(context, title: '选择时间',
                           onConfirm: (selected) {
+                        // 检查小时数，如果小于10，则添加前导0
+                        String formattedHour;
+                        if (selected['hour']! < 10) {
+                          formattedHour = '0${selected['hour']}';
+                        } else {
+                          formattedHour = selected['hour'].toString();
+                        }
+
                         controller.birthday.value =
                             '${selected['year'].toString().padLeft(4, '0')}-'
                             '${selected['month'].toString().padLeft(2, '0')}-'
                             '${selected['day'].toString().padLeft(2, '0')} '
-                            '${selected['hour'].toString().padLeft(2, '0')}';
+                            '$formattedHour';
                         Navigator.of(context).pop();
-                      },
-                          useHour: true,
-                          dateStart: [1905, 01, 01],
-                          dateEnd: [controller.currentDate.year, controller.currentDate.month, controller.currentDate.day],
-                          initialDate: [controller.currentDate.year, controller.currentDate.month, controller.currentDate.day]);
+                      }, useHour: true, dateStart: [
+                        1905,
+                        01,
+                        01
+                      ], dateEnd: [
+                        controller.currentDate.year,
+                        controller.currentDate.month,
+                        controller.currentDate.day
+                      ], initialDate: [
+                        controller.currentDate.year,
+                        controller.currentDate.month,
+                        controller.currentDate.day
+                      ]);
                     },
                     child: Obx(() => DInput(
                         placeholder: "请选择出生时间",
-                        text: controller.birthday.value.isEmpty ? null : controller.birthday.value,
+                        text: controller.birthday.value.isEmpty
+                            ? null
+                            : controller.birthday.value,
                         enabled: false)),
                   ),
                 ],

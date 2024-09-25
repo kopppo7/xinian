@@ -45,6 +45,7 @@ class SoothsayingDetailView extends GetView<SoothsayingDetailController> {
                 Separator.sizedBox8,
                 const AnalyzeTitle(title: "五行八字"),
                 _baziView(),
+                Separator.sizedBox20,
                 JhCollapseView(
                     title: '五行力量',
                     content: _wuxingView(),
@@ -98,6 +99,7 @@ _wuxingView() {
               content:
                   controller.soothsayingDetail.value.wuxingliliang?.jielun ??
                       ""),
+          Separator.sizedBox8,
         ],
       ));
 }
@@ -121,6 +123,7 @@ _riganView() {
               content:
                   controller.soothsayingDetail.value.riganrenge?.mingjieguo ??
                       ""),
+          Separator.sizedBox8,
         ],
       ));
 }
@@ -154,6 +157,7 @@ _lunmingView() {
               content: controller
                       .soothsayingDetail.value.riganlunming?.jiankangjiexi ??
                   ""),
+          Separator.sizedBox8,
         ],
       ));
 }
@@ -188,9 +192,11 @@ _synthesisView() {
               content:
                   controller.soothsayingDetail.value.zonghemingpan?.yunshi ??
                       ""),
+          Separator.sizedBox8,
         ],
       ));
 }
+
 
 _basicView() {
   var customTextLeft = TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w100);
@@ -215,9 +221,7 @@ _basicView() {
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Text("性别:", style: customTextLeft),
                 Text(
-                    controller.soothsayingDetail.value.gender == '0'
-                        ? "女"
-                        : "男",
+                    controller.soothsayingDetail.value.gender ?? "",
                     style: customTextRight)
               ]),
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [

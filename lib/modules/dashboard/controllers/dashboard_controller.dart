@@ -30,7 +30,13 @@ class DashboardController extends GetxController {
       if (page.records!.isEmpty) {
         hasMore.value = false; // 没有更多数据
       } else {
-        soothsayings.addAll(page.records!.map((item) => Soothsaying.fromJson(item)).toList());
+        soothsayings.addAll(
+            page.records!.map((item) => Soothsaying.fromJson(item)).toList());
+
+        // 检查数据长度决定是否还有更多数据
+        if (page.records!.length < page.size) {
+          hasMore.value = false;
+        }
         this.current++;
       }
       update(['listView']);
@@ -38,17 +44,19 @@ class DashboardController extends GetxController {
   }
 
   Future refreshList() {
-    soothsayings.clear();
-    current = 1;
-    hasMore.value = true;
+    reset();
     return getList(current);
   }
 
-  submitSearchName(String name) {
+  Future submitSearchName(String name) {
+    reset();
+    return getList(current, name: name);
+  }
+
+  reset() {
     soothsayings.clear();
     current = 1;
     hasMore.value = true;
-    return getList(current, name: name);
   }
 
   goImproveLuckdetail(Soothsaying soothsaying) {

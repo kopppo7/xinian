@@ -19,7 +19,7 @@ class Info extends StatelessWidget {
         children: [
           Container(
               width: 1.sw,
-              margin: EdgeInsets.fromLTRB(5.w, 20.h, 0, 8.h),
+              margin: EdgeInsets.fromLTRB(5.w, 8.h, 0, 8.h),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
