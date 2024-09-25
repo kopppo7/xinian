@@ -5,7 +5,9 @@ import 'package:designer/modules/dashboard/index.dart';
 import 'package:designer/modules/home/index.dart';
 import 'package:designer/modules/improveLuck/index.dart';
 import 'package:designer/modules/login/index.dart';
+import 'package:designer/modules/mine/bindings/update_password_binding.dart';
 import 'package:designer/modules/mine/index.dart';
+import 'package:designer/modules/mine/views/update_password_view.dart';
 import 'package:designer/modules/root/index.dart';
 import 'package:designer/modules/soothsaying/index.dart';
 import 'package:get/get.dart';
@@ -45,6 +47,11 @@ class AppPages {
               bindings: [MineBinding()],
             ),
           ],
+        ),
+        GetPage(
+          name: _Paths.updatePassword,
+          page: () => const ImgBg(child: UpdatePasswordView()),
+          bindings: [UpdatePasswordBinding()],
         ),
         GetPage(
           name: _Paths.soothsaying,
