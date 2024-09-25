@@ -11,22 +11,7 @@ import 'package:get_storage/get_storage.dart';
 class UpdatePasswordController extends GetxController {
   TextEditingController oldPassword = TextEditingController();
   TextEditingController newPassword = TextEditingController();
-
-  // 校验函数
-  String? passwordValidator(String? value) {
-    if (value == null || value.isEmpty) {
-      return '密码不能为空'; // 1. 必填
-    }
-    if (value.length < 8) {
-      return '密码长度必须大于8个字符'; // 2. 长度校验
-    }
-    final regex = RegExp(r'^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]+$');
-    if (!regex.hasMatch(value)) {
-      return '密码必须包含字母和数字'; // 3. 英文和数字组合
-    }
-    return null; // 校验通过返回 null
-  }
-
+  
   Future updatePassword(data) async {
     HttpUtil httpUtil = HttpUtil.getInstance();
     var response = await httpUtil.request(

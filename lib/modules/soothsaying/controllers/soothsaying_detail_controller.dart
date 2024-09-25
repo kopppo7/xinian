@@ -5,7 +5,6 @@ import 'package:get/get.dart';
 
 class SoothsayingDetailController extends GetxController {
   final soothsayingDetail = const SoothsayingDetail().obs;
-  // late final int id;
   late final String soothsayingId;
 
   // 新增的变量用于存储五行计数结果
@@ -23,10 +22,8 @@ class SoothsayingDetailController extends GetxController {
     soothsayingId = Get.arguments['soothsaying_id'].toString();
     var data = {
       ...Get.arguments,
-      // "soothsaying_id": 1,
       'mall_id': 0,
     };
-    // id = data['mall_id'];
     getDataByMallId(data);
   }
 
