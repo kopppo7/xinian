@@ -112,7 +112,7 @@ _riganView() {
                   controller.soothsayingDetail.value.riganrenge?.riganfenxi ??
                       ""),
           Info(
-              title: '日千人格',
+              title: '日干人格',
               content:
                   controller.soothsayingDetail.value.riganrenge?.riganrenge ??
                       ""),

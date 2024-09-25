@@ -34,7 +34,7 @@ class SoothsayingView extends GetView<SoothsayingController> {
                 children: [
                   const TitleView(title: "姓名"),
                   Separator.sizedBox12,
-                  DInput(placeholder: '请输入用户名', controller: controller.nameController),
+                  DInput(placeholder: '请输入姓名', controller: controller.nameController),
                   Separator.sizedBox27,
                   const TitleView(title: "性别"),
                   Separator.sizedBox12,
@@ -69,7 +69,7 @@ class SoothsayingView extends GetView<SoothsayingController> {
                           useHour: true,
                           dateStart: [1905, 01, 01],
                           dateEnd: [controller.currentDate.year, controller.currentDate.month, controller.currentDate.day],
-                          initialDate: [2000, 1, 1]);
+                          initialDate: [controller.currentDate.year, controller.currentDate.month, controller.currentDate.day]);
                     },
                     child: Obx(() => DInput(
                         placeholder: "请选择出生时间",
@@ -82,7 +82,7 @@ class SoothsayingView extends GetView<SoothsayingController> {
             SizedBox(height: 200.h),
             DBtn(
               isSingle: true,
-              fristText: '运势结果',
+              fristText: '开始测算',
               onFristTap: controller.submitForm,
             ),
           ],

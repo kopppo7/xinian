@@ -62,6 +62,7 @@ class DashboardView extends GetView<DashboardController> {
                   height: 45.h,
                   child: DInput(
                     showIcon: true,
+                    placeholder: "请输入姓名",
                     onSubmit: (inputValue) {
                       controller.submitSearchName(inputValue);
                     },

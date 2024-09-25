@@ -39,7 +39,7 @@ class ImproveLuckView extends GetView<ImproveLuckController> {
                 }
                 return Column(
                   children: [
-                    const TitleView(title: "客户选择"),
+                    const TitleView(title: "姓名"),
                     Separator.sizedBox12,
                     GestureDetector(
                       onTap: controller.customerSelection,
@@ -106,7 +106,7 @@ class ImproveLuckView extends GetView<ImproveLuckController> {
             ),
             DBtn(
                 isSingle: true,
-                fristText: '运势结果',
+                fristText: '开始提运',
                 onFristTap: controller.submitForm),
           ],
         ),

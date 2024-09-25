@@ -38,6 +38,7 @@ class MineView extends GetView<MineController> {
                             style: TextStyle(
                               fontSize: 19.sp,
                               fontWeight: FontWeight.bold,
+                              color: Colors.white
                             )),
                         SizedBox(width: 11.w),
                         Text(

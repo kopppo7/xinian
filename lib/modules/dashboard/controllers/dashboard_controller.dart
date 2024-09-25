@@ -45,7 +45,10 @@ class DashboardController extends GetxController {
   }
 
   submitSearchName(String name) {
-    getList(current, name: name);
+    soothsayings.clear();
+    current = 1;
+    hasMore.value = true;
+    return getList(current, name: name);
   }
 
   goImproveLuckdetail(Soothsaying soothsaying) {

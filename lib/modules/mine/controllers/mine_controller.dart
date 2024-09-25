@@ -36,10 +36,14 @@ class MineController extends GetxController {
 
   void confirmUpdate() {
     if (oldPassword.text.isNotEmpty && newPassword.text.isNotEmpty) {
-      var data = {'old_password': oldPassword.text, 'new_password': newPassword.text};
+      var data = {
+        'old_password': oldPassword.text,
+        'new_password': newPassword.text
+      };
       updatePassword(data);
     } else {
-      EasyLoading.showToast("请输入${oldPassword.text.isNotEmpty ? "旧" : oldPassword.text.isNotEmpty ? "新" : ""}密码");
+      EasyLoading.showToast(
+          "请输入${oldPassword.text.isNotEmpty ? "旧" : oldPassword.text.isNotEmpty ? "新" : ""}密码");
     }
   }
 }
