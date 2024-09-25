@@ -4,6 +4,7 @@ abstract class Routes {
   static const root = _Paths.root;
   static const login = _Paths.login;
   static const home = _Paths.home;
+  static const updatePassword = _Paths.updatePassword;
 
   static const soothsaying = _Paths.soothsaying;
   static const soothsayingDetail = _Paths.soothsaying + _Paths.detail;
@@ -23,5 +24,6 @@ abstract class _Paths {
   static const soothsaying = '/soothsaying';
   static const improveLuck = '/improveLuck';
   static const customerSelection = '/customerSelection';
+  static const updatePassword = '/updatePassword';
   static const detail = '/:id';
 }

@@ -2,6 +2,7 @@ import 'package:designer/components/d_input.dart';
 import 'package:designer/components/item_info_title.dart';
 import 'package:designer/components/separator.dart';
 import 'package:designer/modules/mine/controllers/mine_controller.dart';
+import 'package:designer/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:designer/util/color_util.dart';
@@ -34,12 +35,7 @@ class MineView extends GetView<MineController> {
                   children: [
                     Row(
                       children: [
-                        Text('卡卡',
-                            style: TextStyle(
-                              fontSize: 19.sp,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white
-                            )),
+                        Text('卡卡', style: TextStyle(fontSize: 19.sp, fontWeight: FontWeight.bold, color: Colors.white)),
                         SizedBox(width: 11.w),
                         Text(
                           '代理工号',
@@ -62,8 +58,7 @@ class MineView extends GetView<MineController> {
                 const Spacer(),
                 Text(
                   '>',
-                  style: TextStyle(
-                      fontSize: 20.sp, color: ColorUtil.fromHex('#F1E8D1')),
+                  style: TextStyle(fontSize: 20.sp, color: ColorUtil.fromHex('#F1E8D1')),
                 ),
               ],
             ),
@@ -76,15 +71,16 @@ class MineView extends GetView<MineController> {
             row(
               '修改密码',
               () {
-                showGeneralDialog(
-                  context: context,
-                  pageBuilder: (BuildContext buildContext,
-                      Animation<double> animation,
-                      Animation<double> secondaryAnimation) {
-                    return TDConfirmDialog(
-                        title: "修改密码", showCloseButton: true, buttonText: "确认修改", contentWidget: updatePasswordContent(), action: controller.confirmUpdate);
-                  },
-                );
+                // showGeneralDialog(
+                //   context: context,
+                //   pageBuilder: (BuildContext buildContext,
+                //       Animation<double> animation,
+                //       Animation<double> secondaryAnimation) {
+                //     return TDConfirmDialog(
+                //         title: "修改密码", showCloseButton: true, buttonText: "确认修改", contentWidget: updatePasswordContent(), action: controller.confirmUpdate);
+                //   },
+                // );
+                Get.toNamed(Routes.updatePassword);
               },
             ),
             row('退出登录', controller.logout),
@@ -104,13 +100,11 @@ class MineView extends GetView<MineController> {
           children: [
             Text(
               title,
-              style: TextStyle(
-                  fontSize: 14.sp, color: ColorUtil.fromHex('#F1E8D1')),
+              style: TextStyle(fontSize: 14.sp, color: ColorUtil.fromHex('#F1E8D1')),
             ),
             Text(
               '>',
-              style: TextStyle(
-                  fontSize: 20.sp, color: ColorUtil.fromHex('#F1E8D1')),
+              style: TextStyle(fontSize: 20.sp, color: ColorUtil.fromHex('#F1E8D1')),
             ),
           ],
         ),

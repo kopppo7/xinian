@@ -7,11 +7,11 @@ import 'package:get/route_manager.dart';
 import 'package:logger/logger.dart';
 
 class HttpUtil {
-  static late Dio dio;
+  static late Dio _dio;
 
   /// 通用全局单例，第一次使用时初始化。
   HttpUtil._internal() {
-    dio = Dio(BaseOptions(
+    _dio = Dio(BaseOptions(
       baseUrl: AppConst.baseUrl,
       // contentType: ,
       // responseType: ,
@@ -32,15 +32,15 @@ class HttpUtil {
   /// 初始化 dio
   void _init() {
     // 添加拦截器
-    dio.interceptors.add(LoadingInterceptor());
-    dio.interceptors.add(VerificationResultInterceptor());
-    dio.interceptors.add(LogInterceptor());
+    _dio.interceptors.add(LoadingInterceptor());
+    _dio.interceptors.add(VerificationResultInterceptor());
+    _dio.interceptors.add(LogInterceptor());
   }
 
   /// request
   Future request(String url, {Object? data, Map<String, dynamic>? queryParameters, Options? options, CancelToken? requestToken}) async {
     try {
-      Response response = await dio.request(url, data: data, queryParameters: queryParameters, options: options, cancelToken: requestToken);
+      Response response = await _dio.request(url, data: data, queryParameters: queryParameters, options: options, cancelToken: requestToken);
       return response.data;
     } on BusinessLogicDioException catch (e) {
       _handleBusinessLogicExceptions(e);
@@ -53,7 +53,7 @@ class HttpUtil {
   /// get 请求
   Future get(String url, {Map<String, dynamic>? params, Options? options, CancelToken? requestToken}) async {
     try {
-      Response response = await dio.get(url, queryParameters: params, options: options, cancelToken: requestToken);
+      Response response = await _dio.get(url, queryParameters: params, options: options, cancelToken: requestToken);
       ResponseWrapper responseWrapper = ResponseWrapper.fromJson(response.data);
       return responseWrapper.data;
     } on BusinessLogicDioException catch (e) {
@@ -66,7 +66,7 @@ class HttpUtil {
   /// post 请求
   Future post(String url, {Object? data, Map<String, dynamic>? queryParameters, Options? options, CancelToken? requestToken}) async {
     try {
-      Response response = await dio.post(url, data: data, queryParameters: queryParameters, options: options, cancelToken: requestToken);
+      Response response = await _dio.post(url, data: data, queryParameters: queryParameters, options: options, cancelToken: requestToken);
       ResponseWrapper responseWrapper = ResponseWrapper.fromJson(response.data);
       return responseWrapper.data;
     } on BusinessLogicDioException catch (e) {
@@ -79,7 +79,7 @@ class HttpUtil {
   /// put 请求
   Future put(String url, {Map<String, dynamic>? data, Options? options, CancelToken? requestToken}) async {
     try {
-      Response response = await dio.put(url, data: data, options: options, cancelToken: requestToken);
+      Response response = await _dio.put(url, data: data, options: options, cancelToken: requestToken);
       ResponseWrapper responseWrapper = ResponseWrapper.fromJson(response.data);
       return responseWrapper.data;
     } on BusinessLogicDioException catch (e) {
@@ -92,7 +92,7 @@ class HttpUtil {
   /// patch 请求
   Future patch(String url, {Map<String, dynamic>? data, Options? options, CancelToken? requestToken}) async {
     try {
-      Response response = await dio.patch(url, data: data, options: options, cancelToken: requestToken);
+      Response response = await _dio.patch(url, data: data, options: options, cancelToken: requestToken);
       ResponseWrapper responseWrapper = ResponseWrapper.fromJson(response.data);
       return responseWrapper.data;
     } on BusinessLogicDioException catch (e) {
@@ -105,7 +105,7 @@ class HttpUtil {
   /// delete 请求
   Future delete(String url, {Map<String, dynamic>? data, Options? options, CancelToken? requestToken}) async {
     try {
-      Response response = await dio.delete(url, data: data, options: options, cancelToken: requestToken);
+      Response response = await _dio.delete(url, data: data, options: options, cancelToken: requestToken);
       ResponseWrapper responseWrapper = ResponseWrapper.fromJson(response.data);
       return responseWrapper.data;
     } on BusinessLogicDioException catch (e) {
@@ -118,7 +118,7 @@ class HttpUtil {
   /// 下载文件
   Future downloadFile(urlPath, savePath, {Options? options, CancelToken? requestToken, ProgressCallback? onReceiveProgress}) async {
     try {
-      Response response = await dio.download(urlPath, savePath, onReceiveProgress: onReceiveProgress, options: options, cancelToken: requestToken);
+      Response response = await _dio.download(urlPath, savePath, onReceiveProgress: onReceiveProgress, options: options, cancelToken: requestToken);
       return response.data;
     } on BusinessLogicDioException catch (e) {
       _handleBusinessLogicExceptions(e);
@@ -130,9 +130,9 @@ class HttpUtil {
   /// 设置当前 token
   void setAuthToken(String? token) {
     if (null == token) {
-      dio.options.headers.remove('authorization');
+      _dio.options.headers.remove('authorization');
     } else {
-      dio.options.headers['authorization'] = token;
+      _dio.options.headers['authorization'] = token;
     }
   }
 
