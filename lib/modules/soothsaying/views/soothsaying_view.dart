@@ -64,19 +64,18 @@ class SoothsayingView extends GetView<SoothsayingController> {
                       TDPicker.showDatePicker(context, title: '选择时间',
                           onConfirm: (selected) {
                         // 检查小时数，如果小于10，则添加前导0
-                        // String formattedHour;
-                        // if (selected['hour']! < 10) {
-                        //   formattedHour = '0${selected['hour']}';
-                        // } else {
-                        //   formattedHour = selected['hour'].toString();
-                        // }
+                        String formattedHour;
+                        if (selected['hour']! < 10) {
+                          formattedHour = '0${selected['hour']}';
+                        } else {
+                          formattedHour = selected['hour'].toString();
+                        }
 
                         controller.birthday.value =
                             '${selected['year'].toString().padLeft(4, '0')}-'
                             '${selected['month'].toString().padLeft(2, '0')}-'
                             '${selected['day'].toString().padLeft(2, '0')} '
-                            '${selected['hour']}';
-                            // '$formattedHour';
+                            '$formattedHour';
                         Navigator.of(context).pop();
                       }, useHour: true, dateStart: [
                         1905,
