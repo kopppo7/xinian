@@ -197,7 +197,6 @@ _synthesisView() {
       ));
 }
 
-
 _basicView() {
   var customTextLeft = TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w100);
   var customTextRight = TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w100);
@@ -220,22 +219,28 @@ _basicView() {
               ]),
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Text("性别:", style: customTextLeft),
-                Text(
-                    controller.soothsayingDetail.value.gender ?? "",
+                Text(controller.soothsayingDetail.value.gender ?? "",
                     style: customTextRight)
               ]),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("出生时间:", style: customTextLeft),
-                Expanded(
-                  child: Text(
-                    controller.soothsayingDetail.value.birthday ?? "",
-                    style: customTextRight,
-                    textAlign: TextAlign.right,
-                    overflow: TextOverflow.visible,
-                    softWrap: true,
-                  ),
+              Container(
+                alignment: Alignment.topLeft, // 整个Container顶部对齐
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start, // 子组件顶部对齐
+                  children: [
+                    Text("出生时间:", style: customTextLeft),
+                    Expanded(
+                      child: Text(
+                        controller.soothsayingDetail.value.birthday ?? "",
+                        style: customTextRight,
+                        textAlign: TextAlign.right,
+                        overflow: TextOverflow.visible,
+                        softWrap: true,
+                      ),
+                    ),
+                  ],
                 ),
-              ])
+              )
             ])))
       ],
     ),

@@ -69,7 +69,7 @@ class SoothsayingDetailController extends GetxController {
       int day = int.parse(match.group(3)!);
       int hour = int.parse(match.group(4)!);
       
-      return "$year-$month-$day $hour";
+      return "$year-$month-$day $hour时生";
     }
   }
 
