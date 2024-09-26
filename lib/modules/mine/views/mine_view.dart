@@ -21,8 +21,11 @@ class MineView extends GetView<MineController> {
                   width: 50.w,
                   height: 50.h,
                   decoration: const BoxDecoration(
-                    color: Color(0xFFEFEFEF),
                     shape: BoxShape.circle,
+                    image: DecorationImage(
+                      fit: BoxFit.cover,
+                      image: AssetImage('asset/images/icons_launcher.jpg'),
+                    ),
                   ),
                   margin: EdgeInsets.only(right: 20.w),
                 ),
