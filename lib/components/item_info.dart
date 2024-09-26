@@ -7,8 +7,13 @@ class Info extends StatelessWidget {
   final bool? isShare;
   final String content;
   final VoidCallback? clickIsShare;
-  const Info(
-      {this.title, this.isShare = false, super.key, required this.content, this.clickIsShare});
+  const Info({
+    this.title,
+    this.isShare = false,
+    super.key,
+    required this.content,
+    this.clickIsShare,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -18,23 +23,23 @@ class Info extends StatelessWidget {
       child: Column(
         children: [
           Container(
-              width: 1.sw,
-              margin: EdgeInsets.fromLTRB(5.w, 8.h, 0, 8.h),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    title ?? "",
-                    style: TextStyle(
-                      color: ColorUtil.fromHex('#DEB36E'),
-                      fontSize: 14.sp,
-                    ),
+            width: 1.sw,
+            margin: EdgeInsets.fromLTRB(5.w, 8.h, 0, 8.h),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  title ?? "",
+                  style: TextStyle(
+                    color: ColorUtil.fromHex('#DEB36E'),
+                    fontSize: 14.sp,
                   ),
-                  Visibility(
-                      visible: isShare ?? false,
-                      child: GestureDetector(
-                        onTap: clickIsShare,
-                        child: Container(
+                ),
+                Visibility(
+                    visible: isShare ?? false,
+                    child: GestureDetector(
+                      onTap: clickIsShare,
+                      child: Container(
                         width: 69.w,
                         height: 28.h,
                         decoration: BoxDecoration(
@@ -47,8 +52,7 @@ class Info extends StatelessWidget {
                             Image(
                               width: 14.w,
                               height: 14.h,
-                              image: const AssetImage(
-                                  "asset/images/share_icon.png"),
+                              image: const AssetImage("asset/images/share_icon.png"),
                             ),
                             SizedBox(
                               width: 7.w,
@@ -63,20 +67,25 @@ class Info extends StatelessWidget {
                           ],
                         ),
                       ),
-                      )
-                      ),
-                ],
-              )),
+                    )),
+              ],
+            ),
+          ),
           Container(
-              width: 1.sw,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(13.r),
-                color: const Color(0xFFF1E8D1),
+            width: 1.sw,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(13.r),
+              color: const Color(0xFFF1E8D1),
+            ),
+            padding: EdgeInsets.all(17.w),
+            child: Text(
+              content,
+              style: TextStyle(
+                fontWeight: FontWeight.w500,
+                fontSize: 14.sp,
               ),
-              padding: EdgeInsets.all(17.w),
-              child: Text(content,
-                  style:
-                      TextStyle(fontWeight: FontWeight.w500, fontSize: 14.sp)))
+            ),
+          ),
         ],
       ),
     );
