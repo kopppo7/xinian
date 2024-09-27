@@ -243,21 +243,6 @@ _baziView() {
                 Text("${controller.fiveElementsCount['水'] ?? 0}",
                     style: customTextRight)
               ]),
-              Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [Text("木:", style: customTextLeft), Text("${controller.fiveElementsCount['木'] ?? 0}", style: customTextRight)]),
-              Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [Text("火:", style: customTextLeft), Text("${controller.fiveElementsCount['火'] ?? 0}", style: customTextRight)]),
-              Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [Text("土:", style: customTextLeft), Text("${controller.fiveElementsCount['土'] ?? 0}", style: customTextRight)]),
-              Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [Text("金:", style: customTextLeft), Text("${controller.fiveElementsCount['金'] ?? 0}", style: customTextRight)]),
-              Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [Text("水:", style: customTextLeft), Text("${controller.fiveElementsCount['水'] ?? 0}", style: customTextRight)]),
             ])))
       ],
     ),
