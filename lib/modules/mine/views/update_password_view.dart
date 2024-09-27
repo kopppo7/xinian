@@ -26,7 +26,7 @@ class UpdatePasswordView extends GetView<UpdatePasswordController> {
       resizeToAvoidBottomInset: true,
       body: SingleChildScrollView(
         child: Container(
-          padding: EdgeInsets.fromLTRB(40.w, 20.h, 40.w, 100.h),
+          padding: EdgeInsets.fromLTRB(40.w, 20.h, 40.w, 0.h),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -38,7 +38,7 @@ class UpdatePasswordView extends GetView<UpdatePasswordController> {
                     height: 125.h,
                     image: const AssetImage('asset/images/logo.png'),
                   ),
-                  SizedBox(height: 60.h),
+                  SizedBox(height: 45.h),
                   const TitleView(title: "旧密码"),
                   Separator.sizedBox12,
                   DInput(
@@ -64,7 +64,7 @@ class UpdatePasswordView extends GetView<UpdatePasswordController> {
                   ),
                 ],
               ),
-              SizedBox(height: 131.h),
+              SizedBox(height: 60.h),
               DBtn(fristText: '确认修改', onFristTap: controller.confirmUpdate),
             ],
           ),

@@ -33,7 +33,7 @@ class MineView extends GetView<MineController> {
                   children: [
                     Row(
                       children: [
-                        Text('卡卡', style: TextStyle(fontSize: 19.sp, fontWeight: FontWeight.bold, color: Colors.white)),
+                        Text('禧念', style: TextStyle(fontSize: 19.sp, fontWeight: FontWeight.bold, color: Colors.white)),
                         SizedBox(width: 11.w),
                         Text(
                           '代理工号',
