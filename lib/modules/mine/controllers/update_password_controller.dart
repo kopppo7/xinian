@@ -11,6 +11,7 @@ import 'package:get_storage/get_storage.dart';
 class UpdatePasswordController extends GetxController {
   TextEditingController oldPassword = TextEditingController();
   TextEditingController newPassword = TextEditingController();
+  TextEditingController confirmPassword = TextEditingController();
   
   Future updatePassword(data) async {
     HttpUtil httpUtil = HttpUtil.getInstance();
@@ -32,17 +33,22 @@ class UpdatePasswordController extends GetxController {
   }
   
   void confirmUpdate() {
-    if (oldPassword.text.isNotEmpty && newPassword.text.isNotEmpty) {
+    if (oldPassword.text.isNotEmpty && newPassword.text.isNotEmpty && confirmPassword.text.isNotEmpty) {
       // 新密码长度
       if (newPassword.text.length >= 8 && newPassword.text.length <= 24) {
         // 新密码包含字母和数字
         final regex = RegExp(r'^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$');
         if (regex.hasMatch(newPassword.text)) {
-          var data = {
-            'old_password': oldPassword.text,
-            'new_password': newPassword.text
-          };
-          updatePassword(data);
+          // 校验新密码和确认密码是否一致
+          if (newPassword.text == confirmPassword.text) {
+            var data = {
+              'old_password': oldPassword.text,
+              'new_password': newPassword.text
+            };
+            updatePassword(data);
+          } else {
+            EasyLoading.showToast("新密码和确认密码不一致");
+          }
         } else {
           EasyLoading.showToast("新密码必须包含字母和数字");
         }
@@ -50,8 +56,12 @@ class UpdatePasswordController extends GetxController {
         EasyLoading.showToast("新密码字数为8 - 24");
       }
     } else {
-      EasyLoading.showToast(
-          "请输入${oldPassword.text.isNotEmpty ? "新" : newPassword.text.isNotEmpty ? "旧" : ""}密码");
+      final missingField = oldPassword.text.isEmpty 
+          ? "旧密码" 
+          : newPassword.text.isEmpty 
+              ? "新密码" 
+              : "确认密码";
+      EasyLoading.showToast("请输入$missingField");
     }
   }
 }
