@@ -142,7 +142,11 @@ class HttpUtil {
   }
 
   void _handleExceptions(DioException e) {
-    EasyLoading.showToast(e.message!);
+    if(e.message == "Bad credentials") {
+      EasyLoading.showToast("账号或密码错误"); // 先写死，后期再改
+    } else {
+      EasyLoading.showToast(e.message!);
+    }
   }
 }
 

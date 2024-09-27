@@ -46,6 +46,7 @@ dependencies:
     path: lib/plugins/flutter_xupdate
   package_info_plus: ^8.0.2
   universal_platform: ^1.1.0
+  event_bus: ^2.0.1
 
 dev_dependencies:
   flutter_test:

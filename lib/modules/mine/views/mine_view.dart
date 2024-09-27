@@ -1,5 +1,4 @@
 import 'package:designer/modules/mine/controllers/mine_controller.dart';
-import 'package:designer/util/update_util.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:designer/util/color_util.dart';
@@ -71,7 +70,8 @@ class MineView extends GetView<MineController> {
               '修改密码',
               controller.toUpdatePassword,
             ),
-            row('检查更新', UpdateUtil.getInstance().checkUpdate),
+            row('检查更新', () {}),
+            // row('检查更新', UpdateUtil.getInstance().checkUpdate), // 功能未完善，先注释
             row('退出登录', controller.logout),
           ],
         ),

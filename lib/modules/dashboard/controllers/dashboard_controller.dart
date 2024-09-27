@@ -1,5 +1,7 @@
+import 'dart:async';
 import 'package:designer/dtos/page.dart';
 import 'package:designer/dtos/page_param.dart';
+import 'package:designer/main.dart';
 import 'package:designer/models/soothsaying.dart';
 import 'package:designer/util/http_util.dart';
 import 'package:get/get.dart';
@@ -8,6 +10,22 @@ class DashboardController extends GetxController {
   List<Soothsaying> soothsayings = <Soothsaying>[].obs;
   int current = 1;
   var hasMore = true.obs; // 是否有更多数据
+  StreamSubscription<RefreshDashboardEvent>? _dataChangeSubscription;
+
+  @override
+  void onInit() {
+    super.onInit();
+    _dataChangeSubscription = eventBus.on<RefreshDashboardEvent>().listen((event) {
+      refreshList();
+    });
+  }
+
+  @override
+  void onClose() {
+    _dataChangeSubscription?.cancel();
+    _dataChangeSubscription = null;
+    super.onClose();
+  }
 
   @override
   void onReady() {
