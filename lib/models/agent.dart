@@ -18,17 +18,17 @@ String agentToJson(Agent data) => json.encode(data.toJson());
 class Agent with _$Agent {
     const factory Agent({
         @JsonKey(name: "account")
-        required String account,
+        String? account,
         @JsonKey(name: "agentNumber")
-        required String agentNumber,
+        String? agentNumber,
         @JsonKey(name: "code")
-        required String code,
+        String? code,
         @JsonKey(name: "id")
-        required int id,
+        String? id,
         @JsonKey(name: "mallId")
-        required int mallId,
+        String? mallId,
         @JsonKey(name: "name")
-        required String name,
+        String? name,
     }) = _Agent;
 
     factory Agent.fromJson(Map<String, dynamic> json) => _$AgentFromJson(json);

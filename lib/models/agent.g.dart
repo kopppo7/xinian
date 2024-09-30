@@ -7,12 +7,12 @@ part of 'agent.dart';
 // **************************************************************************
 
 _$AgentImpl _$$AgentImplFromJson(Map<String, dynamic> json) => _$AgentImpl(
-      account: json['account'] as String,
-      agentNumber: json['agentNumber'] as String,
-      code: json['code'] as String,
-      id: (json['id'] as num).toInt(),
-      mallId: (json['mallId'] as num).toInt(),
-      name: json['name'] as String,
+      account: json['account'] as String?,
+      agentNumber: json['agentNumber'] as String?,
+      code: json['code'] as String?,
+      id: json['id'] as String?,
+      mallId: json['mallId'] as String?,
+      name: json['name'] as String?,
     );
 
 Map<String, dynamic> _$$AgentImplToJson(_$AgentImpl instance) =>

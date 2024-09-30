@@ -21,17 +21,17 @@ Agent _$AgentFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$Agent {
   @JsonKey(name: "account")
-  String get account => throw _privateConstructorUsedError;
+  String? get account => throw _privateConstructorUsedError;
   @JsonKey(name: "agentNumber")
-  String get agentNumber => throw _privateConstructorUsedError;
+  String? get agentNumber => throw _privateConstructorUsedError;
   @JsonKey(name: "code")
-  String get code => throw _privateConstructorUsedError;
+  String? get code => throw _privateConstructorUsedError;
   @JsonKey(name: "id")
-  int get id => throw _privateConstructorUsedError;
+  String? get id => throw _privateConstructorUsedError;
   @JsonKey(name: "mallId")
-  int get mallId => throw _privateConstructorUsedError;
+  String? get mallId => throw _privateConstructorUsedError;
   @JsonKey(name: "name")
-  String get name => throw _privateConstructorUsedError;
+  String? get name => throw _privateConstructorUsedError;
 
   /// Serializes this Agent to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -48,12 +48,12 @@ abstract class $AgentCopyWith<$Res> {
       _$AgentCopyWithImpl<$Res, Agent>;
   @useResult
   $Res call(
-      {@JsonKey(name: "account") String account,
-      @JsonKey(name: "agentNumber") String agentNumber,
-      @JsonKey(name: "code") String code,
-      @JsonKey(name: "id") int id,
-      @JsonKey(name: "mallId") int mallId,
-      @JsonKey(name: "name") String name});
+      {@JsonKey(name: "account") String? account,
+      @JsonKey(name: "agentNumber") String? agentNumber,
+      @JsonKey(name: "code") String? code,
+      @JsonKey(name: "id") String? id,
+      @JsonKey(name: "mallId") String? mallId,
+      @JsonKey(name: "name") String? name});
 }
 
 /// @nodoc
@@ -71,38 +71,38 @@ class _$AgentCopyWithImpl<$Res, $Val extends Agent>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? account = null,
-    Object? agentNumber = null,
-    Object? code = null,
-    Object? id = null,
-    Object? mallId = null,
-    Object? name = null,
+    Object? account = freezed,
+    Object? agentNumber = freezed,
+    Object? code = freezed,
+    Object? id = freezed,
+    Object? mallId = freezed,
+    Object? name = freezed,
   }) {
     return _then(_value.copyWith(
-      account: null == account
+      account: freezed == account
           ? _value.account
           : account // ignore: cast_nullable_to_non_nullable
-              as String,
-      agentNumber: null == agentNumber
+              as String?,
+      agentNumber: freezed == agentNumber
           ? _value.agentNumber
           : agentNumber // ignore: cast_nullable_to_non_nullable
-              as String,
-      code: null == code
+              as String?,
+      code: freezed == code
           ? _value.code
           : code // ignore: cast_nullable_to_non_nullable
-              as String,
-      id: null == id
+              as String?,
+      id: freezed == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
-              as int,
-      mallId: null == mallId
+              as String?,
+      mallId: freezed == mallId
           ? _value.mallId
           : mallId // ignore: cast_nullable_to_non_nullable
-              as int,
-      name: null == name
+              as String?,
+      name: freezed == name
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
     ) as $Val);
   }
 }
@@ -115,12 +115,12 @@ abstract class _$$AgentImplCopyWith<$Res> implements $AgentCopyWith<$Res> {
   @override
   @useResult
   $Res call(
-      {@JsonKey(name: "account") String account,
-      @JsonKey(name: "agentNumber") String agentNumber,
-      @JsonKey(name: "code") String code,
-      @JsonKey(name: "id") int id,
-      @JsonKey(name: "mallId") int mallId,
-      @JsonKey(name: "name") String name});
+      {@JsonKey(name: "account") String? account,
+      @JsonKey(name: "agentNumber") String? agentNumber,
+      @JsonKey(name: "code") String? code,
+      @JsonKey(name: "id") String? id,
+      @JsonKey(name: "mallId") String? mallId,
+      @JsonKey(name: "name") String? name});
 }
 
 /// @nodoc
@@ -136,38 +136,38 @@ class __$$AgentImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? account = null,
-    Object? agentNumber = null,
-    Object? code = null,
-    Object? id = null,
-    Object? mallId = null,
-    Object? name = null,
+    Object? account = freezed,
+    Object? agentNumber = freezed,
+    Object? code = freezed,
+    Object? id = freezed,
+    Object? mallId = freezed,
+    Object? name = freezed,
   }) {
     return _then(_$AgentImpl(
-      account: null == account
+      account: freezed == account
           ? _value.account
           : account // ignore: cast_nullable_to_non_nullable
-              as String,
-      agentNumber: null == agentNumber
+              as String?,
+      agentNumber: freezed == agentNumber
           ? _value.agentNumber
           : agentNumber // ignore: cast_nullable_to_non_nullable
-              as String,
-      code: null == code
+              as String?,
+      code: freezed == code
           ? _value.code
           : code // ignore: cast_nullable_to_non_nullable
-              as String,
-      id: null == id
+              as String?,
+      id: freezed == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
-              as int,
-      mallId: null == mallId
+              as String?,
+      mallId: freezed == mallId
           ? _value.mallId
           : mallId // ignore: cast_nullable_to_non_nullable
-              as int,
-      name: null == name
+              as String?,
+      name: freezed == name
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
     ));
   }
 }
@@ -176,34 +176,34 @@ class __$$AgentImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$AgentImpl implements _Agent {
   const _$AgentImpl(
-      {@JsonKey(name: "account") required this.account,
-      @JsonKey(name: "agentNumber") required this.agentNumber,
-      @JsonKey(name: "code") required this.code,
-      @JsonKey(name: "id") required this.id,
-      @JsonKey(name: "mallId") required this.mallId,
-      @JsonKey(name: "name") required this.name});
+      {@JsonKey(name: "account") this.account,
+      @JsonKey(name: "agentNumber") this.agentNumber,
+      @JsonKey(name: "code") this.code,
+      @JsonKey(name: "id") this.id,
+      @JsonKey(name: "mallId") this.mallId,
+      @JsonKey(name: "name") this.name});
 
   factory _$AgentImpl.fromJson(Map<String, dynamic> json) =>
       _$$AgentImplFromJson(json);
 
   @override
   @JsonKey(name: "account")
-  final String account;
+  final String? account;
   @override
   @JsonKey(name: "agentNumber")
-  final String agentNumber;
+  final String? agentNumber;
   @override
   @JsonKey(name: "code")
-  final String code;
+  final String? code;
   @override
   @JsonKey(name: "id")
-  final int id;
+  final String? id;
   @override
   @JsonKey(name: "mallId")
-  final int mallId;
+  final String? mallId;
   @override
   @JsonKey(name: "name")
-  final String name;
+  final String? name;
 
   @override
   String toString() {
@@ -247,33 +247,33 @@ class _$AgentImpl implements _Agent {
 
 abstract class _Agent implements Agent {
   const factory _Agent(
-      {@JsonKey(name: "account") required final String account,
-      @JsonKey(name: "agentNumber") required final String agentNumber,
-      @JsonKey(name: "code") required final String code,
-      @JsonKey(name: "id") required final int id,
-      @JsonKey(name: "mallId") required final int mallId,
-      @JsonKey(name: "name") required final String name}) = _$AgentImpl;
+      {@JsonKey(name: "account") final String? account,
+      @JsonKey(name: "agentNumber") final String? agentNumber,
+      @JsonKey(name: "code") final String? code,
+      @JsonKey(name: "id") final String? id,
+      @JsonKey(name: "mallId") final String? mallId,
+      @JsonKey(name: "name") final String? name}) = _$AgentImpl;
 
   factory _Agent.fromJson(Map<String, dynamic> json) = _$AgentImpl.fromJson;
 
   @override
   @JsonKey(name: "account")
-  String get account;
+  String? get account;
   @override
   @JsonKey(name: "agentNumber")
-  String get agentNumber;
+  String? get agentNumber;
   @override
   @JsonKey(name: "code")
-  String get code;
+  String? get code;
   @override
   @JsonKey(name: "id")
-  int get id;
+  String? get id;
   @override
   @JsonKey(name: "mallId")
-  int get mallId;
+  String? get mallId;
   @override
   @JsonKey(name: "name")
-  String get name;
+  String? get name;
 
   /// Create a copy of Agent
   /// with the given fields replaced by the non-null parameter values.
