@@ -28,12 +28,12 @@ class MineView extends GetView<MineController> {
                   ),
                   margin: EdgeInsets.only(right: 20.w),
                 ),
-                Column(
+                Obx(() => Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
                       children: [
-                        Text('禧念', style: TextStyle(fontSize: 19.sp, fontWeight: FontWeight.bold, color: Colors.white)),
+                        Text(controller.detail.value.name ?? "", style: TextStyle(fontSize: 19.sp, fontWeight: FontWeight.bold, color: Colors.white)),
                         SizedBox(width: 11.w),
                         Text(
                           '代理工号',
@@ -45,14 +45,14 @@ class MineView extends GetView<MineController> {
                       ],
                     ),
                     Text(
-                      '商城ID: 232233',
+                      '商城ID: ${controller.detail.value.mallId ?? ""}',
                       style: TextStyle(
                         fontSize: 16.sp,
                         color: const Color(0xFF0A847E),
                       ),
                     ),
                   ],
-                ),
+                )),
                 const Spacer(),
                 Text(
                   '>',
