@@ -31,7 +31,7 @@ class _DBtnState extends State<DBtn> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: widget.width ?? 353.w, 
+      width: widget.width ?? 353.w,
       height: widget.height ?? 81.h,
       decoration: const BoxDecoration(
         image: DecorationImage(
@@ -44,15 +44,14 @@ class _DBtnState extends State<DBtn> {
   }
 
   Widget oneBtn() {
-    return GestureDetector(
-      onTap: widget.onFristTap,
-      child: Center(
-        child: Text(
-          widget.fristText,
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 15.sp,
-          ),
+    return TextButton(
+      onPressed: widget.onFristTap,
+      child: Text(
+        textAlign: TextAlign.center,
+        widget.fristText,
+        style: TextStyle(
+          color: Colors.white,
+          fontSize: widget.fontSize ?? 15.sp,
         ),
       ),
     );
@@ -65,30 +64,28 @@ class _DBtnState extends State<DBtn> {
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           Expanded(
-            child: GestureDetector(
-              onTap: widget.onFristTap,
-              child: Center(
-                child: Text(
-                  widget.fristText,
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: widget.fontSize ?? 15.sp
-                  ),
+            child: TextButton(
+              onPressed: widget.onFristTap,
+              child: Text(
+                textAlign: TextAlign.center,
+                widget.fristText,
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: widget.fontSize ?? 15.sp,
                 ),
               ),
             ),
           ),
           Image.asset('asset/images/btn_separator_bg.png'),
           Expanded(
-            child: GestureDetector(
-              onTap: widget.onSecondTap,
-              child: Center(
-                child: Text(
-                  widget.secondText ?? '',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: widget.fontSize ?? 15.sp
-                  ),
+            child: TextButton(
+              onPressed: widget.onSecondTap,
+              child: Text(
+                textAlign: TextAlign.center,
+                widget.secondText ?? '',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: widget.fontSize ?? 15.sp,
                 ),
               ),
             ),
