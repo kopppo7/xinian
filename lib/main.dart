@@ -1,7 +1,6 @@
 import 'package:designer/common/app_const.dart';
 import 'package:designer/routes/app_pages.dart';
 import 'package:designer/util/http_util.dart';
-import 'package:event_bus/event_bus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -10,7 +9,6 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:logger/logger.dart';
 
-EventBus eventBus = EventBus();
 class RefreshDashboardEvent {}
 
 Future<void> main() async {

@@ -18,8 +18,7 @@ class DashboardView extends GetView<DashboardController> {
 
     // 监听滚动事件
     scrollController.addListener(() {
-      if (scrollController.position.pixels ==
-          scrollController.position.maxScrollExtent) {
+      if (scrollController.position.pixels == scrollController.position.maxScrollExtent) {
         // 当滑动到最底部时加载更多数据
         controller.getList(controller.current);
       }
@@ -42,9 +41,7 @@ class DashboardView extends GetView<DashboardController> {
                       imgUrl: 'asset/images/wuxingyuce.png',
                       subTitle: '查五行测运势',
                       iconUrl: 'asset/images/magic_circle_icon.png',
-                      onTap: () {
-                        Get.toNamed('/soothsaying');
-                      },
+                      onTap: controller.goSoothsaying,
                     ),
                     SizedBox(width: 15.w), // 两个盒子之间的间距
                     // 第二个盒子
@@ -105,19 +102,13 @@ class DashboardView extends GetView<DashboardController> {
 
                           return Container(
                             width: 332.w,
-                            margin: index == 0
-                                ? EdgeInsets.only(top: 0.h)
-                                : EdgeInsets.only(top: 15.h),
+                            margin: index == 0 ? EdgeInsets.only(top: 0.h) : EdgeInsets.only(top: 15.h),
                             decoration: BoxDecoration(
                               color: ColorUtil.fromHex('#FFF5DD'),
                               borderRadius: BorderRadius.circular(20.r),
                             ),
                             child: Padding(
-                              padding: EdgeInsets.only(
-                                  top: 22.h,
-                                  left: 16.w,
-                                  right: 16.w,
-                                  bottom: 8.h),
+                              padding: EdgeInsets.only(top: 22.h, left: 16.w, right: 16.w, bottom: 8.h),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -157,11 +148,9 @@ class DashboardView extends GetView<DashboardController> {
                                       fontSize: 12.sp,
                                       isSingle: false,
                                       fristText: '运势结果',
-                                      onFristTap: () => controller
-                                          .goImproveLuckdetail(soothsaying),
+                                      onFristTap: () => controller.goImproveLuckdetail(soothsaying),
                                       secondText: '五行结果',
-                                      onSecondTap: () => controller
-                                          .goSoothsayingdetail(soothsaying),
+                                      onSecondTap: () => controller.goSoothsayingdetail(soothsaying),
                                     ),
                                   ),
                                 ],

@@ -13,14 +13,6 @@ class DashboardController extends GetxController {
   StreamSubscription<RefreshDashboardEvent>? _dataChangeSubscription;
 
   @override
-  void onInit() {
-    super.onInit();
-    _dataChangeSubscription = eventBus.on<RefreshDashboardEvent>().listen((event) {
-      refreshList();
-    });
-  }
-
-  @override
   void onClose() {
     _dataChangeSubscription?.cancel();
     _dataChangeSubscription = null;
@@ -37,19 +29,15 @@ class DashboardController extends GetxController {
     if (!hasMore.value) return;
 
     HttpUtil httpUtil = HttpUtil.getInstance();
-    PageParam pageParam = name != ""
-        ? PageParam.normal(current: current, data: {"name": name})
-        : PageParam.normal(current: current);
-    var response =
-        await httpUtil.post('/customerSoothsaying/listPage', data: pageParam);
+    PageParam pageParam = name != "" ? PageParam.normal(current: current, data: {"name": name}) : PageParam.normal(current: current);
+    var response = await httpUtil.post('/customerSoothsaying/listPage', data: pageParam);
     if (response != null) {
       Page page = Page.fromJson(response);
 
       if (page.records!.isEmpty) {
         hasMore.value = false; // 没有更多数据
       } else {
-        soothsayings.addAll(
-            page.records!.map((item) => Soothsaying.fromJson(item)).toList());
+        soothsayings.addAll(page.records!.map((item) => Soothsaying.fromJson(item)).toList());
 
         // 检查数据长度决定是否还有更多数据
         if (page.records!.length < page.size) {
@@ -77,12 +65,16 @@ class DashboardController extends GetxController {
     hasMore.value = true;
   }
 
+  goSoothsaying() async {
+    await Get.toNamed('/soothsaying');
+    refreshList();
+  }
+
   goImproveLuckdetail(Soothsaying soothsaying) {
     Get.toNamed("/improveLuck", arguments: soothsaying);
   }
 
   goSoothsayingdetail(Soothsaying soothsaying) {
-    Get.toNamed('/soothsaying/detail',
-        arguments: {"soothsaying_id": soothsaying.id});
+    Get.toNamed('/soothsaying/detail', arguments: {"soothsaying_id": soothsaying.id});
   }
 }

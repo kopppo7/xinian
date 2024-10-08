@@ -2,8 +2,6 @@ import 'package:designer/util/http_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
-import 'package:designer/main.dart';
-
 
 class SoothsayingController extends GetxController {
   final formKey = GlobalKey<FormState>();
@@ -14,7 +12,6 @@ class SoothsayingController extends GetxController {
   var birthday = "".obs;
   final DateTime currentDate = DateTime.now();
 
-
   List<String> genderList = ['男', '女'];
 
   Future add(data) async {
@@ -23,7 +20,6 @@ class SoothsayingController extends GetxController {
       data: data,
     );
     if (response != null) {
-      eventBus.fire(RefreshDashboardEvent());
       Get.toNamed("/soothsaying/detail", arguments: {"soothsaying_id": int.parse(response['id'])});
     }
   }
