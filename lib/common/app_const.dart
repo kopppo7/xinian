@@ -13,4 +13,5 @@ abstract class AppConst {
   static const dashboard = '/dashboard';
   static const mine = '/mine';
   static const token = 'token';
+  static const agent = 'agent';
 }

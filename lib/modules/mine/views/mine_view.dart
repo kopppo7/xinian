@@ -1,4 +1,5 @@
 import 'package:designer/modules/mine/controllers/mine_controller.dart';
+import 'package:designer/util/update_util.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:designer/util/color_util.dart';
@@ -29,30 +30,31 @@ class MineView extends GetView<MineController> {
                   margin: EdgeInsets.only(right: 20.w),
                 ),
                 Obx(() => Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(controller.detail.value.name ?? "", style: TextStyle(fontSize: 19.sp, fontWeight: FontWeight.bold, color: Colors.white)),
-                        SizedBox(width: 11.w),
+                        Row(
+                          children: [
+                            Text(controller.detail.value.name ?? "",
+                                style: TextStyle(fontSize: 19.sp, fontWeight: FontWeight.bold, color: Colors.white)),
+                            SizedBox(width: 11.w),
+                            Text(
+                              '代理工号',
+                              style: TextStyle(
+                                fontSize: 14.sp,
+                                color: const Color(0xFFF1E8D1),
+                              ),
+                            ),
+                          ],
+                        ),
                         Text(
-                          '代理工号',
+                          '商城ID: ${controller.detail.value.mallId ?? ""}',
                           style: TextStyle(
-                            fontSize: 14.sp,
-                            color: const Color(0xFFF1E8D1),
+                            fontSize: 16.sp,
+                            color: const Color(0xFF0A847E),
                           ),
                         ),
                       ],
-                    ),
-                    Text(
-                      '商城ID: ${controller.detail.value.mallId ?? ""}',
-                      style: TextStyle(
-                        fontSize: 16.sp,
-                        color: const Color(0xFF0A847E),
-                      ),
-                    ),
-                  ],
-                )),
+                    )),
                 const Spacer(),
                 Text(
                   '>',
@@ -70,8 +72,7 @@ class MineView extends GetView<MineController> {
               '修改密码',
               controller.toUpdatePassword,
             ),
-            row('检查更新', () {}),
-            // row('检查更新', UpdateUtil.getInstance().checkUpdate), // 功能未完善，先注释
+            row('检查更新', UpdateUtil.getInstance().checkUpdate),
             row('退出登录', controller.logout),
           ],
         ),

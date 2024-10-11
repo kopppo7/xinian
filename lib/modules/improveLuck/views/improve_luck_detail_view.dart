@@ -33,45 +33,37 @@ class ImproveLuckDetailView extends GetView<ImproveLuckDetailController> {
           SizedBox(height: 42.h),
           const AnalyzeTitle(title: "基本命盘"),
           basicView(),
-          Obx(() => Info(
+          Obx(
+            () => Info(
               title: "运势分析",
               isShare: true,
               content: controller.detail.value.yunshifenxi ?? "",
-              clickIsShare: () {
-                Navigator.of(context).push(
-                  TDSlidePopupRoute(
-                    modalBarrierColor: TDTheme.of(context).fontGyColor2,
+              clickIsShare: () async {
+                await controller.getQrcode();
+                Navigator.of(Get.context!).push(TDSlidePopupRoute(
+                    modalBarrierColor: TDTheme.of(Get.context!).fontGyColor2,
                     slideTransitionFrom: SlideTransitionFrom.center,
-                    builder: (context) => _buildQRCodePopup(context),
-                  ),
-                );
-              }))
+                    builder: (context) => _buildQRCodePopup()));
+              },
+            ),
+          ),
         ],
       ),
     );
   }
 }
 
-Widget _buildQRCodePopup(BuildContext context) {
+Widget _buildQRCodePopup() {
   final controller = Get.find<ImproveLuckDetailController>();
   return Container(
     padding: const EdgeInsets.all(10),
-    decoration: BoxDecoration(
-        color: Colors.white, borderRadius: BorderRadius.circular(10)),
+    decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
     child: Image.network(
-      controller.qrcodeImgUrl,
+      controller.qrcodeImgUrl.value,
       width: 200,
       height: 200,
       fit: BoxFit.cover,
-      loadingBuilder: (BuildContext context, Widget child,
-          ImageChunkEvent? loadingProgress) {
-        if (loadingProgress == null) {
-          return child;
-        }
-        return const Center(child: CircularProgressIndicator());
-      },
-      errorBuilder:
-          (BuildContext context, Object error, StackTrace? stackTrace) {
+      errorBuilder: (BuildContext context, Object error, StackTrace? stackTrace) {
         return const Center(child: Icon(Icons.error));
       },
     ),
@@ -97,81 +89,64 @@ basicView() {
               children: [
                 Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text("姓名：", style: customTextLeft),
-                      Text(controller.detail.value.name ?? "",
-                          style: customTextRight)
-                    ]),
+                    children: [Text("姓名：", style: customTextLeft), Text(controller.detail.value.name ?? "", style: customTextRight)]),
                 Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text("性别：", style: customTextLeft),
-                      Text(controller.detail.value.gender == '0' ? "女" : "男",
-                          style: customTextRight)
-                    ]),
+                    children: [Text("性别：", style: customTextLeft), Text(controller.detail.value.gender == '0' ? "女" : "男", style: customTextRight)]),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text("出生时间：", style: customTextLeft),
-                    Text(controller.detail.value.birthday ?? "",
-                        style: customTextRight),
+                    Text(controller.detail.value.birthday ?? "", style: customTextRight),
                   ],
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text("八字：", style: customTextLeft),
-                    Text(controller.detail.value.bazi ?? "",
-                        style: customTextRight),
+                    Text(controller.detail.value.bazi ?? "", style: customTextRight),
                   ],
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text("自身五行：", style: customTextLeft),
-                    Text(controller.detail.value.zishenwuxing ?? "",
-                        style: customTextRight),
+                    Text(controller.detail.value.zishenwuxing ?? "", style: customTextRight),
                   ],
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text("五行强弱：", style: customTextLeft),
-                    Text(controller.detail.value.wuxingqianruo ?? "",
-                        style: customTextRight),
+                    Text(controller.detail.value.wuxingqianruo ?? "", style: customTextRight),
                   ],
                 ),
-                Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text("平衡方式：", style: customTextLeft),
-                      Text(
-                        controller.detail.value.pinghengfangshi ?? "",
-                        style: customTextRight,
-                      ),
-                    ]),
+                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                  Text("平衡方式：", style: customTextLeft),
+                  Text(
+                    controller.detail.value.pinghengfangshi ?? "",
+                    style: customTextRight,
+                  ),
+                ]),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text("使用元素：", style: customTextLeft),
-                    Text(controller.detail.value.shiyongyuansu ?? "",
-                        style: customTextRight),
+                    Text(controller.detail.value.shiyongyuansu ?? "", style: customTextRight),
                   ],
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text("对应颜色：", style: customTextLeft),
-                    Text(controller.detail.value.duiyingyanse ?? "",
-                        style: customTextRight),
+                    Text(controller.detail.value.duiyingyanse ?? "", style: customTextRight),
                   ],
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text("对应晶石：", style: customTextLeft),
-                    Text(controller.detail.value.duiyingjingshi ?? "",
-                        style: customTextRight),
+                    Text(controller.detail.value.duiyingjingshi ?? "", style: customTextRight),
                   ],
                 ),
               ],

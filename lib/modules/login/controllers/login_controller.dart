@@ -1,5 +1,6 @@
 import 'package:designer/common/app_const.dart';
 import 'package:designer/dtos/login_result.dart';
+import 'package:designer/models/agent.dart';
 import 'package:designer/util/http_util.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -25,7 +26,17 @@ class LoginController extends GetxController {
       httpUtil.setAuthToken('Bearer ${loginResult.accessToken}');
       final box = GetStorage();
       box.write(AppConst.token, loginResult.accessToken);
+      getUserInfo();
       Get.toNamed('/');
+    }
+  }
+
+  Future getUserInfo() async {
+    var response = await HttpUtil.getInstance().post('/customer-user/getUserInfo');
+    if (response != null) {
+      var agent = Agent.fromJson(response);
+      final box = GetStorage();
+      box.write(AppConst.agent, agent);
     }
   }
 }

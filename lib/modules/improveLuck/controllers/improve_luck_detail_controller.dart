@@ -1,16 +1,17 @@
+import 'package:designer/common/app_const.dart';
+import 'package:designer/models/agent.dart';
 import 'package:designer/models/improve_luck.dart';
 import 'package:designer/util/http_util.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 
 class ImproveLuckDetailController extends GetxController {
   final detail = const ImproveLuck().obs;
-  final String qrcodeImgUrl =
-      "http://img.xinian727.cn/picture/591ade6c369c42f299a608292dd2200f-temp1ec44175-fb87-4867-8bc5-8d0bb6ecf922.png";
+  final qrcodeImgUrl = "".obs;
 
   @override
   void onReady() {
     super.onReady();
-
     getDetail(Get.arguments);
   }
 
@@ -22,7 +23,22 @@ class ImproveLuckDetailController extends GetxController {
     if (response != null) {
       detail.value = ImproveLuck.fromJson(response);
     }
-    update();
   }
 
+  Future getQrcode() async {
+    final box = GetStorage();
+    var agent = box.read<Agent>(AppConst.agent);
+    if (agent != null) {
+      var response = await HttpUtil.getInstance().request(
+        'https://testapi.xinian727.cn/api/market/mall-activities/generateWXQRCode',
+        queryParameters: {
+          "memberId": agent.mallId,
+          "flag": Get.arguments["soothsaying_id"],
+        },
+      );
+      if (response != null) {
+        qrcodeImgUrl.value = response['data'];
+      }
+    }
+  }
 }

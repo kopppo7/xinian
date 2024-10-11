@@ -142,7 +142,7 @@ class HttpUtil {
   }
 
   void _handleExceptions(DioException e) {
-    if(e.message == "Bad credentials") {
+    if (e.message == "Bad credentials") {
       EasyLoading.showToast("账号或密码错误"); // 先写死，后期再改
     } else {
       EasyLoading.showToast(e.message!);
@@ -153,7 +153,8 @@ class HttpUtil {
 class VerificationResultInterceptor extends Interceptor {
   @override
   void onResponse(Response response, ResponseInterceptorHandler handler) {
-    if (response.statusCode == 200 && response.requestOptions.path.contains('/oauth/token')) {
+    if (response.statusCode == 200 &&
+        (response.requestOptions.path.contains('/oauth/token') || response.requestOptions.path.contains('testapi.xinian727.cn'))) {
       super.onResponse(response, handler);
     } else {
       ResponseWrapper responseWrapper = ResponseWrapper.fromJson(response.data);
@@ -243,11 +244,10 @@ class LogInterceptor extends Interceptor {
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     StringBuffer buffer = StringBuffer();
-    buffer.writeln("请求url：${options.baseUrl}${options.path}");
     buffer.writeln("请求url：${options.path}");
-    buffer.writeln("请求QueryParameters：${options.queryParameters}");
     buffer.writeln("请求头：${options.headers}");
     buffer.writeln("请求方法：${options.method}");
+    buffer.writeln("请求QueryParameters：${options.queryParameters}");
     buffer.write("请求参数：${options.data}");
     logger.d(buffer.toString());
     super.onRequest(options, handler);
