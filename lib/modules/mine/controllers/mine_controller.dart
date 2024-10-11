@@ -16,9 +16,9 @@ class MineController extends GetxController {
 
   Future getDetail() async {
     final box = GetStorage();
-    var agent = box.read<Agent>(AppConst.agent);
+    var agent = box.read(AppConst.agent);
     if (agent != null) {
-      detail.value = agent;
+      detail.value = Agent.fromJson(agent);
     } else {
       var response = await HttpUtil.getInstance().post('/customer-user/getUserInfo');
       if (response != null) {
