@@ -16,7 +16,7 @@ class HttpUtil {
       baseUrl: Env.envConfig.baseUrl,
       // contentType: ,
       // responseType: ,
-      headers: {'Content-Type': 'application/json'},
+      headers: {'Content-Type': 'application/json', 'Accept-Language': 'zh-CN,zh;'},
       connectTimeout: const Duration(milliseconds: AppConst.connectTimeout),
       receiveTimeout: const Duration(milliseconds: AppConst.receiveTimeout),
       sendTimeout: const Duration(milliseconds: AppConst.sendTimeout),
