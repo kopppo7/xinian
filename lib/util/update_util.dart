@@ -35,7 +35,7 @@ class UpdateUtil {
   }
 
   Future checkUpdate() async {
-    var response = await HttpUtil.getInstance().get('/app/checkUpdate', params: {'type': 0});
+    var response = await HttpUtil.getInstance().post('/app-version/checkUpdate', queryParameters: {'type': 0});
     if (response != null) {
       UpdateVersion updateVersion = UpdateVersion.fromJson(response);
       PackageInfo packageInfo = await PackageInfo.fromPlatform();

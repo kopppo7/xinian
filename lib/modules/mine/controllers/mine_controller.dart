@@ -18,7 +18,11 @@ class MineController extends GetxController {
     final box = GetStorage();
     var agent = box.read(AppConst.agent);
     if (agent != null) {
-      detail.value = Agent.fromJson(agent);
+      if (agent is Agent) {
+        detail.value = agent;
+      } else if (agent is Map<String, dynamic>) {
+        detail.value = Agent.fromJson(agent);
+      }
     } else {
       var response = await HttpUtil.getInstance().post('/customer-user/getUserInfo');
       if (response != null) {
