@@ -10,8 +10,13 @@ abstract class AppConst {
 
   static const placeholder = '请输入...';
 
-  static const dashboard = '/dashboard';
+  // 路由
+  static const fiveElements = '/fiveElements';
+  static const ninePalaces = '/ninePalaces';
+  static const overallPlan = '/overallPlan';
   static const mine = '/mine';
+
+  // 缓存key
   static const token = 'token';
   static const agent = 'agent';
 }

@@ -14,7 +14,7 @@ class HomeView extends GetView<HomeController> {
     return GetRouterOutlet.builder(builder: (context, delegate, currentRoute) {
       return Scaffold(
         body: GetRouterOutlet(
-          initialRoute: Routes.home + AppConst.dashboard,
+          initialRoute: Routes.home + AppConst.fiveElements,
         ),
         bottomNavigationBar: navigationBar(delegate, currentRoute),
       );
@@ -23,17 +23,29 @@ class HomeView extends GetView<HomeController> {
 
   Widget navigationBar(GetDelegate delegate, GetNavConfig? currentRoute) {
     const routes = [
-      Routes.home + AppConst.dashboard,
+      Routes.home + AppConst.fiveElements,
+      Routes.home + AppConst.overallPlan,
+      Routes.home + AppConst.ninePalaces,
       Routes.home + AppConst.mine,
     ];
     int currentIndex = 0;
     if (routes.contains(currentRoute?.locationString)) {
       currentIndex = routes.indexOf(currentRoute!.locationString);
     }
-    Image homeIcon = Image.asset(
-      'asset/images/home_icon.png',
-      width: 21.w,
-      height: 21.h,
+    Image fiveElementsIcon = Image.asset(
+      'asset/images/five_elements_icon.png',
+      width: 24.w,
+      height: 24.h,
+    );
+    Image ninePalacesIcon = Image.asset(
+      'asset/images/nine_palaces_icon.png',
+      width: 24.w,
+      height: 24.h,
+    );
+    Image overallPlanIcon = Image.asset(
+      'asset/images/overall_plan_icon.png',
+      width: 24.w,
+      height: 24.h,
     );
     Image mineIcon = Image.asset(
       'asset/images/mine_icon.png',
@@ -52,6 +64,7 @@ class HomeView extends GetView<HomeController> {
         SizedBox(
           height: 70.h,
           child: BottomNavigationBar(
+            type: BottomNavigationBarType.fixed,
             currentIndex: currentIndex,
             backgroundColor: Colors.transparent,
             selectedIconTheme: IconThemeData(
@@ -67,7 +80,9 @@ class HomeView extends GetView<HomeController> {
             selectedFontSize: 12.sp,
             unselectedFontSize: 12.sp,
             items: [
-              BottomNavigationBarItem(icon: homeIcon, label: '首页'),
+              BottomNavigationBarItem(icon: fiveElementsIcon, label: '五行测算'),
+              BottomNavigationBarItem(icon: overallPlanIcon, label: '运程全案'),
+              BottomNavigationBarItem(icon: ninePalacesIcon, label: '居家九宫'),
               BottomNavigationBarItem(icon: mineIcon, label: '我的'),
             ],
             onTap: (value) {

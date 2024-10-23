@@ -8,12 +8,7 @@ class TopBox extends StatelessWidget {
   final String iconUrl;
   final VoidCallback onTap;
 
-  const TopBox(
-      {super.key,
-      required this.imgUrl,
-      required this.subTitle,
-      required this.iconUrl,
-      required this.onTap});
+  const TopBox({super.key, required this.imgUrl, required this.subTitle, required this.iconUrl, required this.onTap});
 
   @override
   Widget build(BuildContext context) {

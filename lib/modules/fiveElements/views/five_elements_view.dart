@@ -1,15 +1,15 @@
 import 'package:designer/components/d_btn.dart';
 import 'package:designer/components/d_input.dart';
 import 'package:designer/components/separator.dart';
-import 'package:designer/modules/dashboard/controllers/dashboard_controller.dart';
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:designer/modules/fiveElements/components/top_box.dart';
+import 'package:designer/modules/fiveElements/controllers/five_elements_controller.dart';
 import 'package:designer/util/color_util.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../components/top_box.dart';
+import 'package:get/get.dart';
 
-class DashboardView extends GetView<DashboardController> {
-  const DashboardView({super.key});
+class FiveElementsView extends GetView<FiveElementsController> {
+  const FiveElementsView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -71,7 +71,7 @@ class DashboardView extends GetView<DashboardController> {
             Separator.sizedBox18,
             // 上滑刷新，加载更多
             Expanded(
-              child: GetBuilder<DashboardController>(
+              child: GetBuilder<FiveElementsController>(
                 id: 'listView', // 绑定id为listView的GetBuilder
                 builder: (controller) {
                   return RefreshIndicator(
