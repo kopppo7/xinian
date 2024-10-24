@@ -46,7 +46,8 @@ dependencies:
     path: lib/plugins/flutter_xupdate
   package_info_plus: ^8.0.2
   universal_platform: ^1.1.0
-  extended_image: ^9.0.4
+  image_picker: ^1.1.2
+  image_cropper: ^8.0.2
 
 dev_dependencies:
   flutter_test:

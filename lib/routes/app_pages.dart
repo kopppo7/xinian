@@ -59,11 +59,6 @@ class AppPages {
           ],
         ),
         GetPage(
-          name: _Paths.updatePassword,
-          page: () => const ImgBg(child: UpdatePasswordView()),
-          bindings: [UpdatePasswordBinding()],
-        ),
-        GetPage(
           name: _Paths.soothsaying,
           page: () => const ImgBg(child: SoothsayingView()),
           bindings: [SoothsayingBinding()],
@@ -91,6 +86,16 @@ class AppPages {
               bindings: [ImproveLuckDetailBinding()],
             ),
           ],
+        ),
+        GetPage(
+          name: _Paths.houseTypeTest,
+          page: () => const ImgBg(child: HouseTypeTestView()),
+          bindings: [HouseTypeTestBinding()],
+        ),
+        GetPage(
+          name: _Paths.updatePassword,
+          page: () => const ImgBg(child: UpdatePasswordView()),
+          bindings: [UpdatePasswordBinding()],
         ),
       ],
     ),

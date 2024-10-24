@@ -10,6 +10,7 @@ abstract class Routes {
   static const soothsayingDetail = _Paths.soothsaying + _Paths.detail;
   static const improveLuck = _Paths.improveLuck;
   static const improveLuckDetail = _Paths.improveLuck + _Paths.detail;
+  static const houseTypeTest = _Paths.houseTypeTest;
   static const customerSelection = _Paths.improveLuck + _Paths.customerSelection;
 
   Routes._();
@@ -25,6 +26,7 @@ abstract class _Paths {
   static const mine = AppConst.mine;
   static const soothsaying = '/soothsaying';
   static const improveLuck = '/improveLuck';
+  static const houseTypeTest = '/houseTypeTest';
   static const customerSelection = '/customerSelection';
   static const updatePassword = '/updatePassword';
   static const detail = '/:id';
