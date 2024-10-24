@@ -14,6 +14,7 @@ abstract class AppConst {
   static const fiveElements = '/fiveElements';
   static const ninePalaces = '/ninePalaces';
   static const overallPlan = '/overallPlan';
+  static const overallPlanInfoFill = '/overallPlanInfoFill';
   static const mine = '/mine';
 
   // 缓存key

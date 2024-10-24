@@ -23,6 +23,7 @@ abstract class _Paths {
   static const fiveElements = AppConst.fiveElements;
   static const ninePalaces = AppConst.ninePalaces;
   static const overallPlan = AppConst.overallPlan;
+  static const overallPlanInfoFill = AppConst.overallPlanInfoFill;
   static const mine = AppConst.mine;
   static const soothsaying = '/soothsaying';
   static const improveLuck = '/improveLuck';

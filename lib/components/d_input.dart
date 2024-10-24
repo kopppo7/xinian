@@ -19,6 +19,7 @@ class DInput extends StatelessWidget {
     this.onSubmit,
     this.controller,
     this.obscureText = false,
+      this.suffixView
   });
   final bool showIcon;
   final double? height;
@@ -33,6 +34,7 @@ class DInput extends StatelessWidget {
   final Function(String)? onSubmit;
   final TextEditingController? controller;
   final bool obscureText;
+  final Widget? suffixView;
 
   @override
   Widget build(BuildContext context) {
@@ -60,6 +62,9 @@ class DInput extends StatelessWidget {
           filled: true,
           fillColor: bgColor ?? ColorUtil.fromHex('#FFF5DD'),
           prefixIcon: prefixIcon,
+          suffixIcon: Padding(
+              padding: const EdgeInsets.only(right: 10.0),
+              child: suffixView),
           hintStyle: TextStyle(
             color: placeholderColor ?? ColorUtil.fromHex('#FF7D8592'),
             fontSize: fontSize ?? 14.sp,

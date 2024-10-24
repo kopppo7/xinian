@@ -93,6 +93,11 @@ class AppPages {
           bindings: [HouseTypeTestBinding()],
         ),
         GetPage(
+          name: _Paths.overallPlanInfoFill,
+          page: () => const ImgBg(child: OverallPlanInfoFillView()),
+          bindings: [OverallPlanInfoFillBinding()],
+        ),
+        GetPage(
           name: _Paths.updatePassword,
           page: () => const ImgBg(child: UpdatePasswordView()),
           bindings: [UpdatePasswordBinding()],

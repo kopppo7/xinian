@@ -76,7 +76,7 @@ class CustomerSelectionView extends GetView<CustomerSelectionController> {
           ),
           DBtn(
             isSingle: true,
-            fristText: "开始测算",
+            fristText: "确认选择",
             onFristTap: () => Get.back<Soothsaying>(
                 result: controller.selectedSoothsaying.value),
           ),
