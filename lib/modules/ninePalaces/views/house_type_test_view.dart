@@ -53,7 +53,7 @@ class HouseTypeTestView extends GetView<HouseTypeTestController> {
         ],
       );
     } else {
-      return Container(
+      return SizedBox(
         height: 331.h,
         width: 331.w,
       );

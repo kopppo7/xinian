@@ -12,8 +12,9 @@ abstract class Routes {
   static const improveLuckDetail = _Paths.improveLuck + _Paths.detail;
   static const houseTypeTest = _Paths.houseTypeTest;
   static const customerSelection = _Paths.improveLuck + _Paths.customerSelection;
-
   static const overallPlanInfoFill = _Paths.overallPlanInfoFill;
+  static const overallPlanDetail = _Paths.overallPlanDetail;
+  static const dayOverallPlanDetail = _Paths.dayOverallPlanDetail;
 
   Routes._();
 }
@@ -25,6 +26,8 @@ abstract class _Paths {
   static const fiveElements = AppConst.fiveElements;
   static const ninePalaces = AppConst.ninePalaces;
   static const overallPlan = AppConst.overallPlan;
+  static const overallPlanDetail = AppConst.overallPlanDetail;
+  static const dayOverallPlanDetail = AppConst.dayOverallPlanDetail;
   static const overallPlanInfoFill = AppConst.overallPlanInfoFill;
   static const mine = AppConst.mine;
   static const soothsaying = '/soothsaying';

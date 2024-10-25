@@ -1,9 +1,9 @@
 import 'package:designer/components/d_btn.dart';
 import 'package:designer/components/d_input.dart';
+import 'package:designer/components/list_view.dart';
 import 'package:designer/components/separator.dart';
 import 'package:designer/modules/fiveElements/components/top_box.dart';
 import 'package:designer/modules/fiveElements/controllers/five_elements_controller.dart';
-import 'package:designer/util/color_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -18,7 +18,8 @@ class FiveElementsView extends GetView<FiveElementsController> {
 
     // 监听滚动事件
     scrollController.addListener(() {
-      if (scrollController.position.pixels == scrollController.position.maxScrollExtent) {
+      if (scrollController.position.pixels ==
+          scrollController.position.maxScrollExtent) {
         // 当滑动到最底部时加载更多数据
         controller.getList(controller.current);
       }
@@ -60,7 +61,7 @@ class FiveElementsView extends GetView<FiveElementsController> {
                     showIcon: true,
                     placeholder: "请输入姓名",
                     onSubmit: (inputValue) {
-                      controller.refreshList(name:inputValue);
+                      controller.refreshList(name: inputValue);
                     },
                   ),
                 ),
@@ -94,64 +95,24 @@ class FiveElementsView extends GetView<FiveElementsController> {
                           );
                         }
 
-                        // 安全地访问索引
                         if (index < controller.soothsayings.length) {
                           var soothsaying = controller.soothsayings[index];
 
-                          return Container(
-                            width: 332.w,
+                          return ListItemView(
+                            soothsaying: soothsaying,
                             margin: index == 0 ? EdgeInsets.only(top: 0.h) : EdgeInsets.only(top: 15.h),
-                            decoration: BoxDecoration(
-                              color: ColorUtil.fromHex('#FFF5DD'),
-                              borderRadius: BorderRadius.circular(20.r),
-                            ),
-                            child: Padding(
-                              padding: EdgeInsets.only(top: 22.h, left: 16.w, right: 16.w, bottom: 8.h),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    '姓名: ${soothsaying.name}',
-                                    style: TextStyle(
-                                      fontSize: 15.sp,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                  Divider(
-                                    color: ColorUtil.fromHex('#FFD8CEB4'),
-                                  ),
-                                  Text(
-                                    '性别: ${soothsaying.gender == '1' ? '男' : '女'}',
-                                    style: TextStyle(
-                                      fontSize: 14.sp,
-                                    ),
-                                  ),
-                                  Text(
-                                    '生辰: ${soothsaying.birthday}',
-                                    style: TextStyle(
-                                      fontSize: 14.sp,
-                                    ),
-                                  ),
-                                  Text(
-                                    '测算时间: ${soothsaying.createTime}',
-                                    style: TextStyle(
-                                      fontSize: 14.sp,
-                                    ),
-                                  ),
-                                  Separator.sizedBox12,
-                                  Center(
-                                    child: DBtn(
-                                      width: 265.w,
-                                      height: 50.h,
-                                      fontSize: 12.sp,
-                                      isSingle: false,
-                                      fristText: '运势结果',
-                                      onFristTap: () => controller.goImproveLuckdetail(soothsaying),
-                                      secondText: '五行结果',
-                                      onSecondTap: () => controller.goSoothsayingdetail(soothsaying),
-                                    ),
-                                  ),
-                                ],
+                            controls: Center(
+                              child: DBtn(
+                                width: 265.w,
+                                height: 50.h,
+                                fontSize: 12.sp,
+                                isSingle: false,
+                                fristText: '运势结果',
+                                onFristTap: () =>
+                                    controller.goImproveLuckdetail(soothsaying),
+                                secondText: '五行结果',
+                                onSecondTap: () =>
+                                    controller.goSoothsayingdetail(soothsaying),
                               ),
                             ),
                           );

@@ -66,5 +66,10 @@ class OverallPlanController extends GetxController {
     Get.toNamed(Routes.overallPlanInfoFill);
   }
 
-  go(Soothsaying soothsaying) {}
+  goOverallPlanDetail(Soothsaying soothsaying) {
+    Get.toNamed(Routes.overallPlanDetail, arguments: soothsaying);
+  }
+  goDayOverallPlanDetail(Soothsaying soothsaying) {
+    Get.toNamed(Routes.dayOverallPlanDetail, arguments: soothsaying);
+  }
 }

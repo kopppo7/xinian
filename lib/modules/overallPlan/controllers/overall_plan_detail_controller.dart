@@ -1,0 +1,23 @@
+import 'package:designer/models/chinese_zodiac_luck.dart';
+import 'package:designer/util/http_util.dart';
+import 'package:get/get.dart';
+
+class OverallPlanDetailController extends GetxController {
+  final detail = const ChineseZodiacLuck().obs;
+
+  @override
+  void onReady() {
+    super.onReady();
+    getDetail(Get.arguments);
+  }
+
+  Future getDetail(data) async {
+    var response = await HttpUtil.getInstance().post(
+      '/app/luck/shengxiao/getLuckShengxiao/${data.id}',
+      data: {},
+    );
+    if (response != null) {
+      detail.value = ChineseZodiacLuck.fromJson(response);
+    }
+  }
+}
