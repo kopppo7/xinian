@@ -49,9 +49,7 @@ class FiveElementsView extends GetView<FiveElementsController> {
                       imgUrl: 'asset/images/yunshitisheng.png',
                       subTitle: '大力运势提升',
                       iconUrl: 'asset/images/hand_icon.png',
-                      onTap: () {
-                        Get.toNamed('/improveLuck');
-                      },
+                      onTap: controller.goImproveLuckdetail,
                     ),
                   ],
                 ),
@@ -62,7 +60,7 @@ class FiveElementsView extends GetView<FiveElementsController> {
                     showIcon: true,
                     placeholder: "请输入姓名",
                     onSubmit: (inputValue) {
-                      controller.submitSearchName(inputValue);
+                      controller.refreshList(name:inputValue);
                     },
                   ),
                 ),

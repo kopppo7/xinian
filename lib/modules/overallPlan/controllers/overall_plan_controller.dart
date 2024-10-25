@@ -4,6 +4,7 @@ import 'package:designer/dtos/page.dart';
 import 'package:designer/dtos/page_param.dart';
 import 'package:designer/models/soothsaying.dart';
 import 'package:designer/modules/fiveElements/controllers/five_elements_controller.dart';
+import 'package:designer/routes/app_pages.dart';
 import 'package:designer/util/http_util.dart';
 import 'package:get/get.dart';
 
@@ -50,20 +51,19 @@ class OverallPlanController extends GetxController {
     }
   }
 
-  Future refreshList() {
+  Future refreshList({String? name = ""}) {
     reset();
-    return getList(current);
-  }
-
-  Future submitSearchName(String name) {
-    reset();
-    return getList(current, name: name);
+    return getList(current, name:name);
   }
 
   reset() {
     soothsayings.clear();
     current = 1;
     hasMore.value = true;
+  }
+
+  toOverallPlanInfoFill() {
+    Get.toNamed(Routes.overallPlanInfoFill);
   }
 
   go(Soothsaying soothsaying) {}

@@ -24,11 +24,10 @@ class OverallPlanInfoFillController extends GetxController {
   }
 
   void submitForm() {
-    Get.toNamed("/improveLuck/detail",
+    Get.toNamed(Routes.improveLuckDetail,
         arguments: {"soothsaying_id": soothsaying.value.id});
   }
 
   go() {
-    Get.toNamed("/improveLuck", arguments: soothsaying);
   }
 }

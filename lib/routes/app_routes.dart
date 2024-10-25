@@ -13,6 +13,8 @@ abstract class Routes {
   static const houseTypeTest = _Paths.houseTypeTest;
   static const customerSelection = _Paths.improveLuck + _Paths.customerSelection;
 
+  static const overallPlanInfoFill = _Paths.overallPlanInfoFill;
+
   Routes._();
 }
 

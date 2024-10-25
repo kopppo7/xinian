@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:designer/dtos/page.dart';
 import 'package:designer/dtos/page_param.dart';
 import 'package:designer/models/soothsaying.dart';
+import 'package:designer/routes/app_pages.dart';
 import 'package:designer/util/http_util.dart';
 import 'package:get/get.dart';
 
@@ -51,14 +52,9 @@ class FiveElementsController extends GetxController {
     }
   }
 
-  Future refreshList() {
+  Future refreshList({String? name = ""}) {
     reset();
-    return getList(current);
-  }
-
-  Future submitSearchName(String name) {
-    reset();
-    return getList(current, name: name);
+    return getList(current, name:name);
   }
 
   reset() {
@@ -68,15 +64,15 @@ class FiveElementsController extends GetxController {
   }
 
   goSoothsaying() async {
-    await Get.toNamed('/soothsaying');
+    await Get.toNamed(Routes.soothsaying);
     refreshList();
   }
 
-  goImproveLuckdetail(Soothsaying soothsaying) {
-    Get.toNamed("/improveLuck", arguments: soothsaying);
+  goImproveLuckdetail([Soothsaying? soothsaying]) {
+    Get.toNamed(Routes.improveLuck, arguments: soothsaying);
   }
 
   goSoothsayingdetail(Soothsaying soothsaying) {
-    Get.toNamed('/soothsaying/detail', arguments: {"soothsaying_id": soothsaying.id});
+    Get.toNamed(Routes.soothsayingDetail, arguments: {"soothsaying_id": soothsaying.id});
   }
 }

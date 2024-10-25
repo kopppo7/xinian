@@ -1,5 +1,6 @@
 import 'package:designer/models/soothsaying.dart';
 import 'package:designer/models/soothsaying_detail.dart';
+import 'package:designer/routes/app_pages.dart';
 import 'package:designer/util/http_util.dart';
 import 'package:get/get.dart';
 
@@ -54,7 +55,7 @@ class SoothsayingDetailController extends GetxController {
       "birthday": formatGoli(soothsayingDetail.value.goli!)
     });
 
-    Get.toNamed("/improveLuck", arguments: soothsaying);
+    Get.toNamed(Routes.improveLuck, arguments: soothsaying);
   }
 
   // 格式化生辰

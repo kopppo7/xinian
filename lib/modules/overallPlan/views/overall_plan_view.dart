@@ -8,18 +8,17 @@ import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class OverallPlanView extends GetView<OverallPlanController> {
-  
   const OverallPlanView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    
     // 监听 ListView 的滚动事件
     ScrollController scrollController = ScrollController();
 
     // 监听滚动事件
     scrollController.addListener(() {
-      if (scrollController.position.pixels == scrollController.position.maxScrollExtent) {
+      if (scrollController.position.pixels ==
+          scrollController.position.maxScrollExtent) {
         // 当滑动到最底部时加载更多数据
         controller.getList(controller.current);
       }
@@ -30,27 +29,32 @@ class OverallPlanView extends GetView<OverallPlanController> {
       child: Padding(
           padding: EdgeInsets.all(18.w),
           child: Column(children: [
-            DInput(
-                showIcon: true,
-                placeholder: "请输入姓名搜索",
-                suffixView: GestureDetector(
-                    onTap: () {
-                      Get.toNamed('/overallPlanInfoFill');
+            SizedBox(
+                height: 45.h,
+                child: DInput(
+                    showIcon: true,
+                    placeholder: "请输入姓名",
+                    onSubmit: (inputValue) {
+                      controller.refreshList(name: inputValue);
                     },
-                    child: SizedBox(
-                        child: Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                          Container(
-                              width: 1.w,
-                              height: 10.h,
-                              color: ColorUtil.fromHex('#FFF5DD')),
-                          Separator.sizedBox16w,
-                          const Text("测算"),
-                          Separator.sizedBox8w,
-                          Icon(Icons.add_circle_outline,
-                              color: ColorUtil.fromHex('#B3840B'), size: 20)
-                        ])))),
+                    suffixView: GestureDetector(
+                        onTap: controller.toOverallPlanInfoFill,
+                        child: SizedBox(
+                            width: 80.w,
+                            child: Row(
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                children: [
+                                  Container(
+                                      width: 1.w,
+                                      height: 28.h,
+                                      color: ColorUtil.fromHex('#D8CEB4')),
+                                  Separator.sizedBox16w,
+                                  const Text("测算"),
+                                  Separator.sizedBox8w,
+                                  Icon(Icons.add_circle_outline,
+                                      color: ColorUtil.fromHex('#B3840B'),
+                                      size: 20)
+                                ]))))),
             Separator.sizedBox18,
             // 上滑刷新，加载更多
             Expanded(
@@ -137,11 +141,11 @@ class OverallPlanView extends GetView<OverallPlanController> {
                                       fontSize: 12.sp,
                                       isSingle: false,
                                       fristText: '生肖运程',
-                                      onFristTap: () => controller
-                                          .go(soothsaying),
+                                      onFristTap: () =>
+                                          controller.go(soothsaying),
                                       secondText: '日柱生肖',
-                                      onSecondTap: () => controller
-                                          .go(soothsaying),
+                                      onSecondTap: () =>
+                                          controller.go(soothsaying),
                                     ),
                                   ),
                                 ],

@@ -29,7 +29,7 @@ class ImproveLuckController extends GetxController {
   void submitForm() {
     if (luck.value != -1 && soothsaying.value.name != null) {
 
-      Get.toNamed("/improveLuck/detail", arguments: { "soothsaying_id": soothsaying.value.id, "luck": luck.value });
+      Get.toNamed(Routes.improveLuckDetail, arguments: { "soothsaying_id": soothsaying.value.id, "luck": luck.value });
 
     } else {
       EasyLoading.showToast("请选择提运内容");

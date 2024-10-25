@@ -15,6 +15,8 @@ class OverallPlanInfoFillView extends GetView<OverallPlanInfoFillController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
+      backgroundColor: Colors.transparent,
         appBar: AppBar(
           title: const Text("运势全案"),
           titleSpacing: 0,

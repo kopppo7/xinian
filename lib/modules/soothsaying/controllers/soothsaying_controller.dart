@@ -1,3 +1,4 @@
+import 'package:designer/routes/app_pages.dart';
 import 'package:designer/util/http_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -20,7 +21,7 @@ class SoothsayingController extends GetxController {
       data: data,
     );
     if (response != null) {
-      Get.toNamed("/soothsaying/detail", arguments: {"soothsaying_id": int.parse(response['id'])});
+      Get.toNamed(Routes.soothsayingDetail, arguments: {"soothsaying_id": int.parse(response['id'])});
     }
   }
 
