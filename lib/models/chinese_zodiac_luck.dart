@@ -26,6 +26,7 @@ class ChineseZodiacLuck with _$ChineseZodiacLuck {
     @JsonKey(name: "jiankangContent") String? jiankangContent,
     @JsonKey(name: "jiankangTitle") String? jiankangTitle,
     @JsonKey(name: "name") String? name,
+    @JsonKey(name: "shengxiao") String? shengxiao,
     @JsonKey(name: "shiyeContent") String? shiyeContent,
     @JsonKey(name: "shiyeTitle") String? shiyeTitle,
     @JsonKey(name: "xueyeContent") String? xueyeContent,

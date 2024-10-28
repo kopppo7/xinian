@@ -40,6 +40,8 @@ mixin _$ChineseZodiacLuck {
   String? get jiankangTitle => throw _privateConstructorUsedError;
   @JsonKey(name: "name")
   String? get name => throw _privateConstructorUsedError;
+  @JsonKey(name: "shengxiao")
+  String? get shengxiao => throw _privateConstructorUsedError;
   @JsonKey(name: "shiyeContent")
   String? get shiyeContent => throw _privateConstructorUsedError;
   @JsonKey(name: "shiyeTitle")
@@ -80,6 +82,7 @@ abstract class $ChineseZodiacLuckCopyWith<$Res> {
       @JsonKey(name: "jiankangContent") String? jiankangContent,
       @JsonKey(name: "jiankangTitle") String? jiankangTitle,
       @JsonKey(name: "name") String? name,
+      @JsonKey(name: "shengxiao") String? shengxiao,
       @JsonKey(name: "shiyeContent") String? shiyeContent,
       @JsonKey(name: "shiyeTitle") String? shiyeTitle,
       @JsonKey(name: "xueyeContent") String? xueyeContent,
@@ -113,6 +116,7 @@ class _$ChineseZodiacLuckCopyWithImpl<$Res, $Val extends ChineseZodiacLuck>
     Object? jiankangContent = freezed,
     Object? jiankangTitle = freezed,
     Object? name = freezed,
+    Object? shengxiao = freezed,
     Object? shiyeContent = freezed,
     Object? shiyeTitle = freezed,
     Object? xueyeContent = freezed,
@@ -161,6 +165,10 @@ class _$ChineseZodiacLuckCopyWithImpl<$Res, $Val extends ChineseZodiacLuck>
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
               as String?,
+      shengxiao: freezed == shengxiao
+          ? _value.shengxiao
+          : shengxiao // ignore: cast_nullable_to_non_nullable
+              as String?,
       shiyeContent: freezed == shiyeContent
           ? _value.shiyeContent
           : shiyeContent // ignore: cast_nullable_to_non_nullable
@@ -208,6 +216,7 @@ abstract class _$$ChineseZodiacLuckImplCopyWith<$Res>
       @JsonKey(name: "jiankangContent") String? jiankangContent,
       @JsonKey(name: "jiankangTitle") String? jiankangTitle,
       @JsonKey(name: "name") String? name,
+      @JsonKey(name: "shengxiao") String? shengxiao,
       @JsonKey(name: "shiyeContent") String? shiyeContent,
       @JsonKey(name: "shiyeTitle") String? shiyeTitle,
       @JsonKey(name: "xueyeContent") String? xueyeContent,
@@ -239,6 +248,7 @@ class __$$ChineseZodiacLuckImplCopyWithImpl<$Res>
     Object? jiankangContent = freezed,
     Object? jiankangTitle = freezed,
     Object? name = freezed,
+    Object? shengxiao = freezed,
     Object? shiyeContent = freezed,
     Object? shiyeTitle = freezed,
     Object? xueyeContent = freezed,
@@ -287,6 +297,10 @@ class __$$ChineseZodiacLuckImplCopyWithImpl<$Res>
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
               as String?,
+      shengxiao: freezed == shengxiao
+          ? _value.shengxiao
+          : shengxiao // ignore: cast_nullable_to_non_nullable
+              as String?,
       shiyeContent: freezed == shiyeContent
           ? _value.shiyeContent
           : shiyeContent // ignore: cast_nullable_to_non_nullable
@@ -329,6 +343,7 @@ class _$ChineseZodiacLuckImpl implements _ChineseZodiacLuck {
       @JsonKey(name: "jiankangContent") this.jiankangContent,
       @JsonKey(name: "jiankangTitle") this.jiankangTitle,
       @JsonKey(name: "name") this.name,
+      @JsonKey(name: "shengxiao") this.shengxiao,
       @JsonKey(name: "shiyeContent") this.shiyeContent,
       @JsonKey(name: "shiyeTitle") this.shiyeTitle,
       @JsonKey(name: "xueyeContent") this.xueyeContent,
@@ -370,6 +385,9 @@ class _$ChineseZodiacLuckImpl implements _ChineseZodiacLuck {
   @JsonKey(name: "name")
   final String? name;
   @override
+  @JsonKey(name: "shengxiao")
+  final String? shengxiao;
+  @override
   @JsonKey(name: "shiyeContent")
   final String? shiyeContent;
   @override
@@ -390,7 +408,7 @@ class _$ChineseZodiacLuckImpl implements _ChineseZodiacLuck {
 
   @override
   String toString() {
-    return 'ChineseZodiacLuck(birthday: $birthday, caiyunContent: $caiyunContent, caiyunTitle: $caiyunTitle, content: $content, ganqingContent: $ganqingContent, ganqingTitle: $ganqingTitle, gender: $gender, jiankangContent: $jiankangContent, jiankangTitle: $jiankangTitle, name: $name, shiyeContent: $shiyeContent, shiyeTitle: $shiyeTitle, xueyeContent: $xueyeContent, xueyeTitle: $xueyeTitle, yunshizhanwangContent: $yunshizhanwangContent, yunshizhanwangTitle: $yunshizhanwangTitle)';
+    return 'ChineseZodiacLuck(birthday: $birthday, caiyunContent: $caiyunContent, caiyunTitle: $caiyunTitle, content: $content, ganqingContent: $ganqingContent, ganqingTitle: $ganqingTitle, gender: $gender, jiankangContent: $jiankangContent, jiankangTitle: $jiankangTitle, name: $name, shengxiao: $shengxiao, shiyeContent: $shiyeContent, shiyeTitle: $shiyeTitle, xueyeContent: $xueyeContent, xueyeTitle: $xueyeTitle, yunshizhanwangContent: $yunshizhanwangContent, yunshizhanwangTitle: $yunshizhanwangTitle)';
   }
 
   @override
@@ -415,6 +433,8 @@ class _$ChineseZodiacLuckImpl implements _ChineseZodiacLuck {
             (identical(other.jiankangTitle, jiankangTitle) ||
                 other.jiankangTitle == jiankangTitle) &&
             (identical(other.name, name) || other.name == name) &&
+            (identical(other.shengxiao, shengxiao) ||
+                other.shengxiao == shengxiao) &&
             (identical(other.shiyeContent, shiyeContent) ||
                 other.shiyeContent == shiyeContent) &&
             (identical(other.shiyeTitle, shiyeTitle) ||
@@ -443,6 +463,7 @@ class _$ChineseZodiacLuckImpl implements _ChineseZodiacLuck {
       jiankangContent,
       jiankangTitle,
       name,
+      shengxiao,
       shiyeContent,
       shiyeTitle,
       xueyeContent,
@@ -479,6 +500,7 @@ abstract class _ChineseZodiacLuck implements ChineseZodiacLuck {
       @JsonKey(name: "jiankangContent") final String? jiankangContent,
       @JsonKey(name: "jiankangTitle") final String? jiankangTitle,
       @JsonKey(name: "name") final String? name,
+      @JsonKey(name: "shengxiao") final String? shengxiao,
       @JsonKey(name: "shiyeContent") final String? shiyeContent,
       @JsonKey(name: "shiyeTitle") final String? shiyeTitle,
       @JsonKey(name: "xueyeContent") final String? xueyeContent,
@@ -521,6 +543,9 @@ abstract class _ChineseZodiacLuck implements ChineseZodiacLuck {
   @override
   @JsonKey(name: "name")
   String? get name;
+  @override
+  @JsonKey(name: "shengxiao")
+  String? get shengxiao;
   @override
   @JsonKey(name: "shiyeContent")
   String? get shiyeContent;
