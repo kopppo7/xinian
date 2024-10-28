@@ -4,15 +4,19 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class Info extends StatelessWidget {
   final String? title;
-  final bool? isShare;
+  final bool? showBtn;
   final String content;
-  final VoidCallback? clickIsShare;
+  final String? btnTxt;
+  final VoidCallback? btnClick;
+  final Widget? prefixIcon;
   const Info({
     this.title,
-    this.isShare = false,
+    this.showBtn = false,
     super.key,
     required this.content,
-    this.clickIsShare,
+    this.btnClick,
+    this.btnTxt,
+    this.prefixIcon
   });
 
   @override
@@ -36,11 +40,11 @@ class Info extends StatelessWidget {
                   ),
                 ),
                 Visibility(
-                    visible: isShare ?? false,
+                    visible: showBtn ?? false,
                     child: GestureDetector(
-                      onTap: clickIsShare,
+                      onTap: btnClick,
                       child: Container(
-                        width: 69.w,
+                        padding: EdgeInsets.symmetric(vertical: 0, horizontal: 16.w),
                         height: 28.h,
                         decoration: BoxDecoration(
                           color: ColorUtil.fromHex('#DEB36E'),
@@ -49,16 +53,12 @@ class Info extends StatelessWidget {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Image(
-                              width: 14.w,
-                              height: 14.h,
-                              image: const AssetImage("asset/images/share_icon.png"),
-                            ),
+                            if (prefixIcon != null) prefixIcon!,
                             SizedBox(
                               width: 7.w,
                             ),
                             Text(
-                              "分享",
+                              btnTxt ?? "",
                               style: TextStyle(
                                 color: Colors.white,
                                 fontSize: 14.sp,

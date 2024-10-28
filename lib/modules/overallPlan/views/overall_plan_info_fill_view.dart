@@ -120,9 +120,9 @@ class OverallPlanInfoFillView extends GetView<OverallPlanInfoFillController> {
                   DBtn(
                       isSingle: false,
                       fristText: '生肖运程',
-                      onFristTap: () => controller.go(),
+                      onFristTap: () => controller.submitForm(0),
                       secondText: '日柱生肖',
-                      onSecondTap: () => controller.go())
+                      onSecondTap: () => controller.submitForm(1))
                 ]);
               })
             ]));

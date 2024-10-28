@@ -13,12 +13,11 @@ class DayOverallPlanDetailController extends GetxController {
 
   Future getDetail(data) async {
     var response = await HttpUtil.getInstance().post(
-      '/app/luck/shengxiao/getDayLuckShengxiao/${data.id}',
+      '/app/luck/shengxiao/getDayLuckShengxiao/${data.value.id}',
       data: {},
     );
     if (response != null) {
       detail.value = DayChineseZodiacLuck.fromJson(response);
     }
   }
-
 }

@@ -16,8 +16,9 @@ abstract class AppConst {
   static const overallPlan = '/overallPlan';
   static const overallPlanInfoFill = '/overallPlanInfoFill';
   static const mine = '/mine';
-    static const overallPlanDetail = '/overallPlanDetail';
+  static const overallPlanDetail = '/overallPlanDetail';
   static const dayOverallPlanDetail = '/dayOverallPlanDetail';
+  static const luckOverallPlan = '/luckOverallPlan';
 
   // 缓存key
   static const token = 'token';

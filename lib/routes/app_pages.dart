@@ -107,6 +107,11 @@ class AppPages {
           bindings: [DayOverallPlanDetailBinding()],
         ),
         GetPage(
+          name: _Paths.luckOverallPlan,
+          page: () => const ImgBg(child: LuckOverallPlanView()),
+          bindings: [LuckOverallPlanBinding()],
+        ),
+        GetPage(
           name: _Paths.updatePassword,
           page: () => const ImgBg(child: UpdatePasswordView()),
           bindings: [UpdatePasswordBinding()],
