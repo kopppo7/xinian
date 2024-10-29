@@ -8,19 +8,18 @@ abstract class Routes {
 
   static const soothsaying = _Paths.soothsaying;
   static const soothsayingDetail = _Paths.soothsaying + _Paths.detail;
+
   static const improveLuck = _Paths.improveLuck;
   static const improveLuckDetail = _Paths.improveLuck + _Paths.detail;
+
   static const houseTypeTest = _Paths.houseTypeTest;
-  static const customerSelection =
-      _Paths.improveLuck + _Paths.customerSelection;
-  static const overallPlanDetail = _Paths.overallPlan + _Paths.detail;
-  static const dayOverallPlanDetail =
-      _Paths.overallPlan + _Paths.dayOverallPlanDetail;
-  static const overallPlanInfoFill =
-      _Paths.overallPlan + _Paths.dayOverallPlanDetail;
-  static const luckOverallPlan =
-      _Paths.overallPlan + _Paths.dayOverallPlanDetail;
+  static const customerSelection = _Paths.improveLuck + _Paths.customerSelection;
+
   static const overallPlan = _Paths.overallPlan;
+  static const overallPlanDetail = _Paths.home + _Paths.overallPlan + _Paths.detail;
+  static const dayOverallPlanDetail = _Paths.overallPlan + _Paths.dayOverallPlanDetail;
+  static const overallPlanInfoFill = _Paths.overallPlan + _Paths.dayOverallPlanDetail;
+  static const luckOverallPlan = _Paths.overallPlan + _Paths.dayOverallPlanDetail;
 
   Routes._();
 }
@@ -32,9 +31,9 @@ abstract class _Paths {
   static const fiveElements = AppConst.fiveElements;
   static const ninePalaces = AppConst.ninePalaces;
   static const overallPlan = AppConst.overallPlan;
-  static const dayOverallPlanDetail = AppConst.dayOverallPlanDetail;
-  static const luckOverallPlan = AppConst.luckOverallPlan;
-  static const overallPlanInfoFill = AppConst.overallPlanInfoFill;
+  static const dayOverallPlanDetail = '/dayOverallPlanDetail';
+  static const luckOverallPlan = '/luckOverallPlan';
+  static const overallPlanInfoFill = '/overallPlanInfoFill';
   static const mine = AppConst.mine;
   static const soothsaying = '/soothsaying';
   static const improveLuck = '/improveLuck';
