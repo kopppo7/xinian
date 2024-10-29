@@ -2,6 +2,7 @@ import 'package:designer/components/d_btn.dart';
 import 'package:designer/components/d_input.dart';
 import 'package:designer/components/list_view.dart';
 import 'package:designer/components/separator.dart';
+import 'package:designer/models/soothsaying.dart';
 import 'package:designer/modules/overallPlan/controllers/overall_plan_controller.dart';
 import 'package:designer/util/color_util.dart';
 import 'package:flutter/material.dart';
@@ -18,9 +19,10 @@ class OverallPlanView extends GetView<OverallPlanController> {
 
     // 监听滚动事件
     scrollController.addListener(() {
-      if (scrollController.position.pixels == scrollController.position.maxScrollExtent) {
+      if (scrollController.position.pixels ==
+          scrollController.position.maxScrollExtent) {
         // 当滑动到最底部时加载更多数据
-        controller.getList(controller.current);
+        controller.getList(controller.current.value);
       }
     });
 
@@ -45,11 +47,15 @@ class OverallPlanView extends GetView<OverallPlanController> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
-                          Container(width: 1.w, height: 28.h, color: ColorUtil.fromHex('#D8CEB4')),
+                          Container(
+                              width: 1.w,
+                              height: 28.h,
+                              color: ColorUtil.fromHex('#D8CEB4')),
                           Separator.sizedBox16w,
                           const Text("测算"),
                           Separator.sizedBox8w,
-                          Icon(Icons.add_circle_outline, color: ColorUtil.fromHex('#B3840B'), size: 20)
+                          Icon(Icons.add_circle_outline,
+                              color: ColorUtil.fromHex('#B3840B'), size: 20)
                         ],
                       ),
                     ),
@@ -59,52 +65,24 @@ class OverallPlanView extends GetView<OverallPlanController> {
               Separator.sizedBox18,
               // 上滑刷新，加载更多
               Expanded(
-                child: GetBuilder<OverallPlanController>(
-                  id: 'listView', // 绑定id为listView的GetBuilder
-                  builder: (controller) {
-                    return RefreshIndicator(
-                      onRefresh: controller.refreshList,
-                      child: ListView.builder(
-                        controller: scrollController,
-                        itemCount: controller.soothsayings.length + 1,
-                        itemBuilder: (context, index) {
-                          // 如果是最后一项，显示提示语
-                          if (index >= controller.soothsayings.length) {
-                            return Center(
-                              child: Padding(
-                                padding: EdgeInsets.symmetric(vertical: 20.h),
-                                child: Text(
-                                  controller.hasMore.value ? "加载中..." : "没有更多数据了",
-                                  style: TextStyle(fontSize: 14.sp, color: Colors.grey),
-                                ),
-                              ),
-                            );
-                          }
-                          if (index < controller.soothsayings.length) {
-                            var soothsaying = controller.soothsayings[index];
-                            return ListItemView(
-                              soothsaying: soothsaying,
-                              margin: index == 0 ? EdgeInsets.only(top: 0.h) : EdgeInsets.only(top: 15.h),
-                              controls: Center(
-                                child: DBtn(
-                                  width: 265.w,
-                                  height: 50.h,
-                                  fontSize: 12.sp,
-                                  isSingle: false,
-                                  fristText: '生肖运程',
-                                  onFristTap: () => controller.goOverallPlanDetail(soothsaying),
-                                  secondText: '日柱生肖',
-                                  onSecondTap: () => controller.goDayOverallPlanDetail(soothsaying),
-                                ),
-                              ),
-                            );
-                          }
-                          return const SizedBox.shrink();
-                        },
-                      ),
-                    );
-                  },
-                ),
+                child: Obx(() {
+                  return RefreshIndicator(
+                    onRefresh: controller.refreshList,
+                    child: ListView.separated(
+                      controller: _createScrollController(controller),
+                      itemCount: controller.soothsayings.length + 1,
+                      itemBuilder: (context, index) {
+                        if (index < controller.soothsayings.length) {
+                          return _buildListItem(controller, index);
+                        } else {
+                          return _buildLoadingIndicator(controller);
+                        }
+                      },
+                      separatorBuilder: (context, index) =>
+                          SizedBox(height: 15.h),
+                    ),
+                  );
+                }),
               ),
             ],
           ),
@@ -112,4 +90,55 @@ class OverallPlanView extends GetView<OverallPlanController> {
       ),
     );
   }
+}
+
+ScrollController _createScrollController(OverallPlanController controller) {
+  ScrollController scrollController = ScrollController();
+  scrollController.addListener(() {
+    if (scrollController.position.pixels ==
+        scrollController.position.maxScrollExtent) {
+      controller.getList(controller.current.value);
+    }
+  });
+  return scrollController;
+}
+
+Widget _buildListItem(OverallPlanController controller, int index) {
+  var soothsaying = controller.soothsayings[index];
+  return ListItemView(
+    soothsaying: soothsaying,
+    margin: index == 0 ? EdgeInsets.only(top: 0.h) : EdgeInsets.only(top: 15.h),
+    controls: _buildControls(controller, soothsaying),
+  );
+}
+
+Widget _buildControls(
+    OverallPlanController controller, Soothsaying soothsaying) {
+  return Center(
+    child: DBtn(
+      width: 265.w,
+      height: 50.h,
+      fontSize: 12.sp,
+      isSingle: false,
+      fristText: '生肖运程',
+      onFristTap: () => controller.goOverallPlanDetail(soothsaying),
+      secondText: '日柱生肖',
+      onSecondTap: () => controller.goDayOverallPlanDetail(soothsaying),
+    ),
+  );
+}
+
+Widget _buildLoadingIndicator(OverallPlanController controller) {
+  return Center(
+    child: Padding(
+      padding: EdgeInsets.symmetric(vertical: 20.h),
+      child: Text(
+        controller.hasMore.value ? "加载中..." : "没有更多数据了",
+        style: TextStyle(
+          fontSize: 14.sp,
+          color: Colors.grey,
+        ),
+      ),
+    ),
+  );
 }

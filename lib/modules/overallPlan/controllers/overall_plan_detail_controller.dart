@@ -17,7 +17,7 @@ class OverallPlanDetailController extends GetxController {
 
   Future getDetail(soothsaying) async {
     var response = await HttpUtil.getInstance().post(
-      '/app/luck/shengxiao/getLuckShengxiao/${soothsaying.value.id}',
+      '/app/luck/shengxiao/getLuckShengxiao/${soothsaying.id}',
       data: {},
     );
     if (response != null) {

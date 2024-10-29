@@ -45,28 +45,6 @@ class AppPages {
               name: _Paths.overallPlan,
               page: () => const ImgBg(child: OverallPlanView()),
               bindings: [OverallPlanBinding()],
-              children: [
-                GetPage(
-                  name: _Paths.detail,
-                  page: () => const ImgBg(child: OverallPlanDetailView()),
-                  bindings: [OverallPlanDetailBinding()],
-                ),
-                GetPage(
-                  name: _Paths.dayOverallPlanDetail,
-                  page: () => const ImgBg(child: DayOverallPlanDetailView()),
-                  bindings: [DayOverallPlanDetailBinding()],
-                ),
-                GetPage(
-                  name: _Paths.overallPlanInfoFill,
-                  page: () => const ImgBg(child: OverallPlanInfoFillView()),
-                  bindings: [OverallPlanInfoFillBinding()],
-                ),
-                GetPage(
-                  name: _Paths.luckOverallPlan,
-                  page: () => const ImgBg(child: LuckOverallPlanView()),
-                  bindings: [LuckOverallPlanBinding()],
-                ),
-              ],
             ),
             GetPage(
               name: _Paths.ninePalaces,
@@ -118,6 +96,26 @@ class AppPages {
           name: _Paths.updatePassword,
           page: () => const ImgBg(child: UpdatePasswordView()),
           bindings: [UpdatePasswordBinding()],
+        ),
+        GetPage(
+          name: _Paths.overallPlanInfoFill,
+          page: () => const ImgBg(child: OverallPlanInfoFillView()),
+          bindings: [OverallPlanInfoFillBinding()],
+        ),
+        GetPage(
+          name: _Paths.overallPlanDetail,
+          page: () => const ImgBg(child: OverallPlanDetailView()),
+          bindings: [OverallPlanDetailBinding()],
+        ),
+        GetPage(
+          name: _Paths.dayOverallPlanDetail,
+          page: () => const ImgBg(child: DayOverallPlanDetailView()),
+          bindings: [DayOverallPlanDetailBinding()],
+        ),
+        GetPage(
+          name: _Paths.luckOverallPlan,
+          page: () => const ImgBg(child: LuckOverallPlanView()),
+          bindings: [LuckOverallPlanBinding()],
         ),
       ],
     ),

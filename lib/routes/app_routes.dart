@@ -16,10 +16,10 @@ abstract class Routes {
   static const customerSelection = _Paths.improveLuck + _Paths.customerSelection;
 
   static const overallPlan = _Paths.overallPlan;
-  static const overallPlanDetail = _Paths.home + _Paths.overallPlan + _Paths.detail;
-  static const dayOverallPlanDetail = _Paths.overallPlan + _Paths.dayOverallPlanDetail;
-  static const overallPlanInfoFill = _Paths.overallPlan + _Paths.dayOverallPlanDetail;
-  static const luckOverallPlan = _Paths.overallPlan + _Paths.dayOverallPlanDetail;
+  static const overallPlanDetail = _Paths.overallPlanDetail;
+  static const dayOverallPlanDetail = _Paths.dayOverallPlanDetail;
+  static const overallPlanInfoFill = _Paths.overallPlanInfoFill;
+  static const luckOverallPlan = _Paths.luckOverallPlan;
 
   Routes._();
 }
@@ -31,14 +31,15 @@ abstract class _Paths {
   static const fiveElements = AppConst.fiveElements;
   static const ninePalaces = AppConst.ninePalaces;
   static const overallPlan = AppConst.overallPlan;
-  static const dayOverallPlanDetail = '/dayOverallPlanDetail';
-  static const luckOverallPlan = '/luckOverallPlan';
-  static const overallPlanInfoFill = '/overallPlanInfoFill';
   static const mine = AppConst.mine;
   static const soothsaying = '/soothsaying';
   static const improveLuck = '/improveLuck';
   static const houseTypeTest = '/houseTypeTest';
   static const customerSelection = '/customerSelection';
   static const updatePassword = '/updatePassword';
+  static const dayOverallPlanDetail = '/dayOverallPlanDetail';
+  static const luckOverallPlan = '/luckOverallPlan';
+  static const overallPlanInfoFill = '/overallPlanInfoFill';
+  static const overallPlanDetail = '/overallPlanDetail';
   static const detail = '/:id';
 }
