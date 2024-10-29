@@ -42,9 +42,32 @@ class AppPages {
               bindings: [FiveElementsBinding()],
             ),
             GetPage(
-                name: _Paths.overallPlan,
-                page: () => const OverallPlanView(),
-                bindings: [OverallPlanBinding()]),
+              name: _Paths.overallPlan,
+              page: () => const ImgBg(child: OverallPlanView()),
+              bindings: [OverallPlanBinding()],
+              children: [
+                GetPage(
+                  name: _Paths.detail,
+                  page: () => const ImgBg(child: OverallPlanDetailView()),
+                  bindings: [OverallPlanDetailBinding()],
+                ),
+                GetPage(
+                  name: _Paths.dayOverallPlanDetail,
+                  page: () => const ImgBg(child: DayOverallPlanDetailView()),
+                  bindings: [DayOverallPlanDetailBinding()],
+                ),
+                GetPage(
+                  name: _Paths.overallPlanInfoFill,
+                  page: () => const ImgBg(child: OverallPlanInfoFillView()),
+                  bindings: [OverallPlanInfoFillBinding()],
+                ),
+                GetPage(
+                  name: _Paths.luckOverallPlan,
+                  page: () => const ImgBg(child: LuckOverallPlanView()),
+                  bindings: [LuckOverallPlanBinding()],
+                ),
+              ],
+            ),
             GetPage(
               name: _Paths.ninePalaces,
               page: () => const NinePalacesView(),
@@ -90,26 +113,6 @@ class AppPages {
           name: _Paths.houseTypeTest,
           page: () => const ImgBg(child: HouseTypeTestView()),
           bindings: [HouseTypeTestBinding()],
-        ),
-        GetPage(
-          name: _Paths.overallPlanInfoFill,
-          page: () => const ImgBg(child: OverallPlanInfoFillView()),
-          bindings: [OverallPlanInfoFillBinding()],
-        ),
-        GetPage(
-          name: _Paths.overallPlanDetail,
-          page: () => const ImgBg(child: OverallPlanDetailView()),
-          bindings: [OverallPlanDetailBinding()],
-        ),
-        GetPage(
-          name: _Paths.dayOverallPlanDetail,
-          page: () => const ImgBg(child: DayOverallPlanDetailView()),
-          bindings: [DayOverallPlanDetailBinding()],
-        ),
-        GetPage(
-          name: _Paths.luckOverallPlan,
-          page: () => const ImgBg(child: LuckOverallPlanView()),
-          bindings: [LuckOverallPlanBinding()],
         ),
         GetPage(
           name: _Paths.updatePassword,
