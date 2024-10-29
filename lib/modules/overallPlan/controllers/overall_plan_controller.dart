@@ -20,7 +20,7 @@ class OverallPlanController extends GetxController {
     _dataChangeSubscription = null;
     super.onClose();
   }
-  
+
   @override
   void onReady() {
     super.onReady();
@@ -40,7 +40,6 @@ class OverallPlanController extends GetxController {
         hasMore.value = false; // 没有更多数据
       } else {
         soothsayings.addAll(page.records!.map((item) => Soothsaying.fromJson(item)).toList());
-
         // 检查数据长度决定是否还有更多数据
         if (page.records!.length < page.size) {
           hasMore.value = false;
@@ -53,7 +52,7 @@ class OverallPlanController extends GetxController {
 
   Future refreshList({String? name = ""}) {
     reset();
-    return getList(current, name:name);
+    return getList(current, name: name);
   }
 
   reset() {
@@ -69,6 +68,7 @@ class OverallPlanController extends GetxController {
   goOverallPlanDetail(Soothsaying soothsaying) {
     Get.toNamed(Routes.overallPlanDetail, arguments: soothsaying);
   }
+
   goDayOverallPlanDetail(Soothsaying soothsaying) {
     Get.toNamed(Routes.dayOverallPlanDetail, arguments: soothsaying);
   }
