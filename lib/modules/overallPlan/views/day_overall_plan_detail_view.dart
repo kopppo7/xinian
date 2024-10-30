@@ -1,11 +1,13 @@
 import 'package:designer/components/analyze_title.dart';
 import 'package:designer/components/green_title.dart';
 import 'package:designer/components/item_info.dart';
+import 'package:designer/components/qrcode_popup.dart';
 import 'package:designer/modules/overallPlan/controllers/day_overall_plan_detail_controller.dart';
 import 'package:designer/util/color_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:tdesign_flutter/tdesign_flutter.dart';
 
 class DayOverallPlanDetailView extends GetView<DayOverallPlanDetailController> {
   const DayOverallPlanDetailView({super.key});
@@ -22,6 +24,25 @@ class DayOverallPlanDetailView extends GetView<DayOverallPlanDetailController> {
             Get.back();
           },
         ),
+        actions: [
+          IconButton(
+            icon: Image(
+              width: 24.w,
+              height: 24.h,
+              image: const AssetImage("asset/images/share_icon.png"),
+            ),
+            onPressed: () async {
+              await controller.getQrcode();
+              Navigator.of(Get.context!).push(
+                TDSlidePopupRoute(
+                  modalBarrierColor: TDTheme.of(Get.context!).fontGyColor2,
+                  slideTransitionFrom: SlideTransitionFrom.center,
+                  builder: (context) => QRCodePopup(imageUrl: controller.qrcodeImgUrl.value),
+                ),
+              );
+            },
+          ),
+        ],
       ),
       body: Obx(
         () => ListView(
