@@ -1,4 +1,5 @@
 import 'package:designer/common/app_const.dart';
+import 'package:designer/common/exception/business_logic_dio_exception.dart';
 import 'package:designer/dtos/response_wrapper.dart';
 import 'package:designer/env/env.dart';
 import 'package:designer/routes/app_pages.dart';
@@ -186,29 +187,6 @@ class VerificationResultInterceptor extends Interceptor {
       super.onError(err, handler);
     }
   }
-}
-
-class BusinessLogicDioException extends DioException {
-  BusinessLogicDioException({
-    required super.requestOptions,
-    super.response,
-    super.type = DioExceptionType.unknown,
-    super.error,
-    StackTrace? stackTrace,
-    super.message,
-  });
-
-  factory BusinessLogicDioException.formDioException({
-    required DioException error,
-  }) =>
-      BusinessLogicDioException(
-        type: error.type,
-        requestOptions: error.requestOptions,
-        response: error.response,
-        error: error.error,
-        stackTrace: error.stackTrace,
-        message: error.message,
-      );
 }
 
 class LoadingInterceptor extends Interceptor {

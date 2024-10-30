@@ -1,9 +1,7 @@
-import 'package:designer/common/app_const.dart';
-import 'package:designer/models/agent.dart';
 import 'package:designer/models/improve_luck.dart';
 import 'package:designer/util/http_util.dart';
+import 'package:designer/util/storage_util.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
 
 class ImproveLuckDetailController extends GetxController {
   final detail = const ImproveLuck().obs;
@@ -26,19 +24,16 @@ class ImproveLuckDetailController extends GetxController {
   }
 
   Future getQrcode() async {
-    final box = GetStorage();
-    var agent = box.read<Agent>(AppConst.agent);
-    if (agent != null) {
-      var response = await HttpUtil.getInstance().request(
-        'https://testapi.xinian727.cn/api/market/mall-activities/generateWXQRCode',
-        queryParameters: {
-          "memberId": agent.mallId,
-          "flag": Get.arguments["soothsaying_id"],
-        },
-      );
-      if (response != null) {
-        qrcodeImgUrl.value = response['data'];
-      }
+    var agent = StorageUtil.getAgent();
+    var response = await HttpUtil.getInstance().request(
+      'https://testapi.xinian727.cn/api/market/mall-activities/generateWXQRCode',
+      queryParameters: {
+        "memberId": agent.mallId,
+        "flag": Get.arguments["soothsaying_id"],
+      },
+    );
+    if (response != null) {
+      qrcodeImgUrl.value = response['data'];
     }
   }
 }

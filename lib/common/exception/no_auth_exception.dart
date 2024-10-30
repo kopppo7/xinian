@@ -1,0 +1,1 @@
+class NoAuthException implements Exception {}
