@@ -1,4 +1,5 @@
 import 'package:designer/models/chinese_zodiac_luck.dart';
+import 'package:designer/models/soothsaying.dart';
 import 'package:designer/routes/app_pages.dart';
 import 'package:designer/util/http_util.dart';
 import 'package:get/get.dart';

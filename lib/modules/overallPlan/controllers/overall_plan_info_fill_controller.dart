@@ -52,10 +52,9 @@ class OverallPlanInfoFillController extends GetxController {
       data: data,
     );
     if (response != null) {
-      print(response);
       soothsaying.value = Soothsaying.fromJson(response);
       Get.toNamed(router,
-          arguments: soothsaying);
+          arguments: soothsaying.value);
     }
   }
 }
