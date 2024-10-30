@@ -8,10 +8,10 @@ class Env {
     baseUrl: "http://127.0.0.1:4523/m1/5109482-4772275-default",
   );
   static final EnvConfig _uatConfig = EnvConfig(
-    baseUrl: "http://vpn.feitu.biz:8800",
+    baseUrl: "https://xinian.feitu.biz/api",
   );
   static final EnvConfig _intranetConfig = EnvConfig(
-    baseUrl: "http://192.168.3.58:8800",
+    baseUrl: "http://192.168.3.58/api",
   );
 
   static EnvConfig get envConfig => _getEnvConfig();
