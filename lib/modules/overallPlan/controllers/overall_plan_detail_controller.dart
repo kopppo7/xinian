@@ -1,5 +1,4 @@
 import 'package:designer/models/chinese_zodiac_luck.dart';
-import 'package:designer/models/soothsaying.dart';
 import 'package:designer/routes/app_pages.dart';
 import 'package:designer/util/http_util.dart';
 import 'package:get/get.dart';
@@ -29,7 +28,7 @@ class OverallPlanDetailController extends GetxController {
   goDayOverallPlanDetail() {
     Get.toNamed(Routes.luckOverallPlan, arguments: {
       'detail': detail,
-      'id': Get.arguments.value.id
+      'id': Get.arguments.id
     });
   }
 }

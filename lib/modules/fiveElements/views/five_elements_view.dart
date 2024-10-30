@@ -20,42 +20,7 @@ class FiveElementsView extends GetView<FiveElementsController> {
         padding: EdgeInsets.all(18.w),
         child: Column(
           children: [
-            Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    // 第一个盒子
-                    TopBox(
-                      imgUrl: 'asset/images/wuxingyuce.png',
-                      subTitle: '查五行测运势',
-                      iconUrl: 'asset/images/magic_circle_icon.png',
-                      onTap: controller.goSoothsaying,
-                    ),
-                    SizedBox(width: 15.w), // 两个盒子之间的间距
-                    // 第二个盒子
-                    TopBox(
-                      imgUrl: 'asset/images/yunshitisheng.png',
-                      subTitle: '大力运势提升',
-                      iconUrl: 'asset/images/hand_icon.png',
-                      onTap: controller.goImproveLuckdetail,
-                    ),
-                  ],
-                ),
-                SizedBox(height: 17.h),
-                SizedBox(
-                  height: 45.h,
-                  child: DInput(
-                    showIcon: true,
-                    placeholder: "请输入姓名",
-                    onSubmit: (inputValue) {
-                      controller.refreshList(name: inputValue);
-                    },
-                  ),
-                ),
-              ],
-            ),
+            _buildTopBoxs(controller),
             Separator.sizedBox18,
             // 上滑刷新，加载更多
             Expanded(
@@ -133,6 +98,45 @@ class FiveElementsView extends GetView<FiveElementsController> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildTopBoxs(FiveElementsController controller) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            // 第一个盒子
+            TopBox(
+              imgUrl: 'asset/images/wuxingyuce.png',
+              subTitle: '查五行测运势',
+              iconUrl: 'asset/images/magic_circle_icon.png',
+              onTap: controller.goSoothsaying,
+            ),
+            SizedBox(width: 15.w), // 两个盒子之间的间距
+            // 第二个盒子
+            TopBox(
+              imgUrl: 'asset/images/yunshitisheng.png',
+              subTitle: '大力运势提升',
+              iconUrl: 'asset/images/hand_icon.png',
+              onTap: controller.goImproveLuckdetail,
+            ),
+          ],
+        ),
+        SizedBox(height: 17.h),
+        SizedBox(
+          height: 45.h,
+          child: DInput(
+            showIcon: true,
+            placeholder: "请输入姓名",
+            onSubmit: (inputValue) {
+              controller.refreshList(name: inputValue);
+            },
+          ),
+        ),
+      ],
     );
   }
 }
