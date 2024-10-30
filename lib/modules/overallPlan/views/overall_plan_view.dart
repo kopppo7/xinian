@@ -44,19 +44,22 @@ class OverallPlanView extends GetView<OverallPlanController> {
                     onTap: controller.toOverallPlanInfoFill,
                     child: SizedBox(
                       width: 80.w,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          Container(
-                              width: 1.w,
-                              height: 28.h,
-                              color: ColorUtil.fromHex('#D8CEB4')),
-                          Separator.sizedBox16w,
-                          const Text("测算"),
-                          Separator.sizedBox8w,
-                          Icon(Icons.add_circle_outline,
-                              color: ColorUtil.fromHex('#B3840B'), size: 20)
-                        ],
+                      child: Container(
+                        color: Colors.transparent,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            Container(
+                                width: 1.w,
+                                height: 28.h,
+                                color: ColorUtil.fromHex('#D8CEB4')),
+                            Separator.sizedBox16w,
+                            const Text("测算"),
+                            Separator.sizedBox8w,
+                            Icon(Icons.add_circle_outline,
+                                color: ColorUtil.fromHex('#B3840B'), size: 20)
+                          ],
+                        ),
                       ),
                     ),
                   ),

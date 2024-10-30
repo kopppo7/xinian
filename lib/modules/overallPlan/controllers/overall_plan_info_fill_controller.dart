@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 
 class OverallPlanInfoFillController extends GetxController {
   final soothsaying = const Soothsaying().obs;
+  var enabled = true.obs;
 
   var gender = "".obs;
   var birthday = "".obs;
@@ -18,6 +19,7 @@ class OverallPlanInfoFillController extends GetxController {
   void customerSelection() async {
     var soothsaying = await Get.toNamed(Routes.customerSelection);
     if (soothsaying != null) {
+      enabled.value = false;
       this.soothsaying.value = soothsaying as Soothsaying;
       gender.value = this.soothsaying.value.gender! == '1' ? '男' : '女';
       birthday.value = this
@@ -37,13 +39,19 @@ class OverallPlanInfoFillController extends GetxController {
       EasyLoading.showToast("请填写内容");
       return false;
     }
-    var data = {
-      "name": nameController.text,
-      "gender": gender.value == "女" ? "0" : "1",
-      "birthday": birthday.toString()
-    };
-    add(data,
-        type == 0 ? Routes.overallPlanDetail : Routes.dayOverallPlanDetail);
+
+    String router = type == 0 ? Routes.overallPlanDetail : Routes.dayOverallPlanDetail;
+
+    if(soothsaying.value.id != null) {
+      goDetail(router);
+    } else {
+      var data = {
+        "name": nameController.text,
+        "gender": gender.value == "女" ? "0" : "1",
+        "birthday": birthday.toString()
+      };
+      add(data, router);
+    }
   }
 
   Future add(data, router) async {
@@ -53,8 +61,12 @@ class OverallPlanInfoFillController extends GetxController {
     );
     if (response != null) {
       soothsaying.value = Soothsaying.fromJson(response);
-      Get.toNamed(router,
-          arguments: soothsaying.value);
+      goDetail(router);
     }
+  }
+
+  goDetail(String router) {
+    Get.toNamed(router,
+          arguments: soothsaying.value);
   }
 }

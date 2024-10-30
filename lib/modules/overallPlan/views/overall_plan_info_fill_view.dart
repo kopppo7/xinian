@@ -40,7 +40,8 @@ class OverallPlanInfoFillView extends GetView<OverallPlanInfoFillController> {
               return Column(
                 children: [
                   Container(
-                    padding: EdgeInsets.fromLTRB(31.w, 41.h, 31.w, 50.h),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 40.0, vertical: 30.0),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -48,29 +49,38 @@ class OverallPlanInfoFillView extends GetView<OverallPlanInfoFillController> {
                         Separator.sizedBox12,
                         DInput(
                             placeholder: '请输入姓名',
+                            enabled: controller.enabled.value,
                             suffixView: GestureDetector(
                               onTap: controller.customerSelection,
-                              child: Icon(Icons.search, color: ColorUtil.fromHex('#B3840B'), size: 20),
+                              child: Icon(Icons.search,
+                                  color: ColorUtil.fromHex('#B3840B'),
+                                  size: 20),
                             ),
                             controller: controller.nameController),
                         Separator.sizedBox27,
                         const TitleView(title: "性别"),
                         Separator.sizedBox12,
                         GestureDetector(
-                          onTap: () {
-                            TDPicker.showMultiPicker(context, title: '选择性别', onConfirm: (selected) {
-                              controller.gender.value = controller.genderList[selected[0]];
-                              Navigator.of(context).pop();
-                            }, data: [controller.genderList]);
-                          },
-                          child: Obx(() =>
-                              DInput(placeholder: "请选择性别", text: controller.gender.value.isEmpty ? null : controller.gender.value, enabled: false)),
+                          onTap: controller.enabled.value ? () {
+                              TDPicker.showMultiPicker(context, title: '选择性别',
+                                  onConfirm: (selected) {
+                                controller.gender.value =
+                                    controller.genderList[selected[0]];
+                                Navigator.of(context).pop();
+                              }, data: [controller.genderList]);
+                          } : null,
+                          child: Obx(() => DInput(
+                              placeholder: "请选择性别",
+                              text: controller.gender.value.isEmpty
+                                  ? null
+                                  : controller.gender.value,
+                              enabled: false)),
                         ),
                         Separator.sizedBox27,
                         const TitleView(title: "生日阳历"),
                         Separator.sizedBox12,
                         GestureDetector(
-                          onTap: () {
+                          onTap: controller.enabled.value ? () {
                             TDPicker.showDatePicker(
                               context,
                               title: '选择时间',
@@ -83,7 +93,8 @@ class OverallPlanInfoFillView extends GetView<OverallPlanInfoFillController> {
                                   formattedHour = selected['hour'].toString();
                                 }
 
-                                controller.birthday.value = '${selected['year'].toString().padLeft(4, '0')}-'
+                                controller.birthday.value =
+                                    '${selected['year'].toString().padLeft(4, '0')}-'
                                     '${selected['month'].toString().padLeft(2, '0')}-'
                                     '${selected['day'].toString().padLeft(2, '0')} '
                                     '$formattedHour';
@@ -106,11 +117,13 @@ class OverallPlanInfoFillView extends GetView<OverallPlanInfoFillController> {
                                 controller.currentDate.day,
                               ],
                             );
-                          },
+                          } : null,
                           child: Obx(
                             () => DInput(
                               placeholder: "请选择出生时间",
-                              text: controller.birthday.value.isEmpty ? null : '${controller.birthday.value}时生',
+                              text: controller.birthday.value.isEmpty
+                                  ? null
+                                  : '${controller.birthday.value}时生',
                               enabled: false,
                             ),
                           ),
@@ -120,6 +133,8 @@ class OverallPlanInfoFillView extends GetView<OverallPlanInfoFillController> {
                   ),
                   SizedBox(height: 200.h),
                   DBtn(
+                    width: 295.w,
+                    height: 60.h,
                     isSingle: false,
                     fristText: '生肖运程',
                     onFristTap: () => controller.submitForm(0),
