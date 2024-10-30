@@ -27,8 +27,11 @@ class ImproveLuckDetailController extends GetxController {
 
   Future getQrcode() async {
     final box = GetStorage();
-    var agent = box.read<Agent>(AppConst.agent);
+    var agent = box.read(AppConst.agent);
     if (agent != null) {
+      if (agent is Map<String, dynamic>) {
+        agent = Agent.fromJson(agent);
+      }
       var response = await HttpUtil.getInstance().request(
         'https://testapi.xinian727.cn/api/market/mall-activities/generateWXQRCode',
         queryParameters: {
