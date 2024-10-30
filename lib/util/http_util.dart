@@ -218,7 +218,8 @@ class LogInterceptor extends Interceptor {
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     StringBuffer buffer = StringBuffer();
-    buffer.writeln("请求url：${options.path}");
+    buffer.writeln("请求baseUrl：${options.baseUrl}");
+    buffer.writeln("请求path：${options.path}");
     buffer.writeln("请求头：${options.headers}");
     buffer.writeln("请求方法：${options.method}");
     buffer.writeln("请求QueryParameters：${options.queryParameters}");
