@@ -130,7 +130,7 @@ class FiveElementsView extends GetView<FiveElementsController> {
           height: 45.h,
           child: DInput(
             showIcon: true,
-            placeholder: "请输入姓名",
+            placeholder: "请输入姓名搜索",
             onSubmit: (inputValue) {
               controller.refreshList(name: inputValue);
             },

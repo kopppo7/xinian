@@ -53,7 +53,6 @@ class OverallPlanController extends GetxController {
     }
   }
 
-
   Future<void> refreshList({String? name = ""}) async {
     reset();
     await getList(current.value, name: name);
@@ -65,8 +64,9 @@ class OverallPlanController extends GetxController {
     hasMore.value = true;
   }
 
-  toOverallPlanInfoFill() {
-    Get.toNamed(Routes.overallPlanInfoFill);
+  toOverallPlanInfoFill() async {
+    await Get.toNamed(Routes.overallPlanInfoFill);
+    refreshList();
   }
 
   goOverallPlanDetail(Soothsaying soothsaying) {
