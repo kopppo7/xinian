@@ -17,7 +17,7 @@ class UpdatePasswordView extends GetView<UpdatePasswordController> {
         title: const Text("我的"),
         titleSpacing: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios, size: 15),
+          icon: const Icon(Icons.arrow_back_ios),
           onPressed: () {
             Get.back();
           },

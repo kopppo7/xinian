@@ -14,95 +14,86 @@ class SoothsayingView extends GetView<SoothsayingController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: AppBar(
         title: const Text("五行测算"),
         titleSpacing: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios, size: 15),
+          icon: const Icon(Icons.arrow_back_ios),
           onPressed: () {
             Get.back();
           },
         ),
       ),
-      body: SingleChildScrollView(
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 40.w, vertical: 40.h),
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Container(
-              padding: EdgeInsets.fromLTRB(40.w, 30.h, 40.w, 0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const TitleView(title: "姓名"),
-                  Separator.sizedBox12,
-                  DInput(
-                      placeholder: '请输入姓名',
-                      controller: controller.nameController),
-                  Separator.sizedBox27,
-                  const TitleView(title: "性别"),
-                  Separator.sizedBox12,
-                  GestureDetector(
-                    onTap: () {
-                      TDPicker.showMultiPicker(context, title: '选择性别',
-                          onConfirm: (selected) {
-                        controller.gender.value =
-                            controller.genderList[selected[0]];
-                        Navigator.of(context).pop();
-                      }, data: [controller.genderList]);
-                    },
-                    child: Obx(() => DInput(
-                        placeholder: "请选择性别",
-                        text: controller.gender.value.isEmpty
-                            ? null
-                            : controller.gender.value,
-                        enabled: false)),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const TitleView(title: "姓名"),
+                Separator.sizedBox12,
+                DInput(
+                  placeholder: '请输入姓名',
+                  controller: controller.nameController,
+                ),
+                Separator.sizedBox27,
+                const TitleView(title: "性别"),
+                Separator.sizedBox12,
+                GestureDetector(
+                  onTap: () {
+                    TDPicker.showMultiPicker(context, title: '选择性别', onConfirm: (selected) {
+                      controller.gender.value = controller.genderList[selected[0]];
+                      Navigator.of(context).pop();
+                    }, data: [controller.genderList]);
+                  },
+                  child: Obx(
+                    () => DInput(
+                      placeholder: "请选择性别",
+                      text: controller.gender.value.isEmpty ? null : controller.gender.value,
+                      enabled: false,
+                    ),
                   ),
-                  Separator.sizedBox27,
-                  const TitleView(title: "生日阳历"),
-                  Separator.sizedBox12,
-                  GestureDetector(
-                    onTap: () {
-                      TDPicker.showDatePicker(context, title: '选择时间',
-                          onConfirm: (selected) {
-                        // 检查小时数，如果小于10，则添加前导0
-                        String formattedHour;
-                        if (selected['hour']! < 10) {
-                          formattedHour = '0${selected['hour']}';
-                        } else {
-                          formattedHour = selected['hour'].toString();
-                        }
+                ),
+                Separator.sizedBox27,
+                const TitleView(title: "生日阳历"),
+                Separator.sizedBox12,
+                GestureDetector(
+                  onTap: () {
+                    TDPicker.showDatePicker(context, title: '选择时间', onConfirm: (selected) {
+                      // 检查小时数，如果小于10，则添加前导0
+                      String formattedHour;
+                      if (selected['hour']! < 10) {
+                        formattedHour = '0${selected['hour']}';
+                      } else {
+                        formattedHour = selected['hour'].toString();
+                      }
 
-                        controller.birthday.value =
-                            '${selected['year'].toString().padLeft(4, '0')}-'
-                            '${selected['month'].toString().padLeft(2, '0')}-'
-                            '${selected['day'].toString().padLeft(2, '0')} '
-                            '$formattedHour';
-                        Navigator.of(context).pop();
-                      }, useHour: true, dateStart: [
-                        1905,
-                        01,
-                        01
-                      ], dateEnd: [
-                        controller.currentDate.year,
-                        controller.currentDate.month,
-                        controller.currentDate.day
-                      ], initialDate: [
-                        controller.currentDate.year,
-                        controller.currentDate.month,
-                        controller.currentDate.day
-                      ]);
+                      controller.birthday.value = '${selected['year'].toString().padLeft(4, '0')}-'
+                          '${selected['month'].toString().padLeft(2, '0')}-'
+                          '${selected['day'].toString().padLeft(2, '0')} '
+                          '$formattedHour';
+                      Navigator.of(context).pop();
                     },
-                    child: Obx(() => DInput(
-                        placeholder: "请选择出生时间",
-                        text: controller.birthday.value.isEmpty
-                            ? null
-                            : '${controller.birthday.value}时生',
-                        enabled: false)),
+                        useHour: true,
+                        dateStart: [1905, 01, 01],
+                        dateEnd: [controller.currentDate.year, controller.currentDate.month, controller.currentDate.day],
+                        initialDate: [controller.currentDate.year, controller.currentDate.month, controller.currentDate.day]);
+                  },
+                  child: Obx(
+                    () => DInput(
+                      placeholder: "请选择出生时间",
+                      text: controller.birthday.value.isEmpty ? null : '${controller.birthday.value}时生',
+                      enabled: false,
+                    ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
-            SizedBox(height: 200.h),
             DBtn(
+              height: 70.h,
               isSingle: true,
               fristText: '开始测算',
               onFristTap: controller.submitForm,

@@ -16,7 +16,7 @@ class OverallPlanDetailView extends GetView<OverallPlanDetailController> {
         title: const Text("生肖运程"),
         titleSpacing: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios, size: 15),
+          icon: const Icon(Icons.arrow_back_ios),
           onPressed: () {
             Get.back();
           },

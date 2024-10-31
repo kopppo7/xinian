@@ -21,7 +21,7 @@ class SoothsayingDetailView extends GetView<SoothsayingDetailController> {
         title: const Text("五行测算"),
         titleSpacing: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios, size: 15),
+          icon: const Icon(Icons.arrow_back_ios),
           onPressed: () {
             Get.back();
           },
@@ -153,16 +153,12 @@ _basicView() {
             ),
             padding: EdgeInsets.fromLTRB(18.w, 17.h, 21.w, 14.h),
             child: Column(children: [
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("姓名：", style: customTextLeft),
-                Text(controller.soothsayingDetail.value.name ?? "",
-                    style: customTextRight)
-              ]),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("性别：", style: customTextLeft),
-                Text(controller.soothsayingDetail.value.gender ?? "",
-                    style: customTextRight)
-              ]),
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [Text("姓名：", style: customTextLeft), Text(controller.soothsayingDetail.value.name ?? "", style: customTextRight)]),
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [Text("性别：", style: customTextLeft), Text(controller.soothsayingDetail.value.gender ?? "", style: customTextRight)]),
               Container(
                 alignment: Alignment.topLeft, // 整个Container顶部对齐
                 child: Row(
@@ -203,46 +199,32 @@ _baziView() {
             ),
             padding: EdgeInsets.fromLTRB(18.w, 17.h, 21.w, 14.h),
             child: Column(children: [
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("公历：", style: customTextLeft),
-                Text(controller.soothsayingDetail.value.goli ?? "",
-                    style: customTextRight)
-              ]),
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [Text("公历：", style: customTextLeft), Text(controller.soothsayingDetail.value.goli ?? "", style: customTextRight)]),
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Text("农历：", style: customTextLeft),
-                Text(controller.soothsayingDetail.value.lunarCalendar ?? "",
-                    style: customTextRight)
+                Text(controller.soothsayingDetail.value.lunarCalendar ?? "", style: customTextRight)
               ]),
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Text("八字：", style: customTextLeft),
-                Text(controller.soothsayingDetail.value.eightCharacters ?? "",
-                    style: customTextRight)
+                Text(controller.soothsayingDetail.value.eightCharacters ?? "", style: customTextRight)
               ]),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("木：", style: customTextLeft),
-                Text("${controller.fiveElementsCount['木'] ?? 0}",
-                    style: customTextRight)
-              ]),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("火：", style: customTextLeft),
-                Text("${controller.fiveElementsCount['火'] ?? 0}",
-                    style: customTextRight)
-              ]),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("土：", style: customTextLeft),
-                Text("${controller.fiveElementsCount['土'] ?? 0}",
-                    style: customTextRight)
-              ]),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("金：", style: customTextLeft),
-                Text("${controller.fiveElementsCount['金'] ?? 0}",
-                    style: customTextRight)
-              ]),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("水：", style: customTextLeft),
-                Text("${controller.fiveElementsCount['水'] ?? 0}",
-                    style: customTextRight)
-              ]),
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [Text("木：", style: customTextLeft), Text("${controller.fiveElementsCount['木'] ?? 0}", style: customTextRight)]),
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [Text("火：", style: customTextLeft), Text("${controller.fiveElementsCount['火'] ?? 0}", style: customTextRight)]),
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [Text("土：", style: customTextLeft), Text("${controller.fiveElementsCount['土'] ?? 0}", style: customTextRight)]),
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [Text("金：", style: customTextLeft), Text("${controller.fiveElementsCount['金'] ?? 0}", style: customTextRight)]),
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [Text("水：", style: customTextLeft), Text("${controller.fiveElementsCount['水'] ?? 0}", style: customTextRight)]),
             ])))
       ],
     ),

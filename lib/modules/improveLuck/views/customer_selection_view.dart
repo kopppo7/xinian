@@ -16,7 +16,7 @@ class CustomerSelectionView extends GetView<CustomerSelectionController> {
         title: const Text("客户选择"),
         titleSpacing: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios, size: 15),
+          icon: const Icon(Icons.arrow_back_ios),
           onPressed: () {
             Get.back();
           },
@@ -33,8 +33,7 @@ class CustomerSelectionView extends GetView<CustomerSelectionController> {
                   onRefresh: controller.refreshList,
                   child: NotificationListener<ScrollNotification>(
                     onNotification: (ScrollNotification scrollInfo) {
-                      if (scrollInfo.metrics.pixels ==
-                          scrollInfo.metrics.maxScrollExtent) {
+                      if (scrollInfo.metrics.pixels == scrollInfo.metrics.maxScrollExtent) {
                         controller.loadMore();
                       }
                       return true;
@@ -47,9 +46,7 @@ class CustomerSelectionView extends GetView<CustomerSelectionController> {
                             padding: const EdgeInsets.all(8.0),
                             child: Center(
                               child: Text(
-                                controller.hasMore.value
-                                    ? "加载中..."
-                                    : "没有更多数据了",
+                                controller.hasMore.value ? "加载中..." : "没有更多数据了",
                                 style: const TextStyle(color: Colors.grey),
                               ),
                             ),
@@ -57,12 +54,11 @@ class CustomerSelectionView extends GetView<CustomerSelectionController> {
                         } else {
                           return Column(
                             children: [
-                              Obx(() =>PersonCard(
-                                controller.soothsayings[index],
-                                onTap: controller.selectSoothsaying,
-                                isChecked: controller.selectedSoothsaying.value ==
+                              Obx(() => PersonCard(
                                     controller.soothsayings[index],
-                              )),
+                                    onTap: controller.selectSoothsaying,
+                                    isChecked: controller.selectedSoothsaying.value == controller.soothsayings[index],
+                                  )),
                               Separator.sizedBox18,
                             ],
                           );
@@ -77,8 +73,7 @@ class CustomerSelectionView extends GetView<CustomerSelectionController> {
           DBtn(
             isSingle: true,
             fristText: "确认选择",
-            onFristTap: () => Get.back<Soothsaying>(
-                result: controller.selectedSoothsaying.value),
+            onFristTap: () => Get.back<Soothsaying>(result: controller.selectedSoothsaying.value),
           ),
           Separator.sizedBox20,
         ],
