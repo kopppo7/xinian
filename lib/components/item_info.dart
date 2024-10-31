@@ -31,13 +31,14 @@ class Info extends StatelessWidget {
               child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      title ?? "",
-                      style: TextStyle(
-                        color: ColorUtil.fromHex('#DEB36E'),
-                        fontSize: 14.sp,
+                    if (title != null)
+                      Text(
+                        title!,
+                        style: TextStyle(
+                          color: ColorUtil.fromHex('#DEB36E'),
+                          fontSize: 14.sp,
+                        ),
                       ),
-                    ),
                     Visibility(
                         visible: showBtn ?? false,
                         child: GestureDetector(

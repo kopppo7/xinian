@@ -1,25 +1,17 @@
+import 'package:flutter/material.dart';
 import 'dart:async';
-
-import 'package:designer/dtos/page.dart';
+import 'package:designer/dtos/page.dart' as Page;
 import 'package:designer/dtos/page_param.dart';
 import 'package:designer/models/soothsaying.dart';
 import 'package:designer/routes/app_pages.dart';
 import 'package:designer/util/http_util.dart';
 import 'package:get/get.dart';
 
-class RefreshDashboardEvent {}
-
 class FiveElementsController extends GetxController {
+  final TextEditingController searchVal = TextEditingController();
   final soothsayings = <Soothsaying>[].obs;
   final current = 1.obs;
   final hasMore = true.obs;
-  StreamSubscription<RefreshDashboardEvent>? _dataChangeSubscription;
-
-  @override
-  void onClose() {
-    _dataChangeSubscription?.cancel();
-    super.onClose();
-  }
 
   @override
   void onReady() {
@@ -37,7 +29,7 @@ class FiveElementsController extends GetxController {
     var response =
         await httpUtil.post('/customerSoothsaying/listPage', data: pageParam);
     if (response != null) {
-      Page page = Page.fromJson(response);
+      Page.Page page = Page.Page.fromJson(response);
 
       if (page.records!.isEmpty) {
         hasMore.value = false; // 没有更多数据
@@ -54,15 +46,16 @@ class FiveElementsController extends GetxController {
     }
   }
 
-  Future<void> refreshList({String? name = ""}) async {
-    reset();
+  Future<void> refreshList({String? name = "", bool? isPull = false}) async {
+    reset(isPull: isPull);
     await getList(current.value, name: name);
   }
 
-  void reset() {
+  void reset({bool? isPull}) {
     soothsayings.clear();
     current.value = 1;
     hasMore.value = true;
+    if(isPull == true) searchVal.clear(); // 下拉刷新时清空搜索值
   }
 
   goImproveLuckdetail([Soothsaying? soothsaying]) {

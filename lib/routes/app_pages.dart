@@ -117,6 +117,11 @@ class AppPages {
           page: () => const ImgBg(child: LuckOverallPlanView()),
           bindings: [LuckOverallPlanBinding()],
         ),
+        GetPage(
+          name: _Paths.directionDisabuse,
+          page: () => const ImgBg(child: DirectionDisabuseView()),
+          bindings: [DirectionDisabuseBinding()],
+        ),
       ],
     ),
   ];

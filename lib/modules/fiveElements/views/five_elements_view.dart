@@ -26,8 +26,9 @@ class FiveElementsView extends GetView<FiveElementsController> {
             Expanded(
               child: Obx(() {
                 return RefreshIndicator(
-                  onRefresh: controller.refreshList,
+                  onRefresh: () => controller.refreshList(isPull: true),
                   child: ListView.separated(
+                    physics: const AlwaysScrollableScrollPhysics(), // 确保可以一直滚动
                     controller: _createScrollController(controller),
                     itemCount: controller.soothsayings.length + 1,
                     itemBuilder: (context, index) {
@@ -129,6 +130,7 @@ class FiveElementsView extends GetView<FiveElementsController> {
         SizedBox(
           height: 45.h,
           child: DInput(
+            controller: controller.searchVal,
             showIcon: true,
             placeholder: "请输入姓名搜索",
             onSubmit: (inputValue) {

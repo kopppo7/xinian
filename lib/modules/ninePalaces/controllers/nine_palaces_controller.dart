@@ -1,3 +1,69 @@
+import 'dart:async';
+
+import 'package:designer/dtos/page.dart' as Page;
+import 'package:designer/dtos/page_param.dart';
+import 'package:designer/models/home_nine_palaces.dart';
+import 'package:designer/routes/app_pages.dart';
+import 'package:designer/util/http_util.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class NinePalacesController extends GetxController {}
+class NinePalacesController extends GetxController {
+  final TextEditingController searchVal = TextEditingController();
+  final homeNinePalacess = <HomeNinePalaces>[].obs;
+  final current = 1.obs;
+  final hasMore = true.obs;
+
+  @override
+  void onReady() {
+    super.onReady();
+    getList(current.value);
+  }
+
+  Future getList(int current, {String? name = ""}) async {
+    if (!hasMore.value) return;
+
+    HttpUtil httpUtil = HttpUtil.getInstance();
+    PageParam pageParam = name != ""
+        ? PageParam.normal(current: current, size: 20, data: {"title": name})
+        : PageParam.normal(current: current, size: 20,);
+    var response =
+        await httpUtil.post('/app/luck/home/listPage', data: pageParam);
+    if (response != null) {
+      Page.Page page = Page.Page.fromJson(response);
+
+      if (page.records!.isEmpty) {
+        hasMore.value = false; // 没有更多数据
+      } else {
+        homeNinePalacess.addAll(
+            page.records!.map((item) => HomeNinePalaces.fromJson(item)).toList());
+
+        // 检查数据长度决定是否还有更多数据
+        if (page.records!.length < page.size) {
+          hasMore.value = false;
+        }
+        this.current.value++;
+      }
+    }
+  }
+
+  Future<void> refreshList({String? name = "", bool? isPull = false}) async {
+    reset(isPull: isPull);
+    await getList(current.value, name: name);
+  }
+
+  void reset({bool? isPull}) {
+    homeNinePalacess.clear();
+    current.value = 1;
+    hasMore.value = true;
+    if(isPull == true) searchVal.clear(); // 下拉刷新时清空搜索值
+  }
+
+  toHouseTypeTest() {
+    Get.toNamed(Routes.houseTypeTest);
+  }
+
+  toDirectionDisabuse(HomeNinePalaces homeNinePalace) {
+    Get.toNamed(Routes.directionDisabuse, arguments: homeNinePalace);
+  }
+}

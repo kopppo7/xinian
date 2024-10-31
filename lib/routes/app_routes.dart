@@ -11,9 +11,10 @@ abstract class Routes {
 
   static const improveLuck = _Paths.improveLuck;
   static const improveLuckDetail = _Paths.improveLuck + _Paths.detail;
+  static const customerSelection = _Paths.improveLuck + _Paths.customerSelection;
 
   static const houseTypeTest = _Paths.houseTypeTest;
-  static const customerSelection = _Paths.improveLuck + _Paths.customerSelection;
+  static const directionDisabuse = _Paths.directionDisabuse;
 
   static const overallPlan = _Paths.overallPlan;
   static const overallPlanDetail = _Paths.overallPlanDetail;
@@ -41,5 +42,6 @@ abstract class _Paths {
   static const luckOverallPlan = '/luckOverallPlan';
   static const overallPlanInfoFill = '/overallPlanInfoFill';
   static const overallPlanDetail = '/overallPlanDetail';
+  static const directionDisabuse = '/directionDisabuse';
   static const detail = '/:id';
 }
