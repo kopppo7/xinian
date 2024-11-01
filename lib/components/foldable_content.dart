@@ -1,5 +1,6 @@
 library;
 
+import 'package:designer/components/separator.dart';
 import 'package:flutter/material.dart';
 
 enum JhCollapseStyle {
@@ -171,7 +172,7 @@ class _JhCollapseViewState extends State<JhCollapseView> {
 
   _title(titleStyle) {
     return Row(
-      children: [Flexible(child: Text(widget.title, style: titleStyle)), const SizedBox(width: 10)],
+      children: [Flexible(child: Text(widget.title, style: titleStyle)), Separator.sizedBox10w],
     );
   }
 }
@@ -201,12 +202,12 @@ Widget separatorView(
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const SizedBox(width: 8),
+            Separator.sizedBox8w,
             Flexible(child: Text(title, style: titleStyle)),
             isSeeMore
                 ? Icon(isExpand ? Icons.arrow_drop_up : Icons.arrow_drop_down, size: 22, color: arrowColor)
                 : Icon(isExpand ? Icons.arrow_drop_down : Icons.arrow_right, size: 22, color: arrowColor),
-            const SizedBox(width: 2),
+            Separator.sizedBox2w,
           ],
         ),
       ),

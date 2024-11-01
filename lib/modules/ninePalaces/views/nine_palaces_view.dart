@@ -1,3 +1,5 @@
+import 'package:designer/common/app_const.dart';
+import 'package:designer/components/add_suffix_btn.dart';
 import 'package:designer/components/d_input.dart';
 import 'package:designer/components/separator.dart';
 import 'package:designer/modules/ninePalaces/controllers/nine_palaces_controller.dart';
@@ -15,7 +17,7 @@ class NinePalacesView extends GetView<NinePalacesController> {
         resizeToAvoidBottomInset: false,
         body: SafeArea(
             child: Padding(
-          padding: EdgeInsets.all(18.w),
+          padding: AppConst.pagePadding,
           child: Column(children: [
             SizedBox(
               height: 45.h,
@@ -26,28 +28,10 @@ class NinePalacesView extends GetView<NinePalacesController> {
                 onSubmit: (inputValue) {
                   controller.refreshList(name: inputValue);
                 },
-                suffixView: GestureDetector(
-                  onTap: controller.toHouseTypeTest,
-                  child: SizedBox(
-                    width: 110.w,
-                    child: Container(
-                      color: Colors.transparent,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          Container(width: 1.w, height: 28.h, color: ColorUtil.fromHex('#D8CEB4')),
-                          Separator.sizedBox16w,
-                          const Text("居家九宫"),
-                          Separator.sizedBox8w,
-                          Icon(Icons.add_circle_outline, color: ColorUtil.fromHex('#B3840B'), size: 20)
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
+                suffixView: AddSuffixBtn(text: "测算", width: 110.w, onTap: controller.toHouseTypeTest),
               ),
             ),
-            Separator.sizedBox18,
+            Separator.sizedBox18h,
             // 上滑刷新，加载更多
             Expanded(
               child: Obx(() {
@@ -101,12 +85,10 @@ class NinePalacesView extends GetView<NinePalacesController> {
   }
 
   Widget _buildLoadingIndicator(NinePalacesController controller) {
-    return Center(
-      child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 20.h),
-        child: Obx(
-          () => Text(controller.hasMore.value ? "加载中..." : "没有更多数据了", style: TextStyle(fontSize: 14.sp, color: Colors.grey)),
-        ),
+    return Container(
+      margin: AppConst.hasMoreModeMargin,
+      child: Center(
+        child: Text(controller.hasMore.value ? "加载中..." : "没有更多数据了", style: TextStyle(fontSize: 14.sp, color: Colors.grey)),
       ),
     );
   }

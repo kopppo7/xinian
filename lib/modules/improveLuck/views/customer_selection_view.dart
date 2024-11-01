@@ -1,3 +1,4 @@
+import 'package:designer/common/app_const.dart';
 import 'package:designer/components/d_btn.dart';
 import 'package:designer/components/separator.dart';
 import 'package:designer/models/soothsaying.dart';
@@ -24,7 +25,7 @@ class CustomerSelectionView extends GetView<CustomerSelectionController> {
       body: Column(children: [
         Expanded(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 22, 20, 0),
+            padding: AppConst.pagePadding,
             child: GetBuilder<CustomerSelectionController>(
               id: 'customerList',
               builder: (controller) => RefreshIndicator(
@@ -40,12 +41,7 @@ class CustomerSelectionView extends GetView<CustomerSelectionController> {
                       itemCount: controller.soothsayings.length + 1, // +1用于底部显示“没有更多数据了”
                       itemBuilder: (context, index) {
                         if (index == controller.soothsayings.length) {
-                          return Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Center(
-                              child: Text(controller.hasMore.value ? "加载中..." : "没有更多数据了", style: const TextStyle(color: Colors.grey)),
-                            ),
-                          );
+                          return Center(child: Text(controller.hasMore.value ? "加载中..." : "没有更多数据了", style: const TextStyle(color: Colors.grey)));
                         } else {
                           return Column(
                             children: [
@@ -56,7 +52,7 @@ class CustomerSelectionView extends GetView<CustomerSelectionController> {
                                   isChecked: controller.selectedSoothsaying.value == controller.soothsayings[index],
                                 ),
                               ),
-                              Separator.sizedBox18,
+                              Separator.sizedBox18h,
                             ],
                           );
                         }
@@ -71,7 +67,7 @@ class CustomerSelectionView extends GetView<CustomerSelectionController> {
           fristText: "确认选择",
           onFristTap: () => Get.back<Soothsaying>(result: controller.selectedSoothsaying.value),
         ),
-        Separator.sizedBox20,
+        Separator.sizedBox20h,
       ]),
     );
   }

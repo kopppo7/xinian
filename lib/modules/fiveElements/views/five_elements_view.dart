@@ -1,3 +1,4 @@
+import 'package:designer/common/app_const.dart';
 import 'package:designer/components/d_btn.dart';
 import 'package:designer/components/d_input.dart';
 import 'package:designer/components/list_view.dart';
@@ -17,10 +18,10 @@ class FiveElementsView extends GetView<FiveElementsController> {
     return Scaffold(
       resizeToAvoidBottomInset: false,
       body: Padding(
-        padding: EdgeInsets.all(18.w),
+        padding: AppConst.pagePadding,
         child: Column(children: [
           _buildTopBoxs(controller),
-          Separator.sizedBox18,
+          Separator.sizedBox18h,
           // 上滑刷新，加载更多
           Expanded(
             child: Obx(() {
@@ -37,7 +38,7 @@ class FiveElementsView extends GetView<FiveElementsController> {
                       return _buildLoadingIndicator(controller);
                     }
                   },
-                  separatorBuilder: (context, index) => SizedBox(height: 15.h),
+                  separatorBuilder: (context, index) => const SizedBox(),
                 ),
               );
             }),
@@ -61,7 +62,7 @@ class FiveElementsView extends GetView<FiveElementsController> {
     var soothsaying = controller.soothsayings[index];
     return ListItemView(
       soothsaying: soothsaying,
-      margin: index == 0 ? EdgeInsets.only(top: 0.h) : EdgeInsets.only(top: 15.h),
+      margin: index == 0 ? EdgeInsets.only(top: 0.h) : EdgeInsets.only(top: 18.h),
       controls: _buildControls(controller, soothsaying),
     );
   }
@@ -82,13 +83,10 @@ class FiveElementsView extends GetView<FiveElementsController> {
   }
 
   Widget _buildLoadingIndicator(FiveElementsController controller) {
-    return Center(
-      child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 20.h),
-        child: Text(
-          controller.hasMore.value ? "加载中..." : "没有更多数据了",
-          style: TextStyle(fontSize: 14.sp, color: Colors.grey),
-        ),
+    return Container(
+      margin: AppConst.hasMoreModeMargin,
+      child: Center(
+        child: Text(controller.hasMore.value ? "加载中..." : "没有更多数据了", style: TextStyle(fontSize: 14.sp, color: Colors.grey)),
       ),
     );
   }
@@ -102,7 +100,6 @@ class FiveElementsView extends GetView<FiveElementsController> {
             subTitle: '查五行测运势',
             iconUrl: 'asset/images/magic_circle_icon.png',
             onTap: controller.goSoothsaying),
-        SizedBox(width: 15.w), // 两个盒子之间的间距
         // 第二个盒子
         TopBox(
           imgUrl: 'asset/images/yunshitisheng.png',
@@ -111,7 +108,7 @@ class FiveElementsView extends GetView<FiveElementsController> {
           onTap: controller.goImproveLuckdetail,
         ),
       ]),
-      SizedBox(height: 17.h),
+      Separator.sizedBox18h,
       SizedBox(
         height: 45.h,
         child: DInput(

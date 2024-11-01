@@ -37,7 +37,7 @@ class _ListItemViewState extends State<ListItemView> {
             Text('性别: ${widget.soothsaying?.gender == '1' ? '男' : '女'}', style: TextStyle(fontSize: 14.sp)),
             Text('生辰: ${widget.soothsaying?.birthday}', style: TextStyle(fontSize: 14.sp)),
             Text('测算时间: ${widget.soothsaying?.createTime}', style: TextStyle(fontSize: 14.sp)),
-            Separator.sizedBox12,
+            Separator.sizedBox12h,
             widget.controls
           ],
         ),

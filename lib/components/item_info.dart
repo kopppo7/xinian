@@ -1,3 +1,4 @@
+import 'package:designer/common/app_const.dart';
 import 'package:flutter/material.dart';
 import 'package:designer/util/color_util.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -20,7 +21,7 @@ class Info extends StatelessWidget {
       child: Column(children: [
         Container(
           width: 1.sw,
-          margin: EdgeInsets.fromLTRB(5.w, 8.h, 0, 8.h),
+          margin: AppConst.detailTitleMargin,
           child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             if (title != null) Text(title!, style: TextStyle(color: ColorUtil.fromHex('#DEB36E'), fontSize: 14.sp)),
             Visibility(
@@ -49,7 +50,7 @@ class Info extends StatelessWidget {
         Container(
           width: 1.sw,
           decoration: BoxDecoration(borderRadius: BorderRadius.circular(13.r), color: const Color(0xFFF1E8D1)),
-          padding: EdgeInsets.all(17.w),
+          padding: AppConst.detailInfoPadding,
           child: Text(content, style: TextStyle(fontWeight: FontWeight.w500, fontSize: 14.sp)),
         )
       ]),

@@ -1,3 +1,5 @@
+import 'package:designer/common/app_const.dart';
+import 'package:designer/components/separator.dart';
 import 'package:designer/modules/mine/controllers/mine_controller.dart';
 import 'package:designer/util/update_util.dart';
 import 'package:flutter/material.dart';
@@ -12,7 +14,7 @@ class MineView extends GetView<MineController> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Padding(
-        padding: EdgeInsets.symmetric(vertical: 30.h, horizontal: 23.w),
+        padding: AppConst.pagePadding,
         child: Column(
           children: [
             Row(
@@ -26,25 +28,18 @@ class MineView extends GetView<MineController> {
                   ),
                   margin: EdgeInsets.only(right: 20.w),
                 ),
-                Obx(() => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Row(
-                        children: [
-                          Text(
-                            controller.detail.value.name ?? "",
-                            style: TextStyle(fontSize: 19.sp, fontWeight: FontWeight.bold, color: Colors.white),
-                          ),
-                          SizedBox(width: 11.w),
-                          Text(
-                            '代理工号',
-                            style: TextStyle(fontSize: 14.sp, color: const Color(0xFFF1E8D1)),
-                          )
-                        ],
-                      ),
-                      Text(
-                        '商城ID: ${controller.detail.value.mallId ?? ""}',
-                        style: TextStyle(fontSize: 16.sp, color: const Color(0xFF0A847E)),
-                      ),
-                    ])),
+                Obx(
+                  () => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Row(
+                      children: [
+                        Text(controller.detail.value.name ?? "", style: TextStyle(fontSize: 19.sp, fontWeight: FontWeight.bold, color: Colors.white)),
+                        Separator.sizedBox8w,
+                        Text('代理工号', style: TextStyle(fontSize: 14.sp, color: const Color(0xFFF1E8D1)))
+                      ],
+                    ),
+                    Text('商城ID: ${controller.detail.value.mallId ?? ""}', style: TextStyle(fontSize: 16.sp, color: const Color(0xFF0A847E))),
+                  ]),
+                ),
                 const Spacer(),
                 Text('>', style: TextStyle(fontSize: 20.sp, color: ColorUtil.fromHex('#F1E8D1'))),
               ],

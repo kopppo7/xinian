@@ -1,7 +1,8 @@
+import 'package:designer/common/app_const.dart';
 import 'package:designer/components/d_btn.dart';
 import 'package:designer/components/d_input.dart';
-import 'package:designer/components/separator.dart';
 import 'package:designer/components/item_info_title.dart';
+import 'package:designer/components/separator.dart';
 import 'package:designer/modules/overallPlan/controllers/overall_plan_info_fill_controller.dart';
 import 'package:designer/util/color_util.dart';
 import 'package:flutter/material.dart';
@@ -28,17 +29,14 @@ class OverallPlanInfoFillView extends GetView<OverallPlanInfoFillController> {
         ),
       ),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 40.w, vertical: 40.h),
+        padding: AppConst.fillPagePadding,
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Column(
               children: [
                 Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const TitleView(title: "姓名"),
-                    Separator.sizedBox12,
+                    TitleView(title: "姓名", margin: AppConst.fillFirstInputTitleMargin),
                     DInput(
                       placeholder: '请输入姓名',
                       enabled: controller.enabled.value,
@@ -48,9 +46,7 @@ class OverallPlanInfoFillView extends GetView<OverallPlanInfoFillController> {
                       ),
                       controller: controller.nameController,
                     ),
-                    Separator.sizedBox27,
                     const TitleView(title: "性别"),
-                    Separator.sizedBox12,
                     GestureDetector(
                       onTap: controller.enabled.value
                           ? () {
@@ -68,9 +64,7 @@ class OverallPlanInfoFillView extends GetView<OverallPlanInfoFillController> {
                         ),
                       ),
                     ),
-                    Separator.sizedBox27,
                     const TitleView(title: "生日阳历"),
-                    Separator.sizedBox12,
                     GestureDetector(
                       onTap: controller.enabled.value
                           ? () {
@@ -93,21 +87,9 @@ class OverallPlanInfoFillView extends GetView<OverallPlanInfoFillController> {
                                   Navigator.of(context).pop();
                                 },
                                 useHour: true,
-                                dateStart: [
-                                  1905,
-                                  01,
-                                  01,
-                                ],
-                                dateEnd: [
-                                  controller.currentDate.year,
-                                  controller.currentDate.month,
-                                  controller.currentDate.day,
-                                ],
-                                initialDate: [
-                                  controller.currentDate.year,
-                                  controller.currentDate.month,
-                                  controller.currentDate.day,
-                                ],
+                                dateStart: [1905, 01, 01],
+                                dateEnd: [controller.currentDate.year, controller.currentDate.month, controller.currentDate.day],
+                                initialDate: [controller.currentDate.year, controller.currentDate.month, controller.currentDate.day],
                               );
                             }
                           : null,
@@ -123,6 +105,7 @@ class OverallPlanInfoFillView extends GetView<OverallPlanInfoFillController> {
                 ),
               ],
             ),
+            Separator.sizedBox200h,
             DBtn(
               height: 70.h,
               isSingle: false,

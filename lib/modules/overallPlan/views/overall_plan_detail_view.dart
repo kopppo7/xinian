@@ -1,3 +1,4 @@
+import 'package:designer/common/app_const.dart';
 import 'package:designer/components/analyze_title.dart';
 import 'package:designer/components/item_info.dart';
 import 'package:designer/modules/overallPlan/controllers/overall_plan_detail_controller.dart';
@@ -23,7 +24,7 @@ class OverallPlanDetailView extends GetView<OverallPlanDetailController> {
         ),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(20),
+        padding: AppConst.pagePadding,
         children: [
           const AnalyzeTitle(title: "基础信息"),
           _basicView(),
@@ -52,29 +53,20 @@ class OverallPlanDetailView extends GetView<OverallPlanDetailController> {
           Obx(
             () => Container(
               decoration: BoxDecoration(borderRadius: BorderRadius.circular(13.r), color: ColorUtil.fromHex("#F1E8D1")),
-              padding: EdgeInsets.fromLTRB(18.w, 17.h, 21.w, 14.h),
+              padding: AppConst.detailInfoPadding,
               child: Column(
                 children: [
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text("姓名：", style: customTextLeft),
-                      Text(controller.detail.value.name ?? "", style: customTextRight),
-                    ],
+                    children: [Text("姓名：", style: customTextLeft), Text(controller.detail.value.name ?? "", style: customTextRight)],
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text("生肖：", style: customTextLeft),
-                      Text(controller.detail.value.shengxiao ?? "", style: customTextRight),
-                    ],
+                    children: [Text("生肖：", style: customTextLeft), Text(controller.detail.value.shengxiao ?? "", style: customTextRight)],
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text("性别：", style: customTextLeft),
-                      Text(controller.detail.value.gender == 0 ? '女' : '男', style: customTextRight),
-                    ],
+                    children: [Text("性别：", style: customTextLeft), Text(controller.detail.value.gender == 0 ? '女' : '男', style: customTextRight)],
                   ),
                   Container(
                     alignment: Alignment.topLeft,

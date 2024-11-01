@@ -1,3 +1,4 @@
+import 'package:designer/common/app_const.dart';
 import 'package:designer/components/item_info.dart';
 import 'package:designer/components/qrcode_popup.dart';
 import 'package:designer/modules/overallPlan/controllers/luck_overall_plan_controller.dart';
@@ -39,7 +40,7 @@ class LuckOverallPlanView extends GetView<LuckOverallPlanController> {
       ),
       body: Obx(
         () => ListView(
-          padding: const EdgeInsets.all(20),
+          padding: AppConst.pagePadding,
           children: [
             Info(title: controller.detail.value.yunshizhanwangTitle, content: controller.detail.value.yunshizhanwangContent ?? ""),
             Info(title: "财运篇·${controller.detail.value.caiyunTitle}", content: controller.detail.value.caiyunContent ?? ""),

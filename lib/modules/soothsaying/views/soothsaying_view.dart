@@ -1,3 +1,4 @@
+import 'package:designer/common/app_const.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -26,17 +27,14 @@ class SoothsayingView extends GetView<SoothsayingController> {
         ),
       ),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 40.w, vertical: 40.h),
-        child: Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+        padding: AppConst.fillPagePadding,
+        child: Column(children: [
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const TitleView(title: "姓名"),
-              Separator.sizedBox12,
+              TitleView(title: "姓名", margin: AppConst.fillFirstInputTitleMargin),
               DInput(placeholder: '请输入姓名', controller: controller.nameController),
-              Separator.sizedBox27,
               const TitleView(title: "性别"),
-              Separator.sizedBox12,
               GestureDetector(
                 onTap: () {
                   TDPicker.showMultiPicker(context, title: '选择性别', onConfirm: (selected) {
@@ -48,9 +46,7 @@ class SoothsayingView extends GetView<SoothsayingController> {
                   () => DInput(placeholder: "请选择性别", text: controller.gender.value.isEmpty ? null : controller.gender.value, enabled: false),
                 ),
               ),
-              Separator.sizedBox27,
               const TitleView(title: "生日阳历"),
-              Separator.sizedBox12,
               GestureDetector(
                 onTap: () {
                   TDPicker.showDatePicker(context, title: '选择时间', onConfirm: (selected) {
@@ -83,6 +79,7 @@ class SoothsayingView extends GetView<SoothsayingController> {
               ),
             ],
           ),
+          Separator.sizedBox200h,
           DBtn(height: 70.h, isSingle: true, fristText: '开始测算', onFristTap: controller.submitForm),
         ]),
       ),

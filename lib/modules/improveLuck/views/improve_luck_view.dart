@@ -1,3 +1,4 @@
+import 'package:designer/common/app_const.dart';
 import 'package:designer/components/check_btn.dart';
 import 'package:designer/components/d_btn.dart';
 import 'package:designer/components/d_input.dart';
@@ -26,8 +27,8 @@ class ImproveLuckView extends GetView<ImproveLuckController> {
         ),
       ),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 40.w, vertical: 40.h),
-        child: Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+        padding: AppConst.fillPagePadding,
+        child: Column(children: [
           Obx(() {
             String? gender;
             if (controller.soothsaying.value.gender != null) {
@@ -35,8 +36,7 @@ class ImproveLuckView extends GetView<ImproveLuckController> {
             }
             return Column(
               children: [
-                const TitleView(title: "姓名"),
-                Separator.sizedBox12,
+                TitleView(title: "姓名", margin: EdgeInsets.only(top: 0.h, bottom: 12.h)),
                 GestureDetector(
                   onTap: controller.customerSelection,
                   child: DInput(
@@ -45,17 +45,11 @@ class ImproveLuckView extends GetView<ImproveLuckController> {
                     text: controller.soothsaying.value.name,
                   ),
                 ),
-                Separator.sizedBox27,
                 const TitleView(title: "性别"),
-                Separator.sizedBox12,
                 DInput(placeholder: "请选择客户", enabled: false, text: gender),
-                Separator.sizedBox27,
                 const TitleView(title: "生日阳历"),
-                Separator.sizedBox12,
                 DInput(placeholder: "请选择客户", enabled: false, text: controller.soothsaying.value.birthday),
-                Separator.sizedBox27,
                 const TitleView(title: "提运"),
-                Separator.sizedBox12,
                 Wrap(
                   direction: Axis.horizontal,
                   spacing: 10.w,
@@ -73,6 +67,7 @@ class ImproveLuckView extends GetView<ImproveLuckController> {
               ],
             );
           }),
+          Separator.sizedBox80h,
           DBtn(height: 70.h, isSingle: true, fristText: '开始提运', onFristTap: controller.submitForm),
         ]),
       ),

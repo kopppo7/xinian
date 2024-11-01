@@ -1,3 +1,4 @@
+import 'package:designer/common/app_const.dart';
 import 'package:designer/components/d_btn.dart';
 import 'package:designer/components/foldable_content.dart';
 import 'package:designer/components/item_info.dart';
@@ -28,10 +29,10 @@ class SoothsayingDetailView extends GetView<SoothsayingDetailController> {
         ),
       ),
       body: ListView(
-        padding: EdgeInsets.all(20.w),
+        padding: AppConst.pagePadding,
         children: [
           const Center(child: LogoImg()),
-          SizedBox(height: 22.h),
+          Separator.sizedBox45h,
           Center(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -39,10 +40,9 @@ class SoothsayingDetailView extends GetView<SoothsayingDetailController> {
               children: [
                 const AnalyzeTitle(title: "基础信息"),
                 _basicView(),
-                Separator.sizedBox8,
                 const AnalyzeTitle(title: "五行八字"),
                 _baziView(),
-                Separator.sizedBox20,
+                Separator.sizedBox20h,
                 JhCollapseView(
                   isFold: true,
                   title: '五行力量',
@@ -50,6 +50,7 @@ class SoothsayingDetailView extends GetView<SoothsayingDetailController> {
                   titleStyle: titleStyle,
                   arrowColor: ColorUtil.fromHex('#0F8B7D'),
                 ),
+                Separator.sizedBox8h,
                 JhCollapseView(
                   isFold: true,
                   title: '日干人格',
@@ -57,6 +58,7 @@ class SoothsayingDetailView extends GetView<SoothsayingDetailController> {
                   titleStyle: titleStyle,
                   arrowColor: ColorUtil.fromHex('#0F8B7D'),
                 ),
+                Separator.sizedBox8h,
                 JhCollapseView(
                   isFold: true,
                   title: '日干论命',
@@ -64,6 +66,7 @@ class SoothsayingDetailView extends GetView<SoothsayingDetailController> {
                   titleStyle: titleStyle,
                   arrowColor: ColorUtil.fromHex('#0F8B7D'),
                 ),
+                Separator.sizedBox8h,
                 JhCollapseView(
                   isFold: true,
                   title: '综合命盘',
@@ -74,7 +77,7 @@ class SoothsayingDetailView extends GetView<SoothsayingDetailController> {
               ],
             ),
           ),
-          Separator.sizedBox18,
+          Separator.sizedBox18h,
           DBtn(isSingle: true, fristText: '运势提升', onFristTap: controller.goImproveLuckdetail),
         ],
       ),
@@ -83,14 +86,16 @@ class SoothsayingDetailView extends GetView<SoothsayingDetailController> {
 
   _wuxingView() {
     final controller = Get.find<SoothsayingDetailController>();
-    return Obx(() => Column(
-          children: [
-            Info(title: '日主五行属性', content: controller.soothsayingDetail.value.wuxingliliang?.rizhuwuxing ?? ""),
-            Info(title: '善用神参考', content: controller.soothsayingDetail.value.wuxingliliang?.shanyongshencankao ?? ""),
-            Info(title: '结论', content: controller.soothsayingDetail.value.wuxingliliang?.jielun ?? ""),
-            Separator.sizedBox8,
-          ],
-        ));
+    return Obx(
+      () => Column(
+        children: [
+          Info(title: '日主五行属性', content: controller.soothsayingDetail.value.wuxingliliang?.rizhuwuxing ?? ""),
+          Info(title: '善用神参考', content: controller.soothsayingDetail.value.wuxingliliang?.shanyongshencankao ?? ""),
+          Info(title: '结论', content: controller.soothsayingDetail.value.wuxingliliang?.jielun ?? ""),
+          Separator.sizedBox8h,
+        ],
+      ),
+    );
   }
 
   _riganView() {
@@ -100,10 +105,8 @@ class SoothsayingDetailView extends GetView<SoothsayingDetailController> {
             Info(title: '日干分析', content: controller.soothsayingDetail.value.riganrenge?.riganfenxi ?? ""),
             Info(title: '日干人格', content: controller.soothsayingDetail.value.riganrenge?.riganrenge ?? ""),
             Info(
-              title: controller.soothsayingDetail.value.riganrenge?.ming ?? "",
-              content: controller.soothsayingDetail.value.riganrenge?.mingjieguo ?? "",
-            ),
-            Separator.sizedBox8,
+                title: controller.soothsayingDetail.value.riganrenge?.ming ?? "",
+                content: controller.soothsayingDetail.value.riganrenge?.mingjieguo ?? ""),
           ],
         ));
   }
@@ -117,8 +120,7 @@ class SoothsayingDetailView extends GetView<SoothsayingDetailController> {
           Info(title: '爱情解析', content: controller.soothsayingDetail.value.riganlunming?.aiqingjiexi ?? ""),
           Info(title: '事业解析', content: controller.soothsayingDetail.value.riganlunming?.shiyejiexi ?? ""),
           Info(title: '财运解析', content: controller.soothsayingDetail.value.riganlunming?.caiyunjiexi ?? ""),
-          Info(title: '健康解析', content: controller.soothsayingDetail.value.riganlunming?.jiankangjiexi ?? ""),
-          Separator.sizedBox8,
+          Info(title: '健康解析', content: controller.soothsayingDetail.value.riganlunming?.jiankangjiexi ?? "")
         ],
       ),
     );
@@ -133,8 +135,7 @@ class SoothsayingDetailView extends GetView<SoothsayingDetailController> {
           Info(title: '宜从事行业', content: controller.soothsayingDetail.value.zonghemingpan?.yicongshihangye ?? ""),
           Info(title: '月日时命理', content: controller.soothsayingDetail.value.zonghemingpan?.yuerishimingli.toString() ?? ""),
           Info(title: '生肖个性', content: controller.soothsayingDetail.value.zonghemingpan?.shengxiaogexing ?? ""),
-          Info(title: '${DateTime.now().year}年生肖运势', content: controller.soothsayingDetail.value.zonghemingpan?.yunshi ?? ""),
-          Separator.sizedBox8,
+          Info(title: '${DateTime.now().year}年生肖运势', content: controller.soothsayingDetail.value.zonghemingpan?.yunshi ?? "")
         ],
       ),
     );
@@ -151,7 +152,7 @@ class SoothsayingDetailView extends GetView<SoothsayingDetailController> {
           Obx(
             () => Container(
               decoration: BoxDecoration(borderRadius: BorderRadius.circular(13.r), color: ColorUtil.fromHex("#F1E8D1")),
-              padding: EdgeInsets.fromLTRB(18.w, 17.h, 21.w, 14.h),
+              padding: AppConst.detailInfoPadding,
               child: Column(
                 children: [
                   Row(
@@ -200,7 +201,7 @@ class SoothsayingDetailView extends GetView<SoothsayingDetailController> {
         Obx(
           () => Container(
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(13.r), color: ColorUtil.fromHex("#F1E8D1")),
-            padding: EdgeInsets.fromLTRB(18.w, 17.h, 21.w, 14.h),
+            padding: AppConst.detailInfoPadding,
             child: Column(children: [
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,

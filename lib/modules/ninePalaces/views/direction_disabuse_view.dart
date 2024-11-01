@@ -1,7 +1,7 @@
+import 'package:designer/common/app_const.dart';
 import 'package:designer/components/item_info.dart';
 import 'package:designer/modules/ninePalaces/controllers/direction_disabuse_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class DirectionDisabuseView extends GetView<DirectionDisabuseController> {
@@ -16,7 +16,7 @@ class DirectionDisabuseView extends GetView<DirectionDisabuseController> {
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 22.w, vertical: 25.h),
+            padding: AppConst.pagePadding,
             child: Obx(() => Info(content: controller.detail.value.content ?? "")),
           ),
         ),

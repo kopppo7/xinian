@@ -19,10 +19,7 @@ class PersonCard extends StatelessWidget {
       onTap: () => onTap?.call(soothsaying),
       child: Container(
         decoration: BoxDecoration(
-          border: Border.all(
-            color: isChecked ? ColorUtil.fromHex("#FF43BAB9") : ColorUtil.fromHex("#FFF1E8D1"),
-            width: 2.h,
-          ),
+          border: Border.all(color: isChecked ? ColorUtil.fromHex("#FF43BAB9") : ColorUtil.fromHex("#FFF1E8D1"), width: 2.h),
           borderRadius: BorderRadius.circular(13.r),
           color: ColorUtil.fromHex("#FFF1E8D1"),
         ),
@@ -35,11 +32,11 @@ class PersonCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Text(soothsaying.name ?? ''),
-                Separator.sizedBox4,
+                Separator.sizedBox4h,
                 Text(soothsaying.gender == '1' ? '男' : '女'),
-                Separator.sizedBox4,
+                Separator.sizedBox4h,
                 Text(soothsaying.birthday ?? ''),
-                Separator.sizedBox4,
+                Separator.sizedBox4h,
                 Text(soothsaying.createTime ?? ''),
               ],
             ),
@@ -53,21 +50,17 @@ class PersonCard extends StatelessWidget {
 leftView() {
   return Row(
     children: [
-      Image(
-        width: 48.w,
-        height: 48.h,
-        image: const AssetImage('asset/images/choose_person_icon.png'),
-      ),
-      SizedBox(width: 27.w),
+      Image(width: 48.w, height: 48.h, image: const AssetImage('asset/images/choose_person_icon.png')),
+      Separator.sizedBox27w,
       Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text('姓名:'),
-          Separator.sizedBox4,
+          Separator.sizedBox4h,
           const Text('性别:'),
-          Separator.sizedBox4,
+          Separator.sizedBox4h,
           const Text('生辰:'),
-          Separator.sizedBox4,
+          Separator.sizedBox4h,
           const Text('测算时间:'),
         ],
       ),

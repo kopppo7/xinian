@@ -1,10 +1,11 @@
+import 'package:designer/common/app_const.dart';
+import 'package:designer/components/add_suffix_btn.dart';
 import 'package:designer/components/d_btn.dart';
 import 'package:designer/components/d_input.dart';
 import 'package:designer/components/list_view.dart';
 import 'package:designer/components/separator.dart';
 import 'package:designer/models/soothsaying.dart';
 import 'package:designer/modules/overallPlan/controllers/overall_plan_controller.dart';
-import 'package:designer/util/color_util.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -28,7 +29,7 @@ class OverallPlanView extends GetView<OverallPlanController> {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.all(18.w),
+          padding: AppConst.pagePadding,
           child: Column(
             children: [
               SizedBox(
@@ -40,28 +41,10 @@ class OverallPlanView extends GetView<OverallPlanController> {
                   onSubmit: (inputValue) {
                     controller.refreshList(name: inputValue);
                   },
-                  suffixView: GestureDetector(
-                    onTap: controller.toOverallPlanInfoFill,
-                    child: SizedBox(
-                      width: 80.w,
-                      child: Container(
-                        color: Colors.transparent,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            Container(width: 1.w, height: 28.h, color: ColorUtil.fromHex('#D8CEB4')),
-                            Separator.sizedBox16w,
-                            const Text("测算"),
-                            Separator.sizedBox8w,
-                            Icon(Icons.add_circle_outline, color: ColorUtil.fromHex('#B3840B'), size: 20)
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
+                  suffixView: AddSuffixBtn(text: "测算", onTap: controller.toOverallPlanInfoFill),
                 ),
               ),
-              Separator.sizedBox18,
+              Separator.sizedBox18h,
               // 上滑刷新，加载更多
               Expanded(
                 child: Obx(() {
@@ -78,7 +61,7 @@ class OverallPlanView extends GetView<OverallPlanController> {
                           return _buildLoadingIndicator(controller);
                         }
                       },
-                      separatorBuilder: (context, index) => SizedBox(height: 15.h),
+                      separatorBuilder: (context, index) => const SizedBox(),
                     ),
                   );
                 }),
@@ -104,7 +87,7 @@ class OverallPlanView extends GetView<OverallPlanController> {
     var soothsaying = controller.soothsayings[index];
     return ListItemView(
       soothsaying: soothsaying,
-      margin: index == 0 ? EdgeInsets.only(top: 0.h) : EdgeInsets.only(top: 15.h),
+      margin: index == 0 ? EdgeInsets.only(top: 0.h) : EdgeInsets.only(top: 18.h),
       controls: _buildControls(controller, soothsaying),
     );
   }
@@ -125,9 +108,9 @@ class OverallPlanView extends GetView<OverallPlanController> {
   }
 
   Widget _buildLoadingIndicator(OverallPlanController controller) {
-    return Center(
-      child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 20.h),
+    return Container(
+      margin: AppConst.hasMoreModeMargin,
+      child: Center(
         child: Text(controller.hasMore.value ? "加载中..." : "没有更多数据了", style: TextStyle(fontSize: 14.sp, color: Colors.grey)),
       ),
     );
