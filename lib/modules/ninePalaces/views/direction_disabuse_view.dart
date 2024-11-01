@@ -10,16 +10,19 @@ class DirectionDisabuseView extends GetView<DirectionDisabuseController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(
-            title: Obx(
+      appBar: AppBar(
+        title: Obx(
           () => Text(controller.detail.value.title ?? ""),
-        )),
-        body: SafeArea(
-            child: Padding(
-          padding: EdgeInsets.fromLTRB(22.w, 10.h, 22.w, 25.h),
+        ),
+      ),
+      body: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 22.w, vertical: 25.h),
           child: Obx(
             () => Info(content: controller.detail.value.content ?? ""),
           ),
-        )));
+        ),
+      ),
+    );
   }
 }
