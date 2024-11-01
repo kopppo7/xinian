@@ -16,10 +16,12 @@ class DirectionDisabuseView extends GetView<DirectionDisabuseController> {
         ),
       ),
       body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 22.w, vertical: 25.h),
-          child: Obx(
-            () => Info(content: controller.detail.value.content ?? ""),
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 22.w, vertical: 25.h),
+            child: Obx(
+              () => Info(content: controller.detail.value.content ?? ""),
+            ),
           ),
         ),
       ),

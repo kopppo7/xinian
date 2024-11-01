@@ -73,7 +73,8 @@ class OverallPlanView extends GetView<OverallPlanController> {
                   return RefreshIndicator(
                     onRefresh: () => controller.refreshList(isPull: true),
                     child: ListView.separated(
-                      physics: const AlwaysScrollableScrollPhysics(), // 确保可以一直滚动
+                      physics:
+                          const AlwaysScrollableScrollPhysics(), // 确保可以一直滚动
                       controller: _createScrollController(controller),
                       itemCount: controller.soothsayings.length + 1,
                       itemBuilder: (context, index) {
@@ -95,55 +96,56 @@ class OverallPlanView extends GetView<OverallPlanController> {
       ),
     );
   }
-}
 
-ScrollController _createScrollController(OverallPlanController controller) {
-  ScrollController scrollController = ScrollController();
-  scrollController.addListener(() {
-    if (scrollController.position.pixels ==
-        scrollController.position.maxScrollExtent) {
-      controller.getList(controller.current.value);
-    }
-  });
-  return scrollController;
-}
+  ScrollController _createScrollController(OverallPlanController controller) {
+    ScrollController scrollController = ScrollController();
+    scrollController.addListener(() {
+      if (scrollController.position.pixels ==
+          scrollController.position.maxScrollExtent) {
+        controller.getList(controller.current.value);
+      }
+    });
+    return scrollController;
+  }
 
-Widget _buildListItem(OverallPlanController controller, int index) {
-  var soothsaying = controller.soothsayings[index];
-  return ListItemView(
-    soothsaying: soothsaying,
-    margin: index == 0 ? EdgeInsets.only(top: 0.h) : EdgeInsets.only(top: 15.h),
-    controls: _buildControls(controller, soothsaying),
-  );
-}
+  Widget _buildListItem(OverallPlanController controller, int index) {
+    var soothsaying = controller.soothsayings[index];
+    return ListItemView(
+      soothsaying: soothsaying,
+      margin:
+          index == 0 ? EdgeInsets.only(top: 0.h) : EdgeInsets.only(top: 15.h),
+      controls: _buildControls(controller, soothsaying),
+    );
+  }
 
-Widget _buildControls(
-    OverallPlanController controller, Soothsaying soothsaying) {
-  return Center(
-    child: DBtn(
-      width: 265.w,
-      height: 50.h,
-      fontSize: 12.sp,
-      isSingle: false,
-      fristText: '生肖运程',
-      onFristTap: () => controller.goOverallPlanDetail(soothsaying),
-      secondText: '日柱生肖',
-      onSecondTap: () => controller.goDayOverallPlanDetail(soothsaying),
-    ),
-  );
-}
+  Widget _buildControls(
+      OverallPlanController controller, Soothsaying soothsaying) {
+    return Center(
+      child: DBtn(
+        width: 265.w,
+        height: 50.h,
+        fontSize: 12.sp,
+        isSingle: false,
+        fristText: '生肖运程',
+        onFristTap: () => controller.goOverallPlanDetail(soothsaying),
+        secondText: '日柱生肖',
+        onSecondTap: () => controller.goDayOverallPlanDetail(soothsaying),
+      ),
+    );
+  }
 
-Widget _buildLoadingIndicator(OverallPlanController controller) {
-  return Center(
-    child: Padding(
-      padding: EdgeInsets.symmetric(vertical: 20.h),
-      child: Text(
-        controller.hasMore.value ? "加载中..." : "没有更多数据了",
-        style: TextStyle(
-          fontSize: 14.sp,
-          color: Colors.grey,
+  Widget _buildLoadingIndicator(OverallPlanController controller) {
+    return Center(
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: 20.h),
+        child: Text(
+          controller.hasMore.value ? "加载中..." : "没有更多数据了",
+          style: TextStyle(
+            fontSize: 14.sp,
+            color: Colors.grey,
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }

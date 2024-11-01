@@ -77,8 +77,8 @@ class NinePalacesView extends GetView<NinePalacesController> {
           ]),
         )));
   }
-}
 
+  
 ScrollController _createScrollController(NinePalacesController controller) {
   ScrollController scrollController = ScrollController();
   scrollController.addListener(() {
@@ -122,4 +122,6 @@ Widget _buildLoadingIndicator(NinePalacesController controller) {
       )),
     ),
   );
+}
+
 }

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
-import 'package:designer/dtos/page.dart' as Page;
+import 'package:designer/dtos/page.dart' as page_model;
 import 'package:designer/dtos/page_param.dart';
 import 'package:designer/models/soothsaying.dart';
 import 'package:designer/routes/app_pages.dart';
@@ -29,7 +29,7 @@ class FiveElementsController extends GetxController {
     var response =
         await httpUtil.post('/customerSoothsaying/listPage', data: pageParam);
     if (response != null) {
-      Page.Page page = Page.Page.fromJson(response);
+      page_model.Page page = page_model.Page.fromJson(response);
 
       if (page.records!.isEmpty) {
         hasMore.value = false; // 没有更多数据
