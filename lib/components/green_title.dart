@@ -13,10 +13,7 @@ class GreenTitle extends StatelessWidget {
       margin: EdgeInsets.only(top: 22.h, left: 0.0, right: 0.0, bottom: 10.h),
       child: Text(
         title,
-        style: TextStyle(
-          color: ColorUtil.fromHex('#0F8B7D'),
-          fontSize: 16.sp,
-        ),
+        style: TextStyle(color: ColorUtil.fromHex('#0F8B7D'), fontSize: 16.sp),
       ),
     );
   }

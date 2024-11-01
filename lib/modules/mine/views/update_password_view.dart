@@ -17,11 +17,10 @@ class UpdatePasswordView extends GetView<UpdatePasswordController> {
         title: const Text("我的"),
         titleSpacing: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios),
-          onPressed: () {
-            Get.back();
-          },
-        ),
+            icon: const Icon(Icons.arrow_back_ios),
+            onPressed: () {
+              Get.back();
+            }),
       ),
       resizeToAvoidBottomInset: true,
       body: SingleChildScrollView(
@@ -33,35 +32,19 @@ class UpdatePasswordView extends GetView<UpdatePasswordController> {
               Column(
                 children: [
                   Separator.sizedBox20,
-                  Image(
-                    width: 127.w,
-                    height: 125.h,
-                    image: const AssetImage('asset/images/logo.png'),
-                  ),
+                  Image(width: 127.w, height: 125.h, image: const AssetImage('asset/images/logo.png')),
                   SizedBox(height: 45.h),
                   const TitleView(title: "旧密码"),
                   Separator.sizedBox12,
-                  DInput(
-                    placeholder: '请输入旧密码',
-                    controller: controller.oldPassword,
-                    obscureText: true,
-                  ),
+                  DInput(placeholder: '请输入旧密码', controller: controller.oldPassword, obscureText: true),
                   Separator.sizedBox27,
                   const TitleView(title: "新密码"),
                   Separator.sizedBox12,
-                  DInput(
-                    placeholder: '请输入新密码',
-                    controller: controller.newPassword,
-                    obscureText: true,
-                  ),
+                  DInput(placeholder: '请输入新密码', controller: controller.newPassword, obscureText: true),
                   Separator.sizedBox27,
                   const TitleView(title: "确认密码"),
                   Separator.sizedBox12,
-                  DInput(
-                    placeholder: '请再次输入新密码',
-                    controller: controller.confirmPassword,
-                    obscureText: true,
-                  ),
+                  DInput(placeholder: '请再次输入新密码', controller: controller.confirmPassword, obscureText: true),
                 ],
               ),
               SizedBox(height: 60.h),

@@ -33,12 +33,7 @@ class _DBtnState extends State<DBtn> {
     return Container(
       width: widget.width ?? 353.w,
       height: widget.height ?? 81.h,
-      decoration: const BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage('asset/images/btn_bg.png'),
-          fit: BoxFit.fill,
-        ),
-      ),
+      decoration: const BoxDecoration(image: DecorationImage(image: AssetImage('asset/images/btn_bg.png'), fit: BoxFit.fill)),
       child: widget.isSingle ? oneBtn() : twoBtn(),
     );
   }
@@ -49,10 +44,7 @@ class _DBtnState extends State<DBtn> {
       child: Text(
         textAlign: TextAlign.center,
         widget.fristText,
-        style: TextStyle(
-          color: Colors.white,
-          fontSize: widget.fontSize ?? 15.sp,
-        ),
+        style: TextStyle(color: Colors.white, fontSize: widget.fontSize ?? 15.sp),
       ),
     );
   }
@@ -60,38 +52,29 @@ class _DBtnState extends State<DBtn> {
   Widget twoBtn() {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 0, horizontal: 25.w),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          Expanded(
-            child: TextButton(
-              onPressed: widget.onFristTap,
-              child: Text(
-                textAlign: TextAlign.center,
-                widget.fristText,
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: widget.fontSize ?? 15.sp,
-                ),
-              ),
+      child: Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+        Expanded(
+          child: TextButton(
+            onPressed: widget.onFristTap,
+            child: Text(
+              textAlign: TextAlign.center,
+              widget.fristText,
+              style: TextStyle(color: Colors.white, fontSize: widget.fontSize ?? 15.sp),
             ),
           ),
-          Image.asset('asset/images/btn_separator_bg.png'),
-          Expanded(
-            child: TextButton(
-              onPressed: widget.onSecondTap,
-              child: Text(
-                textAlign: TextAlign.center,
-                widget.secondText ?? '',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: widget.fontSize ?? 15.sp,
-                ),
-              ),
+        ),
+        Image.asset('asset/images/btn_separator_bg.png'),
+        Expanded(
+          child: TextButton(
+            onPressed: widget.onSecondTap,
+            child: Text(
+              textAlign: TextAlign.center,
+              widget.secondText ?? '',
+              style: TextStyle(color: Colors.white, fontSize: widget.fontSize ?? 15.sp),
             ),
           ),
-        ],
-      ),
+        ),
+      ]),
     );
   }
 }

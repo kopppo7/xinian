@@ -16,68 +16,63 @@ class CustomerSelectionView extends GetView<CustomerSelectionController> {
         title: const Text("客户选择"),
         titleSpacing: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios),
-          onPressed: () {
-            Get.back();
-          },
-        ),
+            icon: const Icon(Icons.arrow_back_ios),
+            onPressed: () {
+              Get.back();
+            }),
       ),
-      body: Column(
-        children: [
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 22, 20, 0),
-              child: GetBuilder<CustomerSelectionController>(
-                id: 'customerList',
-                builder: (controller) => RefreshIndicator(
-                  onRefresh: controller.refreshList,
-                  child: NotificationListener<ScrollNotification>(
-                    onNotification: (ScrollNotification scrollInfo) {
-                      if (scrollInfo.metrics.pixels == scrollInfo.metrics.maxScrollExtent) {
-                        controller.loadMore();
-                      }
-                      return true;
-                    },
-                    child: ListView.builder(
+      body: Column(children: [
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 22, 20, 0),
+            child: GetBuilder<CustomerSelectionController>(
+              id: 'customerList',
+              builder: (controller) => RefreshIndicator(
+                onRefresh: controller.refreshList,
+                child: NotificationListener<ScrollNotification>(
+                  onNotification: (ScrollNotification scrollInfo) {
+                    if (scrollInfo.metrics.pixels == scrollInfo.metrics.maxScrollExtent) {
+                      controller.loadMore();
+                    }
+                    return true;
+                  },
+                  child: ListView.builder(
                       itemCount: controller.soothsayings.length + 1, // +1用于底部显示“没有更多数据了”
                       itemBuilder: (context, index) {
                         if (index == controller.soothsayings.length) {
                           return Padding(
                             padding: const EdgeInsets.all(8.0),
                             child: Center(
-                              child: Text(
-                                controller.hasMore.value ? "加载中..." : "没有更多数据了",
-                                style: const TextStyle(color: Colors.grey),
-                              ),
+                              child: Text(controller.hasMore.value ? "加载中..." : "没有更多数据了", style: const TextStyle(color: Colors.grey)),
                             ),
                           );
                         } else {
                           return Column(
                             children: [
-                              Obx(() => PersonCard(
-                                    controller.soothsayings[index],
-                                    onTap: controller.selectSoothsaying,
-                                    isChecked: controller.selectedSoothsaying.value == controller.soothsayings[index],
-                                  )),
+                              Obx(
+                                () => PersonCard(
+                                  controller.soothsayings[index],
+                                  onTap: controller.selectSoothsaying,
+                                  isChecked: controller.selectedSoothsaying.value == controller.soothsayings[index],
+                                ),
+                              ),
                               Separator.sizedBox18,
                             ],
                           );
                         }
-                      },
-                    ),
-                  ),
+                      }),
                 ),
               ),
             ),
           ),
-          DBtn(
-            isSingle: true,
-            fristText: "确认选择",
-            onFristTap: () => Get.back<Soothsaying>(result: controller.selectedSoothsaying.value),
-          ),
-          Separator.sizedBox20,
-        ],
-      ),
+        ),
+        DBtn(
+          isSingle: true,
+          fristText: "确认选择",
+          onFristTap: () => Get.back<Soothsaying>(result: controller.selectedSoothsaying.value),
+        ),
+        Separator.sizedBox20,
+      ]),
     );
   }
 }

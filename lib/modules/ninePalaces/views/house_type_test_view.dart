@@ -17,10 +17,7 @@ class HouseTypeTestView extends GetView<HouseTypeTestController> {
       appBar: AppBar(title: const Text('居家九宫解惑')),
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.symmetric(
-            vertical: 80.h,
-            horizontal: 22.w,
-          ),
+          padding: EdgeInsets.symmetric(vertical: 80.h, horizontal: 22.w),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -49,14 +46,11 @@ class HouseTypeTestView extends GetView<HouseTypeTestController> {
           Image.file(
             File(controller.resizeImage.value),
           ),
-          Image.asset('asset/images/house_type_nine_palaces.png'),
+          Image.asset('asset/images/house_type_nine_palaces.png')
         ],
       );
     } else {
-      return SizedBox(
-        height: 331.h,
-        width: 331.w,
-      );
+      return SizedBox(height: 331.h, width: 331.w);
     }
   }
 
@@ -73,16 +67,9 @@ class HouseTypeTestView extends GetView<HouseTypeTestController> {
             toolbarWidgetColor: Colors.white,
             initAspectRatio: CropAspectRatioPreset.square,
             lockAspectRatio: true,
-            aspectRatioPresets: [
-              CropAspectRatioPresetCustom(),
-            ],
+            aspectRatioPresets: [CropAspectRatioPresetCustom()],
           ),
-          IOSUiSettings(
-            title: '调整大小',
-            aspectRatioPresets: [
-              CropAspectRatioPresetCustom(),
-            ],
-          ),
+          IOSUiSettings(title: '调整大小', aspectRatioPresets: [CropAspectRatioPresetCustom()]),
         ],
       );
       if (croppedFile != null) {

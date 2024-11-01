@@ -11,13 +11,7 @@ class AnalyzeTitle extends StatelessWidget {
     return Container(
       alignment: Alignment.topLeft,
       margin: EdgeInsets.fromLTRB(5.w, 0.h, 0, 8.h),
-      child: Text(
-        title,
-        style: TextStyle(
-          color: ColorUtil.fromHex('#DEB36E'),
-          fontSize: 14.sp,
-        ),
-      ),
+      child: Text(title, style: TextStyle(color: ColorUtil.fromHex('#DEB36E'), fontSize: 14.sp)),
     );
   }
 }

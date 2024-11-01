@@ -101,10 +101,7 @@ class _JhCollapseViewState extends State<JhCollapseView> {
         mainAxisSize: MainAxisSize.min,
         children: [
           widget.collapseType != JhCollapseType.seeMore ? _headerW() : Container(),
-          Visibility(
-            visible: !_isFold,
-            child: widget.content ?? Container(),
-          ),
+          Visibility(visible: !_isFold, child: widget.content ?? Container()),
           widget.collapseType == JhCollapseType.seeMore ? _headerW() : Container(),
         ],
       ),
@@ -174,10 +171,7 @@ class _JhCollapseViewState extends State<JhCollapseView> {
 
   _title(titleStyle) {
     return Row(
-      children: [
-        Flexible(child: Text(widget.title, style: titleStyle)),
-        const SizedBox(width: 10),
-      ],
+      children: [Flexible(child: Text(widget.title, style: titleStyle)), const SizedBox(width: 10)],
     );
   }
 }

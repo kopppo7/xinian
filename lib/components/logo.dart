@@ -9,13 +9,8 @@ class LogoImg extends StatelessWidget {
     return Align(
       alignment: Alignment.topCenter,
       child: Padding(
-        // padding: EdgeInsets.only(top: 0.0, bottom: 0.0),
         padding: EdgeInsets.zero,
-        child: Image(
-          width: 127.w,
-          height: 125.h,
-          image: const AssetImage('asset/images/logo.png'),
-        ),
+        child: Image(width: 127.w, height: 125.h, image: const AssetImage('asset/images/logo.png')),
       ),
     );
   }

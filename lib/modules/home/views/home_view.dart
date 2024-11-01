@@ -58,39 +58,37 @@ class HomeView extends GetView<HomeController> {
       height: 70.h,
       fit: BoxFit.fitWidth,
     );
-    return Stack(
-      children: [
-        bottomBg,
-        SizedBox(
-          height: 70.h,
-          child: BottomNavigationBar(
-            type: BottomNavigationBarType.fixed,
-            currentIndex: currentIndex,
-            backgroundColor: Colors.transparent,
-            selectedIconTheme: IconThemeData(
-              color: ColorUtil.fromHex('#FFF1E8D1'),
-              size: 21.w,
-            ),
-            unselectedIconTheme: IconThemeData(
-              color: ColorUtil.fromHex('#99F1E8D1'),
-              size: 21.w,
-            ),
-            selectedItemColor: ColorUtil.fromHex('#FFF1E8D1'),
-            unselectedItemColor: ColorUtil.fromHex('#99F1E8D1'),
-            selectedFontSize: 12.sp,
-            unselectedFontSize: 12.sp,
-            items: [
-              BottomNavigationBarItem(icon: fiveElementsIcon, label: '五行测算'),
-              BottomNavigationBarItem(icon: overallPlanIcon, label: '运程全案'),
-              BottomNavigationBarItem(icon: ninePalacesIcon, label: '居家九宫'),
-              BottomNavigationBarItem(icon: mineIcon, label: '我的'),
-            ],
-            onTap: (value) {
-              delegate.toNamed(routes[value]);
-            },
+    return Stack(children: [
+      bottomBg,
+      SizedBox(
+        height: 70.h,
+        child: BottomNavigationBar(
+          type: BottomNavigationBarType.fixed,
+          currentIndex: currentIndex,
+          backgroundColor: Colors.transparent,
+          selectedIconTheme: IconThemeData(
+            color: ColorUtil.fromHex('#FFF1E8D1'),
+            size: 21.w,
           ),
+          unselectedIconTheme: IconThemeData(
+            color: ColorUtil.fromHex('#99F1E8D1'),
+            size: 21.w,
+          ),
+          selectedItemColor: ColorUtil.fromHex('#FFF1E8D1'),
+          unselectedItemColor: ColorUtil.fromHex('#99F1E8D1'),
+          selectedFontSize: 12.sp,
+          unselectedFontSize: 12.sp,
+          items: [
+            BottomNavigationBarItem(icon: fiveElementsIcon, label: '五行测算'),
+            BottomNavigationBarItem(icon: overallPlanIcon, label: '运程全案'),
+            BottomNavigationBarItem(icon: ninePalacesIcon, label: '居家九宫'),
+            BottomNavigationBarItem(icon: mineIcon, label: '我的'),
+          ],
+          onTap: (value) {
+            delegate.toNamed(routes[value]);
+          },
         ),
-      ],
-    );
+      ),
+    ]);
   }
 }

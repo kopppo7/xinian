@@ -30,9 +30,7 @@ class SoothsayingDetailView extends GetView<SoothsayingDetailController> {
       body: ListView(
         padding: EdgeInsets.all(20.w),
         children: [
-          const Center(
-            child: LogoImg(),
-          ),
+          const Center(child: LogoImg()),
           SizedBox(height: 22.h),
           Center(
             child: Column(
@@ -82,37 +80,38 @@ class SoothsayingDetailView extends GetView<SoothsayingDetailController> {
       ),
     );
   }
-}
 
-_wuxingView() {
-  final controller = Get.find<SoothsayingDetailController>();
-  return Obx(() => Column(
-        children: [
-          Info(title: '日主五行属性', content: controller.soothsayingDetail.value.wuxingliliang?.rizhuwuxing ?? ""),
-          Info(title: '善用神参考', content: controller.soothsayingDetail.value.wuxingliliang?.shanyongshencankao ?? ""),
-          Info(title: '结论', content: controller.soothsayingDetail.value.wuxingliliang?.jielun ?? ""),
-          Separator.sizedBox8,
-        ],
-      ));
-}
+  _wuxingView() {
+    final controller = Get.find<SoothsayingDetailController>();
+    return Obx(() => Column(
+          children: [
+            Info(title: '日主五行属性', content: controller.soothsayingDetail.value.wuxingliliang?.rizhuwuxing ?? ""),
+            Info(title: '善用神参考', content: controller.soothsayingDetail.value.wuxingliliang?.shanyongshencankao ?? ""),
+            Info(title: '结论', content: controller.soothsayingDetail.value.wuxingliliang?.jielun ?? ""),
+            Separator.sizedBox8,
+          ],
+        ));
+  }
 
-_riganView() {
-  final controller = Get.find<SoothsayingDetailController>();
-  return Obx(() => Column(
-        children: [
-          Info(title: '日干分析', content: controller.soothsayingDetail.value.riganrenge?.riganfenxi ?? ""),
-          Info(title: '日干人格', content: controller.soothsayingDetail.value.riganrenge?.riganrenge ?? ""),
-          Info(
+  _riganView() {
+    final controller = Get.find<SoothsayingDetailController>();
+    return Obx(() => Column(
+          children: [
+            Info(title: '日干分析', content: controller.soothsayingDetail.value.riganrenge?.riganfenxi ?? ""),
+            Info(title: '日干人格', content: controller.soothsayingDetail.value.riganrenge?.riganrenge ?? ""),
+            Info(
               title: controller.soothsayingDetail.value.riganrenge?.ming ?? "",
-              content: controller.soothsayingDetail.value.riganrenge?.mingjieguo ?? ""),
-          Separator.sizedBox8,
-        ],
-      ));
-}
+              content: controller.soothsayingDetail.value.riganrenge?.mingjieguo ?? "",
+            ),
+            Separator.sizedBox8,
+          ],
+        ));
+  }
 
-_lunmingView() {
-  final controller = Get.find<SoothsayingDetailController>();
-  return Obx(() => Column(
+  _lunmingView() {
+    final controller = Get.find<SoothsayingDetailController>();
+    return Obx(
+      () => Column(
         children: [
           Info(title: '性格解析', content: controller.soothsayingDetail.value.riganlunming?.xinggejiexi ?? ""),
           Info(title: '爱情解析', content: controller.soothsayingDetail.value.riganlunming?.aiqingjiexi ?? ""),
@@ -121,12 +120,14 @@ _lunmingView() {
           Info(title: '健康解析', content: controller.soothsayingDetail.value.riganlunming?.jiankangjiexi ?? ""),
           Separator.sizedBox8,
         ],
-      ));
-}
+      ),
+    );
+  }
 
-_synthesisView() {
-  final controller = Get.find<SoothsayingDetailController>();
-  return Obx(() => Column(
+  _synthesisView() {
+    final controller = Get.find<SoothsayingDetailController>();
+    return Obx(
+      () => Column(
         children: [
           Info(title: '五行之性', content: controller.soothsayingDetail.value.zonghemingpan?.wuxingzhixing ?? ""),
           Info(title: '宜从事行业', content: controller.soothsayingDetail.value.zonghemingpan?.yicongshihangye ?? ""),
@@ -135,98 +136,111 @@ _synthesisView() {
           Info(title: '${DateTime.now().year}年生肖运势', content: controller.soothsayingDetail.value.zonghemingpan?.yunshi ?? ""),
           Separator.sizedBox8,
         ],
-      ));
-}
+      ),
+    );
+  }
 
-_basicView() {
-  var customTextLeft = TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w100);
-  var customTextRight = TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w100);
-  final controller = Get.find<SoothsayingDetailController>();
-  return Container(
-    alignment: Alignment.topLeft,
-    child: Column(
-      children: [
-        Obx(() => Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(13.r),
-              color: ColorUtil.fromHex("#F1E8D1"),
-            ),
-            padding: EdgeInsets.fromLTRB(18.w, 17.h, 21.w, 14.h),
-            child: Column(children: [
-              Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [Text("姓名：", style: customTextLeft), Text(controller.soothsayingDetail.value.name ?? "", style: customTextRight)]),
-              Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [Text("性别：", style: customTextLeft), Text(controller.soothsayingDetail.value.gender ?? "", style: customTextRight)]),
-              Container(
-                alignment: Alignment.topLeft, // 整个Container顶部对齐
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.start, // 子组件顶部对齐
-                  children: [
-                    Text("出生时间：", style: customTextLeft),
-                    Expanded(
-                      child: Text(
-                        controller.soothsayingDetail.value.birthday ?? "",
-                        style: customTextRight,
-                        textAlign: TextAlign.right,
-                        overflow: TextOverflow.visible,
-                        softWrap: true,
-                      ),
+  _basicView() {
+    var customTextLeft = TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w100);
+    var customTextRight = TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w100);
+    final controller = Get.find<SoothsayingDetailController>();
+    return Container(
+      alignment: Alignment.topLeft,
+      child: Column(
+        children: [
+          Obx(
+            () => Container(
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(13.r), color: ColorUtil.fromHex("#F1E8D1")),
+              padding: EdgeInsets.fromLTRB(18.w, 17.h, 21.w, 14.h),
+              child: Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [Text("姓名：", style: customTextLeft), Text(controller.soothsayingDetail.value.name ?? "", style: customTextRight)],
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [Text("性别：", style: customTextLeft), Text(controller.soothsayingDetail.value.gender ?? "", style: customTextRight)],
+                  ),
+                  Container(
+                    alignment: Alignment.topLeft, // 整个Container顶部对齐
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.start, // 子组件顶部对齐
+                      children: [
+                        Text("出生时间：", style: customTextLeft),
+                        Expanded(
+                          child: Text(
+                            controller.soothsayingDetail.value.birthday ?? "",
+                            style: customTextRight,
+                            textAlign: TextAlign.right,
+                            overflow: TextOverflow.visible,
+                            softWrap: true,
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-              )
-            ])))
-      ],
-    ),
-  );
-}
-
-_baziView() {
-  var customTextLeft = TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w100);
-  var customTextRight = TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w100);
-  final controller = Get.find<SoothsayingDetailController>();
-  return Container(
-    alignment: Alignment.topLeft,
-    child: Column(
-      children: [
-        Obx(() => Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(13.r),
-              color: ColorUtil.fromHex("#F1E8D1"),
+                  )
+                ],
+              ),
             ),
+          )
+        ],
+      ),
+    );
+  }
+
+  _baziView() {
+    var customTextLeft = TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w100);
+    var customTextRight = TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w100);
+    final controller = Get.find<SoothsayingDetailController>();
+    return Container(
+      alignment: Alignment.topLeft,
+      child: Column(children: [
+        Obx(
+          () => Container(
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(13.r), color: ColorUtil.fromHex("#F1E8D1")),
             padding: EdgeInsets.fromLTRB(18.w, 17.h, 21.w, 14.h),
             child: Column(children: [
               Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [Text("公历：", style: customTextLeft), Text(controller.soothsayingDetail.value.goli ?? "", style: customTextRight)]),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("农历：", style: customTextLeft),
-                Text(controller.soothsayingDetail.value.lunarCalendar ?? "", style: customTextRight)
-              ]),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("八字：", style: customTextLeft),
-                Text(controller.soothsayingDetail.value.eightCharacters ?? "", style: customTextRight)
-              ]),
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [Text("公历：", style: customTextLeft), Text(controller.soothsayingDetail.value.goli ?? "", style: customTextRight)],
+              ),
               Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [Text("木：", style: customTextLeft), Text("${controller.fiveElementsCount['木'] ?? 0}", style: customTextRight)]),
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [Text("农历：", style: customTextLeft), Text(controller.soothsayingDetail.value.lunarCalendar ?? "", style: customTextRight)],
+              ),
               Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [Text("火：", style: customTextLeft), Text("${controller.fiveElementsCount['火'] ?? 0}", style: customTextRight)]),
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text("八字：", style: customTextLeft),
+                  Text(controller.soothsayingDetail.value.eightCharacters ?? "", style: customTextRight)
+                ],
+              ),
               Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [Text("土：", style: customTextLeft), Text("${controller.fiveElementsCount['土'] ?? 0}", style: customTextRight)]),
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [Text("木：", style: customTextLeft), Text("${controller.fiveElementsCount['木'] ?? 0}", style: customTextRight)],
+              ),
               Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [Text("金：", style: customTextLeft), Text("${controller.fiveElementsCount['金'] ?? 0}", style: customTextRight)]),
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [Text("火：", style: customTextLeft), Text("${controller.fiveElementsCount['火'] ?? 0}", style: customTextRight)],
+              ),
               Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [Text("水：", style: customTextLeft), Text("${controller.fiveElementsCount['水'] ?? 0}", style: customTextRight)]),
-            ])))
-      ],
-    ),
-  );
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [Text("土：", style: customTextLeft), Text("${controller.fiveElementsCount['土'] ?? 0}", style: customTextRight)],
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [Text("金：", style: customTextLeft), Text("${controller.fiveElementsCount['金'] ?? 0}", style: customTextRight)],
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [Text("水：", style: customTextLeft), Text("${controller.fiveElementsCount['水'] ?? 0}", style: customTextRight)],
+              ),
+            ]),
+          ),
+        )
+      ]),
+    );
+  }
 }

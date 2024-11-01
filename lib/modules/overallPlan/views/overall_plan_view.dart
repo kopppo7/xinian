@@ -19,8 +19,7 @@ class OverallPlanView extends GetView<OverallPlanController> {
 
     // 监听滚动事件
     scrollController.addListener(() {
-      if (scrollController.position.pixels ==
-          scrollController.position.maxScrollExtent) {
+      if (scrollController.position.pixels == scrollController.position.maxScrollExtent) {
         // 当滑动到最底部时加载更多数据
         controller.getList(controller.current.value);
       }
@@ -50,15 +49,11 @@ class OverallPlanView extends GetView<OverallPlanController> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.end,
                           children: [
-                            Container(
-                                width: 1.w,
-                                height: 28.h,
-                                color: ColorUtil.fromHex('#D8CEB4')),
+                            Container(width: 1.w, height: 28.h, color: ColorUtil.fromHex('#D8CEB4')),
                             Separator.sizedBox16w,
                             const Text("测算"),
                             Separator.sizedBox8w,
-                            Icon(Icons.add_circle_outline,
-                                color: ColorUtil.fromHex('#B3840B'), size: 20)
+                            Icon(Icons.add_circle_outline, color: ColorUtil.fromHex('#B3840B'), size: 20)
                           ],
                         ),
                       ),
@@ -73,8 +68,7 @@ class OverallPlanView extends GetView<OverallPlanController> {
                   return RefreshIndicator(
                     onRefresh: () => controller.refreshList(isPull: true),
                     child: ListView.separated(
-                      physics:
-                          const AlwaysScrollableScrollPhysics(), // 确保可以一直滚动
+                      physics: const AlwaysScrollableScrollPhysics(), // 确保可以一直滚动
                       controller: _createScrollController(controller),
                       itemCount: controller.soothsayings.length + 1,
                       itemBuilder: (context, index) {
@@ -84,8 +78,7 @@ class OverallPlanView extends GetView<OverallPlanController> {
                           return _buildLoadingIndicator(controller);
                         }
                       },
-                      separatorBuilder: (context, index) =>
-                          SizedBox(height: 15.h),
+                      separatorBuilder: (context, index) => SizedBox(height: 15.h),
                     ),
                   );
                 }),
@@ -100,8 +93,7 @@ class OverallPlanView extends GetView<OverallPlanController> {
   ScrollController _createScrollController(OverallPlanController controller) {
     ScrollController scrollController = ScrollController();
     scrollController.addListener(() {
-      if (scrollController.position.pixels ==
-          scrollController.position.maxScrollExtent) {
+      if (scrollController.position.pixels == scrollController.position.maxScrollExtent) {
         controller.getList(controller.current.value);
       }
     });
@@ -112,14 +104,12 @@ class OverallPlanView extends GetView<OverallPlanController> {
     var soothsaying = controller.soothsayings[index];
     return ListItemView(
       soothsaying: soothsaying,
-      margin:
-          index == 0 ? EdgeInsets.only(top: 0.h) : EdgeInsets.only(top: 15.h),
+      margin: index == 0 ? EdgeInsets.only(top: 0.h) : EdgeInsets.only(top: 15.h),
       controls: _buildControls(controller, soothsaying),
     );
   }
 
-  Widget _buildControls(
-      OverallPlanController controller, Soothsaying soothsaying) {
+  Widget _buildControls(OverallPlanController controller, Soothsaying soothsaying) {
     return Center(
       child: DBtn(
         width: 265.w,
@@ -138,13 +128,7 @@ class OverallPlanView extends GetView<OverallPlanController> {
     return Center(
       child: Padding(
         padding: EdgeInsets.symmetric(vertical: 20.h),
-        child: Text(
-          controller.hasMore.value ? "加载中..." : "没有更多数据了",
-          style: TextStyle(
-            fontSize: 14.sp,
-            color: Colors.grey,
-          ),
-        ),
+        child: Text(controller.hasMore.value ? "加载中..." : "没有更多数据了", style: TextStyle(fontSize: 14.sp, color: Colors.grey)),
       ),
     );
   }

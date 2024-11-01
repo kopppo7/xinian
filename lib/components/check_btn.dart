@@ -42,10 +42,7 @@ class CheckBtn extends StatelessWidget {
         width: weight ?? 90.w,
         decoration: BoxDecoration(
           color: checked ? checkedBgColor ?? ColorUtil.fromHex('#FFD4AC6A') : uncheckedBgColor ?? ColorUtil.fromHex('#FFF1E8D1'),
-          border: Border.all(
-            color: borderColor ?? ColorUtil.fromHex('#FFD4AC6A'),
-            width: 1,
-          ),
+          border: Border.all(color: borderColor ?? ColorUtil.fromHex('#FFD4AC6A'), width: 1),
           borderRadius: borderRadius ?? BorderRadius.all(Radius.circular(25.h)),
         ),
         child: Center(

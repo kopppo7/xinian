@@ -7,15 +7,8 @@ class ImgBg extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage('asset/images/bg.png'),
-          fit: BoxFit.cover,
-        ),
-      ),
-      child: SafeArea(
-        child: child,
-      ),
+      decoration: const BoxDecoration(image: DecorationImage(image: AssetImage('asset/images/bg.png'), fit: BoxFit.cover)),
+      child: SafeArea(child: child),
     );
   }
 }

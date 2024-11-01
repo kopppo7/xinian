@@ -35,15 +35,11 @@ class NinePalacesView extends GetView<NinePalacesController> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
-                          Container(
-                              width: 1.w,
-                              height: 28.h,
-                              color: ColorUtil.fromHex('#D8CEB4')),
+                          Container(width: 1.w, height: 28.h, color: ColorUtil.fromHex('#D8CEB4')),
                           Separator.sizedBox16w,
                           const Text("居家九宫"),
                           Separator.sizedBox8w,
-                          Icon(Icons.add_circle_outline,
-                              color: ColorUtil.fromHex('#B3840B'), size: 20)
+                          Icon(Icons.add_circle_outline, color: ColorUtil.fromHex('#B3840B'), size: 20)
                         ],
                       ),
                     ),
@@ -68,8 +64,7 @@ class NinePalacesView extends GetView<NinePalacesController> {
                         return _buildLoadingIndicator(controller);
                       }
                     },
-                    separatorBuilder: (context, index) =>
-                        SizedBox(height: 15.h),
+                    separatorBuilder: (context, index) => SizedBox(height: 15.h),
                   ),
                 );
               }),
@@ -78,50 +73,41 @@ class NinePalacesView extends GetView<NinePalacesController> {
         )));
   }
 
-  
-ScrollController _createScrollController(NinePalacesController controller) {
-  ScrollController scrollController = ScrollController();
-  scrollController.addListener(() {
-    if (scrollController.position.pixels ==
-        scrollController.position.maxScrollExtent) {
-      controller.getList(controller.current.value);
-    }
-  });
-  return scrollController;
-}
+  ScrollController _createScrollController(NinePalacesController controller) {
+    ScrollController scrollController = ScrollController();
+    scrollController.addListener(() {
+      if (scrollController.position.pixels == scrollController.position.maxScrollExtent) {
+        controller.getList(controller.current.value);
+      }
+    });
+    return scrollController;
+  }
 
-Widget _buildListItem(NinePalacesController controller, int index) {
-  var homeNinePalace = controller.homeNinePalacess[index];
-  return GestureDetector(
-    onTap: () => controller.toDirectionDisabuse(homeNinePalace),
-    child: Container(
-      padding: EdgeInsets.symmetric(vertical: 0, horizontal: 16.w),
-      width: 343.w,
-      height: 47.h,
-      decoration: BoxDecoration(
-          color: ColorUtil.fromHex('#F1E8D1'),
-          borderRadius: BorderRadius.all(Radius.circular(8.w))),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(homeNinePalace.title ?? ""),
-          const Icon(Icons.chevron_right)
-        ],
+  Widget _buildListItem(NinePalacesController controller, int index) {
+    var homeNinePalace = controller.homeNinePalacess[index];
+    return GestureDetector(
+      onTap: () => controller.toDirectionDisabuse(homeNinePalace),
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: 0, horizontal: 16.w),
+        width: 343.w,
+        height: 47.h,
+        decoration: BoxDecoration(color: ColorUtil.fromHex('#F1E8D1'), borderRadius: BorderRadius.all(Radius.circular(8.w))),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [Text(homeNinePalace.title ?? ""), const Icon(Icons.chevron_right)],
+        ),
       ),
-    ),
-  );
-}
+    );
+  }
 
-Widget _buildLoadingIndicator(NinePalacesController controller) {
-  return Center(
-    child: Padding(
-      padding: EdgeInsets.symmetric(vertical: 20.h),
-      child: Obx(() => Text(
-        controller.hasMore.value ? "加载中..." : "没有更多数据了",
-        style: TextStyle(fontSize: 14.sp, color: Colors.grey),
-      )),
-    ),
-  );
-}
-
+  Widget _buildLoadingIndicator(NinePalacesController controller) {
+    return Center(
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: 20.h),
+        child: Obx(
+          () => Text(controller.hasMore.value ? "加载中..." : "没有更多数据了", style: TextStyle(fontSize: 14.sp, color: Colors.grey)),
+        ),
+      ),
+    );
+  }
 }

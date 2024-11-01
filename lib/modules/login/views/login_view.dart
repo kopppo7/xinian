@@ -37,14 +37,10 @@ class LoginView extends GetView<LoginController> {
               Separator.sizedBox27,
               const TitleView(title: "密码"),
               Separator.sizedBox12,
-              DInput(
-                placeholder: '请输入密码',
-                controller: controller.passwordController,
-                obscureText: true,
-              )
+              DInput(placeholder: '请输入密码', controller: controller.passwordController, obscureText: true)
             ],
           ),
-          DBtn(fristText: '登录', onFristTap: controller.login),
+          DBtn(fristText: '登录', onFristTap: controller.login)
         ],
       ),
     );

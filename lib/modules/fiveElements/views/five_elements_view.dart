@@ -18,34 +18,31 @@ class FiveElementsView extends GetView<FiveElementsController> {
       resizeToAvoidBottomInset: false,
       body: Padding(
         padding: EdgeInsets.all(18.w),
-        child: Column(
-          children: [
-            _buildTopBoxs(controller),
-            Separator.sizedBox18,
-            // 上滑刷新，加载更多
-            Expanded(
-              child: Obx(() {
-                return RefreshIndicator(
-                  onRefresh: () => controller.refreshList(isPull: true),
-                  child: ListView.separated(
-                    physics: const AlwaysScrollableScrollPhysics(), // 确保可以一直滚动
-                    controller: _createScrollController(controller),
-                    itemCount: controller.soothsayings.length + 1,
-                    itemBuilder: (context, index) {
-                      if (index < controller.soothsayings.length) {
-                        return _buildListItem(controller, index);
-                      } else {
-                        return _buildLoadingIndicator(controller);
-                      }
-                    },
-                    separatorBuilder: (context, index) =>
-                        SizedBox(height: 15.h),
-                  ),
-                );
-              }),
-            ),
-          ],
-        ),
+        child: Column(children: [
+          _buildTopBoxs(controller),
+          Separator.sizedBox18,
+          // 上滑刷新，加载更多
+          Expanded(
+            child: Obx(() {
+              return RefreshIndicator(
+                onRefresh: () => controller.refreshList(isPull: true),
+                child: ListView.separated(
+                  physics: const AlwaysScrollableScrollPhysics(), // 确保可以一直滚动
+                  controller: _createScrollController(controller),
+                  itemCount: controller.soothsayings.length + 1,
+                  itemBuilder: (context, index) {
+                    if (index < controller.soothsayings.length) {
+                      return _buildListItem(controller, index);
+                    } else {
+                      return _buildLoadingIndicator(controller);
+                    }
+                  },
+                  separatorBuilder: (context, index) => SizedBox(height: 15.h),
+                ),
+              );
+            }),
+          )
+        ]),
       ),
     );
   }
@@ -53,8 +50,7 @@ class FiveElementsView extends GetView<FiveElementsController> {
   ScrollController _createScrollController(FiveElementsController controller) {
     ScrollController scrollController = ScrollController();
     scrollController.addListener(() {
-      if (scrollController.position.pixels ==
-          scrollController.position.maxScrollExtent) {
+      if (scrollController.position.pixels == scrollController.position.maxScrollExtent) {
         controller.getList(controller.current.value);
       }
     });
@@ -65,14 +61,12 @@ class FiveElementsView extends GetView<FiveElementsController> {
     var soothsaying = controller.soothsayings[index];
     return ListItemView(
       soothsaying: soothsaying,
-      margin:
-          index == 0 ? EdgeInsets.only(top: 0.h) : EdgeInsets.only(top: 15.h),
+      margin: index == 0 ? EdgeInsets.only(top: 0.h) : EdgeInsets.only(top: 15.h),
       controls: _buildControls(controller, soothsaying),
     );
   }
 
-  Widget _buildControls(
-      FiveElementsController controller, Soothsaying soothsaying) {
+  Widget _buildControls(FiveElementsController controller, Soothsaying soothsaying) {
     return Center(
       child: DBtn(
         width: 265.w,
@@ -93,52 +87,42 @@ class FiveElementsView extends GetView<FiveElementsController> {
         padding: EdgeInsets.symmetric(vertical: 20.h),
         child: Text(
           controller.hasMore.value ? "加载中..." : "没有更多数据了",
-          style: TextStyle(
-            fontSize: 14.sp,
-            color: Colors.grey,
-          ),
+          style: TextStyle(fontSize: 14.sp, color: Colors.grey),
         ),
       ),
     );
   }
 
   Widget _buildTopBoxs(FiveElementsController controller) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            // 第一个盒子
-            TopBox(
-              imgUrl: 'asset/images/wuxingyuce.png',
-              subTitle: '查五行测运势',
-              iconUrl: 'asset/images/magic_circle_icon.png',
-              onTap: controller.goSoothsaying,
-            ),
-            SizedBox(width: 15.w), // 两个盒子之间的间距
-            // 第二个盒子
-            TopBox(
-              imgUrl: 'asset/images/yunshitisheng.png',
-              subTitle: '大力运势提升',
-              iconUrl: 'asset/images/hand_icon.png',
-              onTap: controller.goImproveLuckdetail,
-            ),
-          ],
+    return Column(mainAxisSize: MainAxisSize.min, children: [
+      Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+        // 第一个盒子
+        TopBox(
+            imgUrl: 'asset/images/wuxingyuce.png',
+            subTitle: '查五行测运势',
+            iconUrl: 'asset/images/magic_circle_icon.png',
+            onTap: controller.goSoothsaying),
+        SizedBox(width: 15.w), // 两个盒子之间的间距
+        // 第二个盒子
+        TopBox(
+          imgUrl: 'asset/images/yunshitisheng.png',
+          subTitle: '大力运势提升',
+          iconUrl: 'asset/images/hand_icon.png',
+          onTap: controller.goImproveLuckdetail,
         ),
-        SizedBox(height: 17.h),
-        SizedBox(
-          height: 45.h,
-          child: DInput(
-            controller: controller.searchVal,
-            showIcon: true,
-            placeholder: "请输入姓名搜索",
-            onSubmit: (inputValue) {
-              controller.refreshList(name: inputValue);
-            },
-          ),
+      ]),
+      SizedBox(height: 17.h),
+      SizedBox(
+        height: 45.h,
+        child: DInput(
+          controller: controller.searchVal,
+          showIcon: true,
+          placeholder: "请输入姓名搜索",
+          onSubmit: (inputValue) {
+            controller.refreshList(name: inputValue);
+          },
         ),
-      ],
-    );
+      ),
+    ]);
   }
 }

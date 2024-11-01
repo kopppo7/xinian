@@ -25,26 +25,18 @@ class ImproveLuckDetailView extends GetView<ImproveLuckDetailController> {
           },
         ),
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(20),
-        children: [
-          const Center(
-            child: LogoImg(),
-          ),
-          SizedBox(height: 42.h),
-          const AnalyzeTitle(title: "基本命盘"),
-          basicView(),
-          Obx(
-            () => Info(
+      body: ListView(padding: const EdgeInsets.all(20), children: [
+        const Center(child: LogoImg()),
+        SizedBox(height: 42.h),
+        const AnalyzeTitle(title: "基本命盘"),
+        basicView(),
+        Obx(
+          () => Info(
               title: "运势分析",
               content: controller.detail.value.yunshifenxi ?? "",
               showBtn: true,
               btnTxt: '分享',
-              prefixIcon: Image(
-                width: 14.w,
-                height: 14.h,
-                image: const AssetImage("asset/images/share_icon.png"),
-              ),
+              prefixIcon: Image(width: 14.w, height: 14.h, image: const AssetImage("asset/images/share_icon.png")),
               btnClick: () async {
                 await controller.getQrcode();
                 Navigator.of(Get.context!).push(TDSlidePopupRoute(
@@ -54,11 +46,9 @@ class ImproveLuckDetailView extends GetView<ImproveLuckDetailController> {
                     imageUrl: controller.qrcodeImgUrl.value,
                   ),
                 ));
-              },
-            ),
-          ),
-        ],
-      ),
+              }),
+        ),
+      ]),
     );
   }
 }
@@ -70,83 +60,78 @@ basicView() {
   return Container(
     alignment: Alignment.topLeft,
     child: Obx(
-      () => Column(
-        children: [
-          Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(13.r),
-              color: ColorUtil.fromHex("#F1E8D1"),
+      () => Column(children: [
+        Container(
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(13.r), color: ColorUtil.fromHex("#F1E8D1")),
+          padding: EdgeInsets.fromLTRB(18.w, 17.h, 21.w, 14.h),
+          child: Column(children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [Text("姓名：", style: customTextLeft), Text(controller.detail.value.name ?? "", style: customTextRight)],
             ),
-            padding: EdgeInsets.fromLTRB(18.w, 17.h, 21.w, 14.h),
-            child: Column(
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [Text("性别：", style: customTextLeft), Text(controller.detail.value.gender == '0' ? "女" : "男", style: customTextRight)],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [Text("姓名：", style: customTextLeft), Text(controller.detail.value.name ?? "", style: customTextRight)]),
-                Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [Text("性别：", style: customTextLeft), Text(controller.detail.value.gender == '0' ? "女" : "男", style: customTextRight)]),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text("出生时间：", style: customTextLeft),
-                    Text(controller.detail.value.birthday ?? "", style: customTextRight),
-                  ],
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text("八字：", style: customTextLeft),
-                    Text(controller.detail.value.bazi ?? "", style: customTextRight),
-                  ],
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text("自身五行：", style: customTextLeft),
-                    Text(controller.detail.value.zishenwuxing ?? "", style: customTextRight),
-                  ],
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text("五行强弱：", style: customTextLeft),
-                    Text(controller.detail.value.wuxingqianruo ?? "", style: customTextRight),
-                  ],
-                ),
-                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  Text("平衡方式：", style: customTextLeft),
-                  Text(
-                    controller.detail.value.pinghengfangshi ?? "",
-                    style: customTextRight,
-                  ),
-                ]),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text("使用元素：", style: customTextLeft),
-                    Text(controller.detail.value.shiyongyuansu ?? "", style: customTextRight),
-                  ],
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text("对应颜色：", style: customTextLeft),
-                    Text(controller.detail.value.duiyingyanse ?? "", style: customTextRight),
-                  ],
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text("对应晶石：", style: customTextLeft),
-                    Text(controller.detail.value.duiyingjingshi ?? "", style: customTextRight),
-                  ],
-                ),
+                Text("出生时间：", style: customTextLeft),
+                Text(controller.detail.value.birthday ?? "", style: customTextRight),
               ],
             ),
-          ),
-        ],
-      ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text("八字：", style: customTextLeft),
+                Text(controller.detail.value.bazi ?? "", style: customTextRight),
+              ],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text("自身五行：", style: customTextLeft),
+                Text(controller.detail.value.zishenwuxing ?? "", style: customTextRight),
+              ],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text("五行强弱：", style: customTextLeft),
+                Text(controller.detail.value.wuxingqianruo ?? "", style: customTextRight),
+              ],
+            ),
+            Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+              Text("平衡方式：", style: customTextLeft),
+              Text(
+                controller.detail.value.pinghengfangshi ?? "",
+                style: customTextRight,
+              ),
+            ]),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text("使用元素：", style: customTextLeft),
+                Text(controller.detail.value.shiyongyuansu ?? "", style: customTextRight),
+              ],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text("对应颜色：", style: customTextLeft),
+                Text(controller.detail.value.duiyingyanse ?? "", style: customTextRight),
+              ],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text("对应晶石：", style: customTextLeft),
+                Text(controller.detail.value.duiyingjingshi ?? "", style: customTextRight),
+              ],
+            ),
+          ]),
+        ),
+      ]),
     ),
   );
 }
