@@ -1,3 +1,4 @@
+import 'package:designer/components/throttle.dart';
 import 'package:designer/models/improve_luck.dart';
 import 'package:designer/util/http_util.dart';
 import 'package:designer/util/storage_util.dart';
@@ -6,6 +7,7 @@ import 'package:get/get.dart';
 class ImproveLuckDetailController extends GetxController {
   final detail = const ImproveLuck().obs;
   final qrcodeImgUrl = "".obs;
+  Throttle throttle = Throttle(milliseconds: 1000);
 
   @override
   void onReady() {

@@ -1,3 +1,4 @@
+import 'package:designer/components/throttle.dart';
 import 'package:designer/models/chinese_zodiac_luck.dart';
 import 'package:designer/util/http_util.dart';
 import 'package:designer/util/storage_util.dart';
@@ -7,6 +8,7 @@ class LuckOverallPlanController extends GetxController {
   var detail = const ChineseZodiacLuck().obs;
   final id = "".obs;
   final qrcodeImgUrl = "".obs;
+  Throttle throttle = Throttle(milliseconds: 1000);
 
   @override
   void onReady() {

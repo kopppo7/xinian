@@ -28,15 +28,17 @@ class DayOverallPlanDetailView extends GetView<DayOverallPlanDetailController> {
         actions: [
           IconButton(
             icon: Image(width: 24.w, height: 24.h, image: const AssetImage("asset/images/share_icon.png")),
-            onPressed: () async {
-              await controller.getQrcode();
-              Navigator.of(Get.context!).push(
-                TDSlidePopupRoute(
-                  modalBarrierColor: TDTheme.of(Get.context!).fontGyColor2,
-                  slideTransitionFrom: SlideTransitionFrom.center,
-                  builder: (context) => QRCodePopup(imageUrl: controller.qrcodeImgUrl.value),
-                ),
-              );
+            onPressed: () {
+              controller.throttle.run(() async {
+                await controller.getQrcode();
+                Navigator.of(Get.context!).push(
+                  TDSlidePopupRoute(
+                    modalBarrierColor: TDTheme.of(Get.context!).fontGyColor2,
+                    slideTransitionFrom: SlideTransitionFrom.center,
+                    builder: (context) => QRCodePopup(imageUrl: controller.qrcodeImgUrl.value),
+                  ),
+                );
+              });
             },
           ),
         ],

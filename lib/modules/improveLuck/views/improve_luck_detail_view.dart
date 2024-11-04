@@ -34,21 +34,24 @@ class ImproveLuckDetailView extends GetView<ImproveLuckDetailController> {
         basicView(),
         Obx(
           () => Info(
-              title: "运势分析",
-              content: controller.detail.value.yunshifenxi ?? "",
-              showBtn: true,
-              btnTxt: '分享',
-              prefixIcon: Image(width: 14.w, height: 14.h, image: const AssetImage("asset/images/share_icon.png")),
-              btnClick: () async {
+            title: "运势分析",
+            content: controller.detail.value.yunshifenxi ?? "",
+            showBtn: true,
+            btnTxt: '分享',
+            prefixIcon: Image(width: 14.w, height: 14.h, image: const AssetImage("asset/images/share_icon.png")),
+            btnClick: () {
+              controller.throttle.run(() async {
                 await controller.getQrcode();
-                Navigator.of(Get.context!).push(TDSlidePopupRoute(
-                  modalBarrierColor: TDTheme.of(Get.context!).fontGyColor2,
-                  slideTransitionFrom: SlideTransitionFrom.center,
-                  builder: (context) => QRCodePopup(
-                    imageUrl: controller.qrcodeImgUrl.value,
+                Navigator.of(Get.context!).push(
+                  TDSlidePopupRoute(
+                    modalBarrierColor: TDTheme.of(Get.context!).fontGyColor2,
+                    slideTransitionFrom: SlideTransitionFrom.center,
+                    builder: (context) => QRCodePopup(imageUrl: controller.qrcodeImgUrl.value),
                   ),
-                ));
-              }),
+                );
+              });
+            },
+          ),
         ),
       ]),
     );
