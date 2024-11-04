@@ -29,10 +29,7 @@ class ImproveLuckDetailController extends GetxController {
     var agent = StorageUtil.getAgent();
     var response = await HttpUtil.getInstance().request(
       'https://testapi.xinian727.cn/api/market/mall-activities/generateWXQRCode',
-      queryParameters: {
-        "memberId": agent.mallId,
-        "flag": Get.arguments["soothsaying_id"],
-      },
+      queryParameters: {"memberId": agent.mallId, "flag": Get.arguments["soothsaying_id"], "type": 0},
     );
     if (response != null) {
       qrcodeImgUrl.value = response['data'];

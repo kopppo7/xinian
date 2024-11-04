@@ -29,10 +29,7 @@ class DayOverallPlanDetailController extends GetxController {
     var agent = StorageUtil.getAgent();
     var response = await HttpUtil.getInstance().request(
       'https://testapi.xinian727.cn/api/market/mall-activities/generateWXQRCode',
-      queryParameters: {
-        "memberId": agent.mallId,
-        "flag": Get.arguments.id,
-      },
+      queryParameters: {"memberId": agent.mallId, "flag": Get.arguments.id, "type": 1},
     );
     if (response != null) {
       qrcodeImgUrl.value = response['data'];

@@ -24,10 +24,7 @@ class LuckOverallPlanController extends GetxController {
     var agent = StorageUtil.getAgent();
     var response = await HttpUtil.getInstance().request(
       'https://testapi.xinian727.cn/api/market/mall-activities/generateWXQRCode',
-      queryParameters: {
-        "memberId": agent.mallId,
-        "flag": id,
-      },
+      queryParameters: {"memberId": agent.mallId, "flag": id, "type": 2},
     );
     if (response != null) {
       qrcodeImgUrl.value = response['data'];
