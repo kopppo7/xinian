@@ -28,7 +28,7 @@ class NinePalacesView extends GetView<NinePalacesController> {
                 onSubmit: (inputValue) {
                   controller.refreshList(name: inputValue);
                 },
-                suffixView: AddSuffixBtn(text: "测算", width: 110.w, onTap: controller.toHouseTypeTest),
+                suffixView: AddSuffixBtn(text: "居家九宫", width: 110.w, onTap: controller.toHouseTypeTest),
               ),
             ),
             Separator.sizedBox18h,

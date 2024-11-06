@@ -10,8 +10,9 @@ class PersonCard extends StatelessWidget {
   final Soothsaying soothsaying;
   final PersonCardCallback? onTap;
   final bool isChecked;
+  final String? type;
 
-  const PersonCard(this.soothsaying, {super.key, this.onTap, this.isChecked = false});
+  const PersonCard(this.soothsaying, {super.key, this.onTap, this.isChecked = false, this.type});
 
   @override
   Widget build(BuildContext context) {
@@ -36,8 +37,10 @@ class PersonCard extends StatelessWidget {
                 Text(soothsaying.gender == '1' ? '男' : '女'),
                 Separator.sizedBox4h,
                 Text(soothsaying.birthday ?? ''),
-                Separator.sizedBox4h,
-                Text(soothsaying.createTime ?? ''),
+                if (type != "overallPlan") ...[
+                  Separator.sizedBox4h,
+                  Text(soothsaying.createTime ?? ''),
+                ]
               ],
             ),
           ],
@@ -45,25 +48,27 @@ class PersonCard extends StatelessWidget {
       ),
     );
   }
-}
 
-leftView() {
-  return Row(
-    children: [
-      Image(width: 48.w, height: 48.h, image: const AssetImage('asset/images/choose_person_icon.png')),
-      Separator.sizedBox27w,
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text('姓名:'),
-          Separator.sizedBox4h,
-          const Text('性别:'),
-          Separator.sizedBox4h,
-          const Text('生辰:'),
-          Separator.sizedBox4h,
-          const Text('测算时间:'),
-        ],
-      ),
-    ],
-  );
+  leftView() {
+    return Row(
+      children: [
+        Image(width: 48.w, height: 48.h, image: const AssetImage('asset/images/choose_person_icon.png')),
+        Separator.sizedBox27w,
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('姓名:'),
+            Separator.sizedBox4h,
+            const Text('性别:'),
+            Separator.sizedBox4h,
+            const Text('生辰:'),
+            if (type != "overallPlan") ...[
+              Separator.sizedBox4h,
+              const Text('测算时间:'),
+            ]
+          ],
+        ),
+      ],
+    );
+  }
 }

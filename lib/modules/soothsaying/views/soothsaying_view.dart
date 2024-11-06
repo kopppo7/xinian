@@ -1,6 +1,5 @@
 import 'package:designer/common/app_const.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:designer/components/d_btn.dart';
 import 'package:designer/components/d_input.dart';
@@ -80,7 +79,12 @@ class SoothsayingView extends GetView<SoothsayingController> {
             ],
           ),
           Separator.sizedBox200h,
-          DBtn(height: 70.h, isSingle: true, fristText: '开始测算', onFristTap: controller.submitForm),
+          DBtn(
+              width: AppConst.confirmBtnWidth,
+              height: AppConst.confirmBtnHeight,
+              isSingle: true,
+              fristText: '开始测算',
+              onFristTap: controller.submitForm),
         ]),
       ),
     );

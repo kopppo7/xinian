@@ -30,7 +30,7 @@ class LoginView extends GetView<LoginController> {
             ],
           ),
           Separator.sizedBox130h,
-          DBtn(fristText: '登录', onFristTap: controller.login)
+          DBtn(width: AppConst.confirmBtnWidth, height: AppConst.confirmBtnHeight, fristText: '登录', onFristTap: controller.login)
         ],
       ),
     );

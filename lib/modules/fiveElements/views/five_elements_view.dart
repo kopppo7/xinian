@@ -70,8 +70,6 @@ class FiveElementsView extends GetView<FiveElementsController> {
   Widget _buildControls(FiveElementsController controller, Soothsaying soothsaying) {
     return Center(
       child: DBtn(
-        width: 265.w,
-        height: 50.h,
         fontSize: 12.sp,
         isSingle: false,
         fristText: '运势结果',

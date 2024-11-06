@@ -10,11 +10,15 @@ class CustomerSelectionController extends GetxController {
   var current = 1.obs;
   var hasMore = true.obs;
   var isLoadingMore = false.obs;
+  var type = "improveLuck".obs;
 
   @override
   void onReady() {
     super.onReady();
     getList(current.value);
+    if (Get.arguments != null) {
+      type.value = Get.arguments['type'];
+    }
   }
 
   Future getList(int current) async {
@@ -22,10 +26,8 @@ class CustomerSelectionController extends GetxController {
 
     isLoadingMore.value = true;
     HttpUtil httpUtil = HttpUtil.getInstance();
-    PageParam pageParam =
-        PageParam.normal(current: current, data: {"name": ""});
-    var response =
-        await httpUtil.post('/customerSoothsaying/listPage', data: pageParam);
+    PageParam pageParam = PageParam.normal(current: current, data: {"name": ""});
+    var response = await httpUtil.post('/customerSoothsaying/listPage', data: pageParam);
 
     if (response != null) {
       Page page = Page.fromJson(response);
@@ -33,8 +35,7 @@ class CustomerSelectionController extends GetxController {
       if (page.records == null || page.records!.isEmpty) {
         hasMore.value = false; // 没有更多数据
       } else {
-        soothsayings.addAll(
-            page.records!.map((item) => Soothsaying.fromJson(item)).toList());
+        soothsayings.addAll(page.records!.map((item) => Soothsaying.fromJson(item)).toList());
 
         // 检查数据长度决定是否还有更多数据
         if (page.records!.length < page.size) {

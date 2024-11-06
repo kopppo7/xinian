@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:designer/common/app_const.dart';
 import 'package:designer/components/d_btn.dart';
 import 'package:designer/modules/ninePalaces/controllers/house_type_test_controller.dart';
 import 'package:flutter/material.dart';
@@ -23,6 +24,8 @@ class HouseTypeTestView extends GetView<HouseTypeTestController> {
             children: [
               Obx(() => imageView()),
               DBtn(
+                width: AppConst.confirmBtnWidth,
+                height: AppConst.confirmBtnHeight,
                 fristText: '选择户型图',
                 onFristTap: () {
                   ImagePicker().pickImage(source: ImageSource.gallery).then((value) {

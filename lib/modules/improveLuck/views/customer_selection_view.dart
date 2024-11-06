@@ -47,6 +47,7 @@ class CustomerSelectionView extends GetView<CustomerSelectionController> {
                             children: [
                               Obx(
                                 () => PersonCard(
+                                  type: controller.type.value,
                                   controller.soothsayings[index],
                                   onTap: controller.selectSoothsaying,
                                   isChecked: controller.selectedSoothsaying.value == controller.soothsayings[index],
@@ -63,6 +64,8 @@ class CustomerSelectionView extends GetView<CustomerSelectionController> {
           ),
         ),
         DBtn(
+          width: AppConst.confirmBtnWidth,
+          height: AppConst.confirmBtnHeight,
           isSingle: true,
           fristText: "确认选择",
           onFristTap: () => Get.back<Soothsaying>(result: controller.selectedSoothsaying.value),

@@ -17,39 +17,29 @@ class OverallPlanInfoFillController extends GetxController {
   List<String> genderList = ['男', '女'];
 
   void customerSelection() async {
-    var soothsaying = await Get.toNamed(Routes.customerSelection);
+    var soothsaying = await Get.toNamed(Routes.customerSelection, arguments: {'type': 'overallPlan'});
     if (soothsaying != null) {
       enabled.value = false;
       this.soothsaying.value = soothsaying as Soothsaying;
       gender.value = this.soothsaying.value.gender! == '1' ? '男' : '女';
-      birthday.value = this
-          .soothsaying
-          .value
-          .birthday!
-          .substring(0, this.soothsaying.value.birthday!.length - 2);
+      birthday.value = this.soothsaying.value.birthday!.substring(0, this.soothsaying.value.birthday!.length - 2);
       nameController.text = this.soothsaying.value.name!;
     }
   }
 
   submitForm(int type) {
     // 0 生肖运程 1 日柱生肖
-    if (nameController.text.isEmpty ||
-        gender.value.isEmpty ||
-        birthday.value.isEmpty) {
+    if (nameController.text.isEmpty || gender.value.isEmpty || birthday.value.isEmpty) {
       EasyLoading.showToast("请填写内容");
       return false;
     }
 
     String router = type == 0 ? Routes.overallPlanDetail : Routes.dayOverallPlanDetail;
 
-    if(soothsaying.value.id != null) {
+    if (soothsaying.value.id != null) {
       goDetail(router);
     } else {
-      var data = {
-        "name": nameController.text,
-        "gender": gender.value == "女" ? "0" : "1",
-        "birthday": birthday.toString()
-      };
+      var data = {"name": nameController.text, "gender": gender.value == "女" ? "0" : "1", "birthday": birthday.toString()};
       add(data, router);
     }
   }
@@ -66,7 +56,6 @@ class OverallPlanInfoFillController extends GetxController {
   }
 
   goDetail(String router) {
-    Get.toNamed(router,
-          arguments: soothsaying.value);
+    Get.toNamed(router, arguments: soothsaying.value);
   }
 }

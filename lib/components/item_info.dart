@@ -21,7 +21,7 @@ class Info extends StatelessWidget {
       child: Column(children: [
         Container(
           width: 1.sw,
-          margin: AppConst.detailTitleMargin,
+          margin: title == null ? null : AppConst.detailTitleMargin,
           child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             if (title != null) Text(title!, style: TextStyle(color: ColorUtil.fromHex('#DEB36E'), fontSize: 14.sp)),
             Visibility(

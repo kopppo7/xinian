@@ -31,8 +31,8 @@ class _DBtnState extends State<DBtn> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: widget.width ?? 353.w,
-      height: widget.height ?? 81.h,
+      width: widget.width ?? 265.w, // 默认列表页宽高
+      height: widget.height ?? 50.h,
       decoration: const BoxDecoration(image: DecorationImage(image: AssetImage('asset/images/btn_bg.png'), fit: BoxFit.fill)),
       child: widget.isSingle ? oneBtn() : twoBtn(),
     );

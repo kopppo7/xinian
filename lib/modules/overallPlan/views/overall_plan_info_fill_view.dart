@@ -107,7 +107,9 @@ class OverallPlanInfoFillView extends GetView<OverallPlanInfoFillController> {
             ),
             Separator.sizedBox200h,
             DBtn(
-              height: 70.h,
+              width: AppConst.confirmBtnWidth,
+              height: AppConst.confirmBtnHeight,
+              fontSize: 14.sp,
               isSingle: false,
               fristText: '生肖运程',
               onFristTap: () => controller.submitForm(0),

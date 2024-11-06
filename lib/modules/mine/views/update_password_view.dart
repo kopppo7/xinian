@@ -42,7 +42,7 @@ class UpdatePasswordView extends GetView<UpdatePasswordController> {
                 ],
               ),
               Separator.sizedBox60h,
-              DBtn(fristText: '确认修改', onFristTap: controller.confirmUpdate),
+              DBtn(width: AppConst.confirmBtnWidth, height: AppConst.confirmBtnHeight, fristText: '确认修改', onFristTap: controller.confirmUpdate),
             ],
           ),
         ),

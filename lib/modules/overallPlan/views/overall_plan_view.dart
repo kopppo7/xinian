@@ -95,8 +95,6 @@ class OverallPlanView extends GetView<OverallPlanController> {
   Widget _buildControls(OverallPlanController controller, Soothsaying soothsaying) {
     return Center(
       child: DBtn(
-        width: 265.w,
-        height: 50.h,
         fontSize: 12.sp,
         isSingle: false,
         fristText: '生肖运程',

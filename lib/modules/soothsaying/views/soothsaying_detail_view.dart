@@ -78,7 +78,12 @@ class SoothsayingDetailView extends GetView<SoothsayingDetailController> {
             ),
           ),
           Separator.sizedBox18h,
-          DBtn(isSingle: true, fristText: '运势提升', onFristTap: controller.goImproveLuckdetail),
+          DBtn(
+              width: AppConst.confirmBtnWidth,
+              height: AppConst.confirmBtnHeight,
+              isSingle: true,
+              fristText: '运势提升',
+              onFristTap: controller.goImproveLuckdetail),
         ],
       ),
     );

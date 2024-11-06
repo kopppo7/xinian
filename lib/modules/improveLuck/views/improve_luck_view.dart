@@ -68,7 +68,12 @@ class ImproveLuckView extends GetView<ImproveLuckController> {
             );
           }),
           Separator.sizedBox80h,
-          DBtn(height: 70.h, isSingle: true, fristText: '开始提运', onFristTap: controller.submitForm),
+          DBtn(
+              width: AppConst.confirmBtnWidth,
+              height: AppConst.confirmBtnHeight,
+              isSingle: true,
+              fristText: '开始提运',
+              onFristTap: controller.submitForm),
         ]),
       ),
     );
