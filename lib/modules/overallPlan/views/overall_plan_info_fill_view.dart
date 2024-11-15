@@ -30,94 +30,88 @@ class OverallPlanInfoFillView extends GetView<OverallPlanInfoFillController> {
       ),
       body: Padding(
         padding: AppConst.fillPagePadding,
-        child: Column(
-          children: [
-            Column(
-              children: [
-                Column(
-                  children: [
-                    TitleView(title: "姓名", margin: AppConst.fillFirstInputTitleMargin),
-                    DInput(
-                      placeholder: '请输入姓名',
-                      enabled: controller.enabled.value,
-                      suffixView: GestureDetector(
-                        onTap: controller.customerSelection,
-                        child: Icon(Icons.search, color: ColorUtil.fromHex('#B3840B'), size: 20),
-                      ),
-                      controller: controller.nameController,
-                    ),
-                    const TitleView(title: "性别"),
-                    GestureDetector(
-                      onTap: controller.enabled.value
-                          ? () {
-                              TDPicker.showMultiPicker(context, title: '选择性别', onConfirm: (selected) {
-                                controller.gender.value = controller.genderList[selected[0]];
-                                Navigator.of(context).pop();
-                              }, data: [controller.genderList]);
-                            }
-                          : null,
-                      child: Obx(
-                        () => DInput(
-                          placeholder: "请选择性别",
-                          text: controller.gender.value.isEmpty ? null : controller.gender.value,
-                          enabled: false,
-                        ),
-                      ),
-                    ),
-                    const TitleView(title: "生日阳历"),
-                    GestureDetector(
-                      onTap: controller.enabled.value
-                          ? () {
-                              TDPicker.showDatePicker(
-                                context,
-                                title: '选择时间',
-                                onConfirm: (selected) {
-                                  // 检查小时数，如果小于10，则添加前导0
-                                  String formattedHour;
-                                  if (selected['hour']! < 10) {
-                                    formattedHour = '0${selected['hour']}';
-                                  } else {
-                                    formattedHour = selected['hour'].toString();
-                                  }
-
-                                  controller.birthday.value = '${selected['year'].toString().padLeft(4, '0')}-'
-                                      '${selected['month'].toString().padLeft(2, '0')}-'
-                                      '${selected['day'].toString().padLeft(2, '0')} '
-                                      '$formattedHour';
-                                  Navigator.of(context).pop();
-                                },
-                                useHour: true,
-                                dateStart: [1905, 01, 01],
-                                dateEnd: [controller.currentDate.year, controller.currentDate.month, controller.currentDate.day],
-                                initialDate: [controller.currentDate.year, controller.currentDate.month, controller.currentDate.day],
-                              );
-                            }
-                          : null,
-                      child: Obx(
-                        () => DInput(
-                          placeholder: "请选择出生时间",
-                          text: controller.birthday.value.isEmpty ? null : '${controller.birthday.value}时生',
-                          enabled: false,
-                        ),
-                      ),
-                    ),
-                  ],
+        child: Column(children: [
+          Column(children: [
+            Column(children: [
+              TitleView(title: "姓名", margin: AppConst.fillFirstInputTitleMargin),
+              Obx(
+                () => DInput(
+                  placeholder: '请输入姓名',
+                  enabled: controller.enabled.value,
+                  suffixView: GestureDetector(
+                    onTap: controller.customerSelection,
+                    child: Icon(Icons.search, color: ColorUtil.fromHex('#B3840B'), size: 20),
+                  ),
+                  controller: controller.nameController,
                 ),
-              ],
-            ),
-            Separator.sizedBox200h,
-            DBtn(
-              width: AppConst.confirmBtnWidth,
-              height: AppConst.confirmBtnHeight,
-              fontSize: 14.sp,
-              isSingle: false,
-              fristText: '生肖运程',
-              onFristTap: () => controller.submitForm(0),
-              secondText: '日柱生肖',
-              onSecondTap: () => controller.submitForm(1),
-            ),
-          ],
-        ),
+              ),
+              const TitleView(title: "性别"),
+              Obx(
+                () => GestureDetector(
+                  onTap: controller.enabled.value
+                      ? () {
+                          TDPicker.showMultiPicker(context, title: '选择性别', onConfirm: (selected) {
+                            controller.gender.value = controller.genderList[selected[0]];
+                            Navigator.of(context).pop();
+                          }, data: [controller.genderList]);
+                        }
+                      : null,
+                  child: DInput(placeholder: "请选择性别", text: controller.gender.value.isEmpty ? null : controller.gender.value, enabled: false),
+                ),
+              ),
+              const TitleView(title: "生日阳历"),
+              Obx(
+                () => GestureDetector(
+                  onTap: controller.enabled.value
+                      ? () {
+                          TDPicker.showDatePicker(
+                            context,
+                            title: '选择时间',
+                            onConfirm: (selected) {
+                              // 检查小时数，如果小于10，则添加前导0
+                              String formattedHour;
+                              if (selected['hour']! < 10) {
+                                formattedHour = '0${selected['hour']}';
+                              } else {
+                                formattedHour = selected['hour'].toString();
+                              }
+
+                              controller.birthday.value = '${selected['year'].toString().padLeft(4, '0')}-'
+                                  '${selected['month'].toString().padLeft(2, '0')}-'
+                                  '${selected['day'].toString().padLeft(2, '0')} '
+                                  '$formattedHour';
+                              Navigator.of(context).pop();
+                            },
+                            useHour: true,
+                            dateStart: [1905, 01, 01],
+                            dateEnd: [controller.currentDate.year, controller.currentDate.month, controller.currentDate.day],
+                            initialDate: [controller.currentDate.year, controller.currentDate.month, controller.currentDate.day],
+                          );
+                        }
+                      : null,
+                  child: Obx(
+                    () => DInput(
+                      placeholder: "请选择出生时间",
+                      text: controller.birthday.value.isEmpty ? null : '${controller.birthday.value}时生',
+                      enabled: false,
+                    ),
+                  ),
+                ),
+              )
+            ]),
+          ]),
+          Separator.sizedBox200h,
+          DBtn(
+            width: AppConst.confirmBtnWidth,
+            height: AppConst.confirmBtnHeight,
+            fontSize: 14.sp,
+            isSingle: false,
+            fristText: '生肖运程',
+            onFristTap: () => controller.submitForm(0),
+            secondText: '日柱生肖',
+            onSecondTap: () => controller.submitForm(1),
+          ),
+        ]),
       ),
     );
   }

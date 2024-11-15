@@ -2,6 +2,7 @@ import 'package:designer/common/app_const.dart';
 import 'package:flutter/material.dart';
 import 'package:designer/util/color_util.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_markdown/flutter_markdown.dart';
 
 class Info extends StatelessWidget {
   final String? title;
@@ -51,7 +52,14 @@ class Info extends StatelessWidget {
           width: 1.sw,
           decoration: BoxDecoration(borderRadius: BorderRadius.circular(13.r), color: const Color(0xFFF1E8D1)),
           padding: AppConst.detailInfoPadding,
-          child: Text(content, style: TextStyle(fontWeight: FontWeight.w500, fontSize: 14.sp)),
+          child: Markdown(
+            padding: EdgeInsets.zero,
+            shrinkWrap: true,
+            data: content,
+            styleSheet: MarkdownStyleSheet(
+              p: TextStyle(fontWeight: FontWeight.w500, fontSize: 14.sp),
+            ),
+          ),
         )
       ]),
     );
