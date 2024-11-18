@@ -17,23 +17,22 @@ String chineseZodiacLuckToJson(ChineseZodiacLuck data) => json.encode(data.toJso
 class ChineseZodiacLuck with _$ChineseZodiacLuck {
   const factory ChineseZodiacLuck({
     @JsonKey(name: "birthday") String? birthday,
-    @JsonKey(name: "caiyunContent") String? caiyunContent,
-    @JsonKey(name: "caiyunTitle") String? caiyunTitle,
     @JsonKey(name: "content") String? content,
-    @JsonKey(name: "ganqingContent") String? ganqingContent,
-    @JsonKey(name: "ganqingTitle") String? ganqingTitle,
+    @JsonKey(name: "dataList") List<DataList>? dataList,
     @JsonKey(name: "gender") int? gender,
-    @JsonKey(name: "jiankangContent") String? jiankangContent,
-    @JsonKey(name: "jiankangTitle") String? jiankangTitle,
     @JsonKey(name: "name") String? name,
     @JsonKey(name: "shengxiao") String? shengxiao,
-    @JsonKey(name: "shiyeContent") String? shiyeContent,
-    @JsonKey(name: "shiyeTitle") String? shiyeTitle,
-    @JsonKey(name: "xueyeContent") String? xueyeContent,
-    @JsonKey(name: "xueyeTitle") String? xueyeTitle,
-    @JsonKey(name: "yunshizhanwangContent") String? yunshizhanwangContent,
-    @JsonKey(name: "yunshizhanwangTitle") String? yunshizhanwangTitle,
   }) = _ChineseZodiacLuck;
 
   factory ChineseZodiacLuck.fromJson(Map<String, dynamic> json) => _$ChineseZodiacLuckFromJson(json);
+}
+
+@freezed
+class DataList with _$DataList {
+  const factory DataList({
+    @JsonKey(name: "introduce") String? introduce,
+    @JsonKey(name: "title") String? title,
+  }) = _DataList;
+
+  factory DataList.fromJson(Map<String, dynamic> json) => _$DataListFromJson(json);
 }
