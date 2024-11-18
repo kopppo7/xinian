@@ -11,7 +11,8 @@ class Env {
     baseUrl: "https://xinian.feitu.biz/api",
   );
   static final EnvConfig _intranetConfig = EnvConfig(
-    baseUrl: "http://192.168.3.58/api",
+    baseUrl: "http://192.168.3.58:8801/",
+    // baseUrl: "http://192.168.3.58/api",
   );
 
   static EnvConfig get envConfig => _getEnvConfig();

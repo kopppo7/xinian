@@ -41,16 +41,16 @@ class LuckOverallPlanView extends GetView<LuckOverallPlanController> {
         ],
       ),
       body: Obx(
-        () => ListView(
+        () => ListView.builder(
           padding: AppConst.pagePadding,
-          children: [
-            Info(title: controller.detail.value.yunshizhanwangTitle, content: controller.detail.value.yunshizhanwangContent ?? ""),
-            Info(title: "财运篇·${controller.detail.value.caiyunTitle}", content: controller.detail.value.caiyunContent ?? ""),
-            Info(title: "事业篇·${controller.detail.value.shiyeTitle}", content: controller.detail.value.shiyeContent ?? ""),
-            Info(title: "健康篇·${controller.detail.value.jiankangTitle}", content: controller.detail.value.jiankangContent ?? ""),
-            Info(title: "感情篇·${controller.detail.value.ganqingTitle}", content: controller.detail.value.ganqingContent ?? ""),
-            Info(title: "学业篇·${controller.detail.value.xueyeTitle}", content: controller.detail.value.xueyeContent ?? ""),
-          ],
+          itemCount: controller.detail.value.dataList?.length ?? 0,
+          itemBuilder: (context, index) {
+            final item = controller.detail.value.dataList![index];
+            return Info(
+              title: item.title ?? "",
+              content: item.introduce ?? "",
+            );
+          },
         ),
       ),
     );
