@@ -10,28 +10,34 @@ _$DayChineseZodiacLuckImpl _$$DayChineseZodiacLuckImplFromJson(
         Map<String, dynamic> json) =>
     _$DayChineseZodiacLuckImpl(
       birthday: json['birthday'] as String?,
-      caiyunContent: json['caiyunContent'] as String?,
       content: json['content'] as String?,
-      ganqingContent: json['ganqingContent'] as String?,
+      dataList: (json['dataList'] as List<dynamic>?)
+          ?.map((e) => DataList.fromJson(e as Map<String, dynamic>))
+          .toList(),
       gender: (json['gender'] as num?)?.toInt(),
-      jiankangContent: json['jiankangContent'] as String?,
-      liuyueContent: json['liuyueContent'] as String?,
       name: json['name'] as String?,
       shengxiao: json['shengxiao'] as String?,
-      shiyeContent: json['shiyeContent'] as String?,
     );
 
 Map<String, dynamic> _$$DayChineseZodiacLuckImplToJson(
         _$DayChineseZodiacLuckImpl instance) =>
     <String, dynamic>{
       'birthday': instance.birthday,
-      'caiyunContent': instance.caiyunContent,
       'content': instance.content,
-      'ganqingContent': instance.ganqingContent,
+      'dataList': instance.dataList,
       'gender': instance.gender,
-      'jiankangContent': instance.jiankangContent,
-      'liuyueContent': instance.liuyueContent,
       'name': instance.name,
       'shengxiao': instance.shengxiao,
-      'shiyeContent': instance.shiyeContent,
+    };
+
+_$DataListImpl _$$DataListImplFromJson(Map<String, dynamic> json) =>
+    _$DataListImpl(
+      introduce: json['introduce'] as String?,
+      title: json['title'] as String?,
+    );
+
+Map<String, dynamic> _$$DataListImplToJson(_$DataListImpl instance) =>
+    <String, dynamic>{
+      'introduce': instance.introduce,
+      'title': instance.title,
     };

@@ -44,18 +44,27 @@ class DayOverallPlanDetailView extends GetView<DayOverallPlanDetailController> {
         ],
       ),
       body: Obx(
-        () => ListView(
+        () => ListView.builder(
           padding: AppConst.pagePadding,
-          children: [
-            const AnalyzeTitle(title: "基础信息"),
-            _basicView(),
-            GreenTitle(title: controller.detail.value.content ?? ""),
-            Info(title: "财运方面", content: controller.detail.value.caiyunContent ?? ""),
-            Info(title: "感情方面", content: controller.detail.value.ganqingContent ?? ""),
-            Info(title: "健康方面", content: controller.detail.value.jiankangContent ?? ""),
-            Info(title: "事业方面", content: controller.detail.value.shiyeContent ?? ""),
-            Info(title: "流月运势方面", content: controller.detail.value.liuyueContent ?? ""),
-          ],
+          itemCount: (controller.detail.value.dataList?.length ?? 0) + 1, // 额外加一项用于顶部内容
+          itemBuilder: (context, index) {
+            if (index == 0) {
+              // 第一个item作为顶部额外内容
+              return Column(
+                children: [
+                  const AnalyzeTitle(title: "基础信息"),
+                  _basicView(),
+                  GreenTitle(title: controller.detail.value.content ?? ""),
+                ],
+              );
+            } else {
+              final item = controller.detail.value.dataList![index - 1];
+              return Info(
+                title: item.title ?? "",
+                content: item.introduce ?? "",
+              );
+            }
+          },
         ),
       ),
     );
@@ -69,45 +78,44 @@ class DayOverallPlanDetailView extends GetView<DayOverallPlanDetailController> {
       alignment: Alignment.topLeft,
       child: Column(
         children: [
-          Obx(
-            () => Container(
-              decoration: BoxDecoration(borderRadius: BorderRadius.circular(13.r), color: ColorUtil.fromHex("#F1E8D1")),
-              padding: AppConst.detailInfoPadding,
-              child: Column(
-                children: [
-                  Row(
+          Container(
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(13.r), color: ColorUtil.fromHex("#F1E8D1")),
+            padding: AppConst.detailInfoPadding,
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [Text("姓名：", style: customTextLeft), Obx(() => Text(controller.detail.value.name ?? "", style: customTextRight))],
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text("性别：", style: customTextLeft),
+                    Obx(() => Text(controller.detail.value.gender == 0 ? '女' : '男', style: customTextRight))
+                  ],
+                ),
+                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                  Text("生肖：", style: customTextLeft),
+                  Obx(() => Text(controller.detail.value.shengxiao ?? "", style: customTextRight)),
+                ]),
+                Container(
+                  alignment: Alignment.topLeft,
+                  child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [Text("姓名：", style: customTextLeft), Text(controller.detail.value.name ?? "", style: customTextRight)],
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text("出生时间：", style: customTextLeft),
+                      Text(
+                        controller.detail.value.birthday ?? "",
+                        style: customTextRight,
+                        textAlign: TextAlign.right,
+                        overflow: TextOverflow.visible,
+                        softWrap: true,
+                      ),
+                    ],
                   ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [Text("性别：", style: customTextLeft), Text(controller.detail.value.gender == 0 ? '女' : '男', style: customTextRight)],
-                  ),
-                  Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                    Text("生肖：", style: customTextLeft),
-                    Text(controller.detail.value.shengxiao ?? "", style: customTextRight),
-                  ]),
-                  Container(
-                    alignment: Alignment.topLeft,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text("出生时间：", style: customTextLeft),
-                        Expanded(
-                          child: Text(
-                            controller.detail.value.birthday ?? "",
-                            style: customTextRight,
-                            textAlign: TextAlign.right,
-                            overflow: TextOverflow.visible,
-                            softWrap: true,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ],
