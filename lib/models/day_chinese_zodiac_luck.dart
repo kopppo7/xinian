@@ -8,9 +8,9 @@ import 'dart:convert';
 part 'day_chinese_zodiac_luck.freezed.dart';
 part 'day_chinese_zodiac_luck.g.dart';
 
-DayChineseZodiacLuck dayChineseZodiacLuckFromMap(String str) => DayChineseZodiacLuck.fromJson(json.decode(str));
+DayChineseZodiacLuck dayChineseZodiacLuckFromJson(String str) => DayChineseZodiacLuck.fromJson(json.decode(str));
 
-String dayChineseZodiacLuckToMap(DayChineseZodiacLuck data) => json.encode(data.toJson());
+String dayChineseZodiacLuckToJson(DayChineseZodiacLuck data) => json.encode(data.toJson());
 
 ///日柱生肖运程
 @freezed
