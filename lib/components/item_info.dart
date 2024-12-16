@@ -55,6 +55,7 @@ class Info extends StatelessWidget {
           child: Markdown(
             padding: EdgeInsets.zero,
             shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
             data: content,
             styleSheet: MarkdownStyleSheet(
               p: TextStyle(fontWeight: FontWeight.w500, fontSize: 14.sp),
